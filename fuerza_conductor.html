@@ -9,62 +9,67 @@
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <script>(function(){try{var t=localStorage.getItem('maq-tema');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <style>
-:root{--bg:#EEF1F4;--ink:#1a1a1a;--muted:#56606b;--card:#fff;--line:#cfd6de;--acc:#1F4E79;--field:#2E75B6;--cu:#C87533;--cur:#D9362E;--gray:#8a939c;--force:#3F8F2A;
+:root{--bg:#EEF1F4;--ink:#1a1a1a;--muted:#56606b;--card:#fff;--line:#cfd6de;--acc:#1F4E79;--field:#2E75B6;--cu:#C87533;--cur:#D9362E;--gray:#8a939c;--force:#3F8F2A;--ph1:#D9362E;--ph2:#2E75B6;--ph3:#3F8F2A;--steel:#9aa5b1;--steel2:#c3cbd3;--warn:#C00000;--ok:#3F8F2A;--grid:#e3e8ee;
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15191e;--ink:#eef1f4;--muted:#a9b3bd;--card:#1f252c;--line:#36404b;--acc:#8EC1F0;--field:#6FAEE8;--force:#7BC45A}}
-:root[data-theme="dark"]{--bg:#15191e;--ink:#eef1f4;--muted:#a9b3bd;--card:#1f252c;--line:#36404b;--acc:#8EC1F0;--field:#6FAEE8;--force:#7BC45A}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15191e;--ink:#eef1f4;--muted:#a9b3bd;--card:#1f252c;--line:#36404b;--acc:#8EC1F0;--field:#6FAEE8;--force:#7BC45A;--ph1:#F06A5F;--ph2:#6FAEE8;--ph3:#7BC45A;--steel:#5d6874;--steel2:#3e4852;--warn:#FF7B72;--ok:#7BC45A;--grid:#2a323b}}
+:root[data-theme="dark"]{--bg:#15191e;--ink:#eef1f4;--muted:#a9b3bd;--card:#1f252c;--line:#36404b;--acc:#8EC1F0;--field:#6FAEE8;--force:#7BC45A;--ph1:#F06A5F;--ph2:#6FAEE8;--ph3:#7BC45A;--steel:#5d6874;--steel2:#3e4852;--warn:#FF7B72;--ok:#7BC45A;--grid:#2a323b}
 *,*::before,*::after{box-sizing:inherit}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",Verdana,Arial,sans-serif;font-size:18px;line-height:1.45}
-main{max-width:1180px;margin:0 auto;padding:22px 16px 36px}
+main{max-width:1180px;margin:0 auto;padding:16px 16px 36px}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid var(--acc);color:var(--acc);background:var(--card);font-weight:700;font-size:.95rem;text-decoration:none}
+.back:hover,.back:focus-visible{background:var(--acc);color:#fff;outline:none}
+.crumbs{font-size:.88rem;color:var(--muted);flex:1 1 auto}
+.crumbs a{color:var(--muted)} .crumbs b{color:var(--ink)}
+.theme{font:inherit;font-size:.9rem;font-weight:700;padding:7px 12px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .top{border-bottom:4px solid var(--acc);padding-bottom:8px;margin-bottom:16px}
 .top small{color:var(--muted);font-weight:700}
 h1{margin:2px 0 4px;font-size:clamp(1.5rem,3.6vw,2.2rem);line-height:1.15;color:var(--acc)}
 .sub{margin:0;color:var(--muted)}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.tabs button{font:inherit;font-weight:700;padding:10px 18px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.tabs button[aria-selected="true"]{border-color:var(--acc);background:var(--acc);color:#fff}
 .grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:16px;align-items:start}
 @media (max-width:860px){.grid{grid-template-columns:1fr}}
 .stage,.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
-.stage>svg{display:block;width:100%;height:auto;touch-action:none}
+.stage svg{display:block;width:100%;height:auto;touch-action:manipulation;user-select:none}
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.88rem;color:var(--muted);padding:6px 6px 2px}
 .legend span{display:inline-flex;align-items:center;gap:6px}
-.legend svg{flex:none}
 .panel{padding:14px 16px}
 .ctrl{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.ctrl button{font:inherit;font-weight:700;padding:12px 14px;border-radius:10px;border:2px solid var(--acc);cursor:pointer;flex:1 1 140px;background:var(--card);color:var(--acc)}
+.ctrl button,.seg button{font:inherit;font-weight:700;padding:11px 12px;border-radius:10px;border:2px solid var(--acc);cursor:pointer;flex:1 1 120px;background:var(--card);color:var(--acc)}
 .ctrl button.main{background:var(--acc);color:#fff}
 .ctrl button.main.on{background:var(--cur);border-color:var(--cur)}
-.ctrl button[aria-pressed="true"]:not(.main){background:var(--acc);color:#fff}
-.sl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center;font-size:.95rem;margin-bottom:12px}
-.sl label{font-weight:700}
-input[type=range]{width:100%;accent-color:var(--acc)}
-button:focus-visible,input:focus-visible{outline:3px solid #F2B400;outline-offset:2px}
-.inset{border:1px dashed var(--line);border-radius:10px;padding:6px;margin-bottom:6px}
-.inset svg{display:block;width:100%;height:auto}
-.cap{margin:2px 4px 0;font-size:.85rem;color:var(--muted)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
+.seg button{flex:1 1 70px;padding:8px 8px;font-size:.92rem;border-width:2px}
+.seg button[aria-pressed="true"],.ctrl button[aria-pressed="true"]:not(.main){background:var(--acc);color:#fff}
+.lab{font-weight:700;font-size:.95rem;margin:2px 0 2px}
+.sl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;font-size:.95rem;margin-bottom:12px}
+.sl label{font-weight:700} .sl output{font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums}
+.sl input{grid-column:1/3}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #F2B400;outline-offset:2px}
+.read{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+.read div{border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+.read small{display:block;color:var(--muted);font-size:.8rem}
+.read b{font-size:1.25rem;font-variant-numeric:tabular-nums}
+.state{border-radius:10px;padding:8px 12px;font-weight:700;margin-bottom:10px;background:var(--grid)}
+.state.ok{background:rgba(63,143,42,.16);color:var(--ok)} .state.bad{background:rgba(217,54,46,.15);color:var(--warn)} .state.mid{background:rgba(242,180,0,.2)}
 .boxes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
 @media (max-width:620px){.boxes{grid-template-columns:1fr}}
 .box{border-radius:12px;padding:14px 16px;font-size:1rem;line-height:1.45;margin:0;background:var(--card);border:1px solid var(--line)}
 .box h2{font-size:1.05rem;margin:0 0 6px;color:var(--acc)}
 .box.blue{background:rgba(46,117,182,.10);border-left:6px solid var(--field)}
-.box ul{margin:0;padding-left:18px}.box li{margin-bottom:6px}
+.box.green{background:rgba(63,143,42,.10);border-left:6px solid var(--force)}
+.box ul,.box ol{margin:0;padding-left:20px}.box li{margin-bottom:6px}
 .box p{margin:0 0 8px}
-.fl{fill:none;stroke:var(--field);stroke-width:2;stroke-linecap:round}
-.fl.run{stroke-dasharray:9 9;animation:run .9s linear infinite}
-@keyframes run{to{stroke-dashoffset:-18}}
-.arr{fill:var(--field)}
-@media (prefers-reduced-motion:reduce){.fl.run{animation:none}}
+.box li.on{background:rgba(242,180,0,.25);border-radius:6px}
+.hint{font-size:.88rem;color:var(--muted);margin:6px 4px 0}
+svg text{font-family:"Atkinson Hyperlegible",Verdana,Arial,sans-serif}
+.hit{cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.inset{border:1px dashed var(--line);border-radius:10px;padding:6px;margin-bottom:6px}
+.inset svg{display:block;width:100%;height:auto}
+.cap{margin:2px 4px 0;font-size:.85rem;color:var(--muted)}
 
-.back{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:7px 14px;border-radius:999px;border:2px solid var(--acc);color:var(--acc);background:var(--card);font-weight:700;font-size:.95rem;text-decoration:none}
-.back:hover,.back:focus-visible{background:var(--acc);color:#fff;outline:none}
-/* --- barra de arriba: volver, dónde estás y modo claro/oscuro (como en los Temas 5 y 6) --- */
-.tbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-.tbar .back{margin:0}
-.crumbs{font-size:.88rem;color:var(--muted);flex:1 1 auto}
-.crumbs a{color:var(--muted)} .crumbs b{color:var(--ink)}
-.theme{font:inherit;font-size:.9rem;font-weight:700;padding:7px 12px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 /* --- tira del tema, «Para qué sirve» y botón Siguiente (como las del Tema 6 de Automatismos) --- */
 .tnav{--tok:#2E8B3E;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 14px}
 .tnav a{text-decoration:none;color:var(--ink);border:2px solid var(--line);border-radius:10px;font-weight:700;background:var(--card);min-height:44px;display:flex;align-items:center;justify-content:center;padding:0 12px}
@@ -105,6 +110,203 @@ button:focus-visible,input:focus-visible{outline:3px solid #F2B400;outline-offse
 .topbar .crumbs b{color:var(--ink)}
 .themebtn{flex:none;width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--ink);font-size:1.15rem;cursor:pointer;line-height:1;padding:0}
 @media (max-width:620px){.topbar .crumbs{display:none}}
+
+.side,.izq{display:flex;flex-direction:column;gap:14px;min-width:0}
+.izq .panel h2{font-size:1.05rem;margin:0 0 8px;color:var(--acc)}
+.side .panel h2{font-size:1.05rem;margin:0 0 8px;color:var(--acc)}
+.side .ctrl:last-child,.side .seg:last-child{margin-bottom:0}
+.ctrl button .small{font-size:.82rem;font-weight:400;display:block;opacity:.8}
+.estado{font-weight:700;margin:0;font-variant-numeric:tabular-nums}
+.lista{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr;gap:6px;font-size:.93rem}
+.lista i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-2px;border:1px solid #0003}
+.nota{font-size:.86rem;color:var(--muted);margin:8px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:inherit;font-size:.9rem;font-weight:700;padding:7px 10px;min-height:40px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--card)}
+.stage{position:relative}
+.foot{color:var(--muted);font-size:.9rem;margin:14px 2px 0}
+kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;font-family:inherit;font-size:.85em}
+.box.b4{border-left:6px solid var(--field);background:rgba(46,117,182,.10)}
+@media (max-width:860px){.izq{display:contents}.izq>.stage{order:1}.grid>.side{order:2}.izq>.panel{order:3}}
+.boxes.tres{grid-template-columns:1fr 1fr 1fr}
+@media (max-width:980px){.boxes.tres{grid-template-columns:1fr}}
+
+
+
+.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+
+.iso[data-theme="light"] [data-mat="norte"]{--anatomy-paper:hsl(3 68% 55%);--anatomy-face:hsl(3 68% 61%);--anatomy-top:hsl(3 68% 67%);--anatomy-lit-top:hsl(3 68% 67%);--anatomy-lit-shade:hsl(3 68% 55%);--anatomy-shade-0:hsl(3 68% 42%);--anatomy-shade-1:hsl(3 68% 49%);--anatomy-shade-2:hsl(3 68% 55%);--anatomy-shade-3:hsl(3 68% 61%);--anatomy-hi:hsl(3 54.400000000000006% 12%);--anatomy-mid:hsl(3 54.400000000000006% 24%);--anatomy-lo:hsl(3 54.400000000000006% 36%);--anatomy-faint:hsl(3 54.400000000000006% 46%)}
+.iso[data-theme="light"] [data-mat="sur"]{--anatomy-paper:hsl(210 8% 61%);--anatomy-face:hsl(210 8% 67%);--anatomy-top:hsl(210 8% 73%);--anatomy-lit-top:hsl(210 8% 73%);--anatomy-lit-shade:hsl(210 8% 61%);--anatomy-shade-0:hsl(210 8% 48%);--anatomy-shade-1:hsl(210 8% 55%);--anatomy-shade-2:hsl(210 8% 61%);--anatomy-shade-3:hsl(210 8% 67%);--anatomy-hi:hsl(210 6.4% 18%);--anatomy-mid:hsl(210 6.4% 30%);--anatomy-lo:hsl(210 6.4% 42%);--anatomy-faint:hsl(210 6.4% 52%)}
+.iso[data-theme="light"] [data-mat="soporte"]{--anatomy-paper:hsl(30 10% 67%);--anatomy-face:hsl(30 10% 73%);--anatomy-top:hsl(30 10% 79%);--anatomy-lit-top:hsl(30 10% 79%);--anatomy-lit-shade:hsl(30 10% 67%);--anatomy-shade-0:hsl(30 10% 54%);--anatomy-shade-1:hsl(30 10% 61%);--anatomy-shade-2:hsl(30 10% 67%);--anatomy-shade-3:hsl(30 10% 73%);--anatomy-hi:hsl(30 8% 24%);--anatomy-mid:hsl(30 8% 36%);--anatomy-lo:hsl(30 8% 48%);--anatomy-faint:hsl(30 8% 58%)}
+.iso[data-theme="light"] [data-mat="escobilla"]{--anatomy-paper:hsl(220 8% 29%);--anatomy-face:hsl(220 8% 35%);--anatomy-top:hsl(220 8% 41%);--anatomy-lit-top:hsl(220 8% 41%);--anatomy-lit-shade:hsl(220 8% 29%);--anatomy-shade-0:hsl(220 8% 16%);--anatomy-shade-1:hsl(220 8% 23%);--anatomy-shade-2:hsl(220 8% 29%);--anatomy-shade-3:hsl(220 8% 35%);--anatomy-hi:hsl(220 6.4% 4%);--anatomy-mid:hsl(220 6.4% 4%);--anatomy-lo:hsl(220 6.4% 10%);--anatomy-faint:hsl(220 6.4% 20%)}
+.iso:not([data-theme="light"]) [data-mat="norte"]{--anatomy-paper:hsl(3 68% 34%);--anatomy-face:hsl(3 68% 39%);--anatomy-top:hsl(3 68% 44%);--anatomy-lit-top:hsl(3 68% 44%);--anatomy-lit-shade:hsl(3 68% 34%);--anatomy-shade-0:hsl(3 68% 24%);--anatomy-shade-1:hsl(3 68% 29%);--anatomy-shade-2:hsl(3 68% 34%);--anatomy-shade-3:hsl(3 68% 39%);--anatomy-hi:hsl(3 54.400000000000006% 81%);--anatomy-mid:hsl(3 54.400000000000006% 63%);--anatomy-lo:hsl(3 54.400000000000006% 52%);--anatomy-faint:hsl(3 54.400000000000006% 45%)}
+.iso:not([data-theme="light"]) [data-mat="sur"]{--anatomy-paper:hsl(210 8% 37%);--anatomy-face:hsl(210 8% 42%);--anatomy-top:hsl(210 8% 47%);--anatomy-lit-top:hsl(210 8% 47%);--anatomy-lit-shade:hsl(210 8% 37%);--anatomy-shade-0:hsl(210 8% 27%);--anatomy-shade-1:hsl(210 8% 32%);--anatomy-shade-2:hsl(210 8% 37%);--anatomy-shade-3:hsl(210 8% 42%);--anatomy-hi:hsl(210 6.4% 84%);--anatomy-mid:hsl(210 6.4% 66%);--anatomy-lo:hsl(210 6.4% 55%);--anatomy-faint:hsl(210 6.4% 48%)}
+.iso:not([data-theme="light"]) [data-mat="soporte"]{--anatomy-paper:hsl(30 10% 40%);--anatomy-face:hsl(30 10% 45%);--anatomy-top:hsl(30 10% 50%);--anatomy-lit-top:hsl(30 10% 50%);--anatomy-lit-shade:hsl(30 10% 40%);--anatomy-shade-0:hsl(30 10% 30%);--anatomy-shade-1:hsl(30 10% 35%);--anatomy-shade-2:hsl(30 10% 40%);--anatomy-shade-3:hsl(30 10% 45%);--anatomy-hi:hsl(30 8% 87%);--anatomy-mid:hsl(30 8% 69%);--anatomy-lo:hsl(30 8% 58%);--anatomy-faint:hsl(30 8% 51%)}
+.iso:not([data-theme="light"]) [data-mat="escobilla"]{--anatomy-paper:hsl(220 8% 21%);--anatomy-face:hsl(220 8% 26%);--anatomy-top:hsl(220 8% 31%);--anatomy-lit-top:hsl(220 8% 31%);--anatomy-lit-shade:hsl(220 8% 21%);--anatomy-shade-0:hsl(220 8% 11%);--anatomy-shade-1:hsl(220 8% 16%);--anatomy-shade-2:hsl(220 8% 21%);--anatomy-shade-3:hsl(220 8% 26%);--anatomy-hi:hsl(220 6.4% 68%);--anatomy-mid:hsl(220 6.4% 50%);--anatomy-lo:hsl(220 6.4% 39%);--anatomy-faint:hsl(220 6.4% 32%)}
+
+.iso{min-width:0}
+.iso-figure{margin:0}
+.iso-plate{padding:40px 14px 44px;box-shadow:none;border-radius:8px;background:radial-gradient(circle at 50% 35%,var(--card),var(--bg))}
+.iso-plate-corner{font-family:inherit;font-size:12px;letter-spacing:0;text-transform:none!important}
+.iso-plate-corner[data-corner="fig"],.iso-plate-corner[data-corner="readout"]{color:var(--ink);font-weight:700}
+.iso-plate-corner[data-corner="title"],.iso-plate-corner[data-corner="hint"]{color:var(--muted)}
+.iso-stage{outline-offset:4px;touch-action:none}
+.iso-stage svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.iso-face path.iso-line{stroke-width:.7px}
+svg text{font-family:"Atkinson Hyperlegible",Verdana,Arial,sans-serif}
+@media (max-width:560px){.iso-plate{padding:36px 6px 40px}.iso-plate-corner[data-corner="hint"]{bottom:0}.iso-plate-corner[data-corner="title"]{display:none}}
+
+.iso-stage{cursor:pointer}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{font:inherit;font-weight:700;padding:10px 18px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:44px}
+.tabs button[aria-selected="true"]{border-color:var(--acc);background:var(--acc);color:var(--card)}
+.letra{fill:#fff;font-weight:700}
+.hoja{fill:var(--card);stroke:var(--line);stroke-width:1px}
+.fl{fill:none;stroke:var(--field);stroke-width:2px;stroke-linecap:round;stroke-linejoin:round}
+.fl.puntos{stroke:#fff;stroke-width:2.6px;stroke-dasharray:.1 16;animation:corre 1.4s linear infinite}
+.iso:not([data-theme="light"]) .fl.puntos{stroke:#eaf4ff}
+.arr{fill:var(--field);stroke:none}
+.cu0{fill:none;stroke:#5a2f0f;stroke-linecap:round;stroke-linejoin:round}
+.cu{fill:none;stroke:#D2803A;stroke-linecap:round;stroke-linejoin:round}
+.iso:not([data-theme="light"]) .cu{stroke:#C47431}
+.corr{fill:none;stroke:#FFE28A;stroke-width:2.6px;stroke-linecap:round;stroke-dasharray:.1 12;animation:corre 1.6s linear infinite}
+@keyframes corre{to{stroke-dashoffset:-36}}
+.hilo{fill:none;stroke:var(--muted);stroke-width:1.6px}
+.hilo2{fill:none;stroke:var(--muted);stroke-width:1.5px;stroke-dasharray:3 5}
+.eje{fill:#9aa5b1;stroke:#3d4650;stroke-width:1px}.eje.tapa{fill:#c3cbd3}
+.colector{fill:#D2803A;stroke:#5a2f0f;stroke-width:1px}.colector.tapa{fill:#E2A06A}
+.raja{fill:none;stroke:#1a1a1a;stroke-width:2.2px}
+.cable{fill:none;stroke-width:2.6px;stroke-linejoin:round}
+.cable.rojo{stroke:#D9362E}.cable.azul{stroke:#2E75B6}.cable.apagado{stroke:var(--muted)}
+.fcampo{stroke:var(--field);stroke-linecap:round}.fcampop{fill:var(--field)}
+.fcorr{stroke:var(--cur);stroke-linecap:round}.fcorrp{fill:var(--cur)}
+.ffuerza{stroke:var(--force);stroke-linecap:round}.ffuerzap{fill:var(--force)}
+.tcampo{fill:var(--field);font-weight:700;font-size:15px}
+.tcorr{fill:var(--cur);font-weight:700;font-size:15px}
+.tfuerza{fill:var(--force);font-weight:700;font-size:16px}
+.tgiro{fill:var(--force);font-weight:700;font-size:17px}
+.tlado{fill:var(--ink);font-weight:700;font-size:16px}
+@media (max-width:560px){.tlado{font-size:26px}}
+#graf{display:block;width:100%;height:auto}
+.g-cero{stroke:var(--line);stroke-width:1.5}
+.g-eje{fill:var(--muted);font-size:11px}
+.g-tit{fill:var(--ink);font-size:12.5px;font-weight:700}
+.g-esc{fill:none;stroke:var(--cur);stroke-width:3;stroke-linejoin:round}
+.g-esp{fill:none;stroke:var(--cur);stroke-width:3;stroke-linejoin:round}
+.g-col{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:3 3}
+@media (max-width:560px){.tcampo,.tcorr,.tfuerza{font-size:25px}.tgiro{font-size:26px}}
+.cw{fill:#C87533;stroke:var(--ink);stroke-width:2px}
+.mk{fill:#1a1a1a}.mkx{stroke:#1a1a1a;fill:none}
+.radio{fill:none;stroke:var(--cu);stroke-width:5px;opacity:.55}
+.giro{fill:none;stroke:var(--line);stroke-width:1.5px;stroke-dasharray:4 6}
+.ejep{fill:var(--ink)}
+#bInv,#bMag,#bLenta{background:var(--card);color:var(--acc)}
+#bLenta[aria-pressed="true"]{background:var(--acc);color:var(--card)}
 </style>
 </head>
 <body>
@@ -114,35 +316,125 @@ button:focus-visible,input:focus-visible{outline:3px solid #F2B400;outline-offse
   <header class="top"><small>Máquinas Eléctricas 2MB · Tema 1 · Punto 1.7</small><h1>Fuerza sobre un conductor con corriente</h1><p class="sub">Mete un cable con corriente entre los polos de un imán y mira hacia dónde lo empuja. Luego prueba con una espira.</p></header>
   <nav class="tabs" role="tablist"><button role="tab" data-c="cable" aria-selected="true">1. Un cable</button><button role="tab" data-c="espira" aria-selected="false">2. Una espira (motor)</button></nav>
   <div class="grid">
-    <div class="left">
-      <div class="stage"><svg id="sv" viewBox="0 0 800 480" role="img" aria-label="Conductor con corriente dentro del campo de un imán">
-<g id="gPoles"></g><g id="gLines"></g><g id="gObj"></g></svg><div class="legend"><span><svg width="22" height="22" viewBox="-11 -11 22 22"><circle r="9" fill="#C87533" stroke="currentColor" stroke-width="1.5"/><circle r="2.8" fill="currentColor"/></svg> la corriente sale hacia ti</span>
-<span><svg width="22" height="22" viewBox="-11 -11 22 22"><circle r="9" fill="#C87533" stroke="currentColor" stroke-width="1.5"/><path d="M-5-5L5 5M5-5L-5 5" stroke="currentColor" stroke-width="2"/></svg> la corriente entra</span>
-<span><svg width="26" height="10"><line x1="1" y1="5" x2="25" y2="5" stroke="#2E75B6" stroke-width="2.5"/></svg> líneas de fuerza</span>
-<span><svg width="26" height="12"><line x1="1" y1="6" x2="18" y2="6" stroke="#3F8F2A" stroke-width="4"/><polygon points="25,6 16,1 16,11" fill="#3F8F2A"/></svg> fuerza</span></div></div>
-      <div class="boxes b3"><div class="box" id="exp"></div>
-<div class="box pqs"><h2>Para qué sirve</h2><p>Para ver que <b>un cable con corriente dentro de un campo magnético recibe una fuerza</b> (2ª ley) y sacar hacia dónde va con la regla de la mano izquierda. Esa fuerza es la que hace girar los motores y mueve los altavoces y las agujas de los aparatos de medida.</p></div>
-<div class="box blue"><h2>2ª ley: dónde se usa</h2>
+    <div class="izq">
+      <div class="stage"><div class="iso" data-theme="light"><figure class="iso-figure"><div class="iso-plate"><div class="iso-plate-corners" aria-hidden="true"><span class="iso-plate-corner" data-corner="fig">T1.7</span><span class="iso-plate-corner" data-corner="title">Fuerza sobre un conductor</span><span class="iso-plate-corner" data-corner="hint">Toca el dibujo</span><span class="iso-plate-corner" data-corner="readout" data-readout></span></div><div class="iso-stage" tabindex="0" role="button" aria-pressed="false" aria-label="Imán y conductor: pulsa Espacio o Intro para dar o quitar corriente"><svg xmlns="http://www.w3.org/2000/svg" class="iso-svg" viewBox="0 0 660 470" role="img" aria-label="Los dos polos de un imán, uno enfrente del otro, y en el hueco un cable con corriente (o una espira que gira). El cable recibe una fuerza."><g id="gLejos"></g><g id="gDetras"></g><g id="gHoja"></g><g id="gLineas"></g><g id="gDelante"></g><g id="gCerca"></g><g id="gCorte"></g><g id="gFlechas"></g><g id="gRot"></g></svg></div></div></figure></div></div>
+      <div class="panel"><h2>Los colores</h2><ul class="lista"><li><i style="background:hsl(3 68% 58%)"></i>Polo norte (N)</li><li><i style="background:hsl(210 8% 64%)"></i>Polo sur (S)</li><li><i style="background:#C87533"></i>Cobre: el cable o la espira</li><li><i style="background:#FFE28A"></i>Puntos claros: la corriente</li><li><i style="background:#2E75B6"></i>Líneas de campo y flecha del campo</li><li><i style="background:#D9362E"></i>Flecha de la corriente</li><li><i style="background:#3F8F2A"></i>Flecha de la fuerza</li></ul><p class="nota">En el corte: <b>⊙</b> la corriente sale hacia ti · <b>⊗</b> la corriente entra.</p></div>
+    </div>
+    <aside class="side">
+      <div class="panel">
+  <div class="ctrl"><button id="bOn" class="main" aria-pressed="false">Dar corriente<span class="small">tecla Espacio</span></button></div>
+  <div class="ctrl"><button id="bInv">Cambiar el sentido de la corriente</button><button id="bMag">Dar la vuelta al imán</button></div>
+  <div class="ctrl" id="pLenta" hidden><button id="bLenta" aria-pressed="false">🐢 Cámara lenta</button></div>
+  <p class="lab">Cómo lo miras</p>
+  <div class="seg" id="sV" role="group" aria-label="Cómo lo miras"><button data-v="iso" aria-pressed="true">En perspectiva</button><button data-v="corte" aria-pressed="false">Ver el corte</button></div>
+</div>
+<div class="panel" id="pGraf" hidden><h2>Sentido de la corriente</h2><svg id="graf" viewBox="0 0 300 166" role="img" aria-label="Gráfica del sentido de la corriente: por los cables de las escobillas siempre va igual; por la espira cambia cada media vuelta"></svg><p class="nota">Por los cables la corriente va <b>siempre igual</b>. Por la espira <b>cambia cada media vuelta</b> (línea de puntos): ahí la gira el <b>colector</b>.</p></div>
+<div class="panel">
+  <div class="inset"><svg id="ins" viewBox="0 0 300 225" aria-hidden="true"></svg><p class="cap">Regla de la <b>mano izquierda</b>: pon los tres dedos en ángulo recto. <b style="color:var(--field)">Índice = campo</b>, <b style="color:var(--cur)">corazón = corriente</b>, <b style="color:var(--force)">pulgar = fuerza</b>.</p></div>
+</div>
+    </aside>
+  </div>
+  <div class="boxes">
+    <div class="box"><h2>Qué está pasando</h2><div id="exp" aria-live="polite"></div></div>
+    <div class="box pqs"><h2>Para qué sirve</h2><p>Para ver que <b>un cable con corriente dentro de un campo magnético recibe una fuerza</b> (2ª ley) y sacar hacia dónde va con la regla de la mano izquierda. Esa fuerza es la que hace girar los motores y mueve los altavoces y las agujas de los aparatos de medida.</p></div><div class="box blue"><h2>2ª ley: dónde se usa</h2>
 <p>Un conductor con corriente dentro de un campo magnético sufre una <b>fuerza</b>. La fuerza es mayor cuanto más fuerte es el imán, más corriente pasa y más largo es el trozo de cable dentro del campo.</p>
 <ul><li><b>Motores eléctricos</b>: las fuerzas sobre las espiras hacen girar el rotor.</li>
 <li><b>Altavoces</b>: la bobina empuja la membrana.</li>
-<li><b>Aparatos de medida de aguja</b>: la fuerza mueve la aguja.</li></ul></div></div>
-    </div>
-    <aside class="panel"><div class="ctrl">
-  <button id="bOn" class="main">Dar corriente</button>
-  <button id="bInv">Cambiar el sentido de la corriente</button>
-  <button id="bMag">Dar la vuelta al imán</button>
-</div>
-<div class="inset"><svg id="ins" viewBox="0 0 300 225" aria-hidden="true"></svg><p class="cap">Regla de la <b>mano izquierda</b>: pon los tres dedos en ángulo recto. <b style="color:var(--field)">Índice = campo</b>, <b style="color:var(--cur)">corazón = corriente</b>, <b style="color:var(--force)">pulgar = fuerza</b>.</p></div></aside>
+<li><b>Aparatos de medida de aguja</b>: la fuerza mueve la aguja.</li></ul></div>
   </div>
+  <p class="foot">La hoja gris es el corte, en medio del hueco del imán: con «Ver el corte» la miras de frente, como en los apuntes. Toca el dibujo o el botón para dar o quitar corriente. Teclado: <kbd>Espacio</kbd> da o quita corriente, <kbd>Esc</kbd> vuelve al índice.</p>
   <a class="nextbig" href="induccion.html">Siguiente: T1.8 Tensión y corriente inducidas →</a>
 </main>
-<script>
-const NS='http://www.w3.org/2000/svg', $=id=>document.getElementById(id);
-const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e;};
+<script>(function(){var b=document.getElementById('themeBtn'),r=document.documentElement;
+ function cur(){var t=r.getAttribute('data-theme');if(t==='light'||t==='dark')return t;return (window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}
+ function paint(){var d=cur()==='dark';b.textContent=d?'☀️':'🌙';b.setAttribute('aria-label',d?'Cambiar a modo claro':'Cambiar a modo oscuro');b.title=b.getAttribute('aria-label');document.dispatchEvent(new CustomEvent('tema',{detail:cur()}));}
+ b.onclick=function(){var t=cur()==='dark'?'light':'dark';r.setAttribute('data-theme',t);try{localStorage.setItem('maq-tema',t);}catch(e){}paint();};
+ if(window.matchMedia)matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paint);
+ window.temaActual=cur;paint();})();</script>
+<script>(function(){ // tira del tema: esta animación queda como «vista» y las ya abiertas llevan ✓; Esc y Retroceso vuelven al índice
+  try {
+    var me = location.pathname.split('/').pop(); if (me && !/\.html$/.test(me)) me += '.html';
+    if (me) localStorage.setItem('maq-visto:' + me, '1');
+    document.querySelectorAll('.tnav .steps a').forEach(function(a){
+      if (localStorage.getItem('maq-visto:' + a.getAttribute('href'))) { a.classList.add('seen'); a.title = (a.title ? a.title + ' · ' : '') + 'ya la has visto'; }
+    });
+  } catch(e) {}
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' || e.key === 'Backspace') { var t = e.target.tagName; if (t !== 'INPUT' && t !== 'TEXTAREA' && t !== 'SELECT') { e.preventDefault(); location.href = 'index.html#animaciones'; } } });
+})();</script>
+<script type="module">
+const RAD = Math.PI / 180;
+const pdot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+function camara(az, el) {
+  const a = az * RAD, e = el * RAD, sa = Math.sin(a), ca = Math.cos(a), se = Math.sin(e), ce = Math.cos(e);
+  return { az, el, R: [ca, sa, 0], U: [-sa * se, ca * se, ce], V: [sa * ce, -ca * ce, se], K: 1, O: [0, 0] };
+}
+const pr = (C, p) => [C.O[0] + C.K * pdot(p, C.R), C.O[1] - C.K * pdot(p, C.U)];
+const hondo = (C, p) => pdot(p, C.V); // cuanto más grande, más cerca de quien mira
+// escala y origen para que todos los puntos quepan en W × H
+function ajusta(C, pts, W, H, pad, K) {
+  C.K = 1; C.O = [0, 0];
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  for (const p of pts) { const q = pr(C, p); x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); }
+  C.K = K || Math.min((W - 2 * pad) / (x1 - x0), (H - 2 * pad) / (y1 - y0));
+  C.O = [W / 2 - ((x0 + x1) / 2) * C.K, H / 2 - ((y0 + y1) / 2) * C.K];
+  return C;
+}
+const f1 = (v) => (Math.round(v * 10) / 10).toString();
+const camino = (C, pts, cerrado) => pts.length ? "M" + pts.map((p) => { const q = pr(C, p); return f1(q[0]) + " " + f1(q[1]); }).join("L") + (cerrado ? "Z" : "") : "";
+const LUZ = (() => { const l = [-0.5, -0.62, 0.6], n = Math.hypot(...l); return l.map((v) => v / n); })();
+// una cara plana: se pinta si mira hacia quien mira; las de arriba con el tono «top» y las demás con su sombra
+function cara(C, pts, n) {
+  if (pdot(n, C.V) <= 1e-4) return "";
+  const d = camino(C, pts, true);
+  const cls = n[2] > 0.9 ? 'iso-top' : 'iso-shade" data-shade="' + Math.min(3, Math.max(0, Math.floor(((pdot(n, LUZ) + 1) / 2) * 4)));
+  return '<path class="' + cls + '" d="' + d + '"/><path class="iso-line" data-tone="hi" d="' + d + '"/>';
+}
+// una caja alineada con los ejes, con su material
+function caja(C, x0, x1, y0, y1, z0, z1, mat, extra) {
+  const P = (x, y, z) => [x, y, z];
+  const c = [
+    [[P(x0, y0, z1), P(x1, y0, z1), P(x1, y1, z1), P(x0, y1, z1)], [0, 0, 1]],
+    [[P(x0, y0, z0), P(x1, y0, z0), P(x1, y0, z1), P(x0, y0, z1)], [0, -1, 0]],
+    [[P(x1, y0, z0), P(x1, y1, z0), P(x1, y1, z1), P(x1, y0, z1)], [1, 0, 0]],
+    [[P(x0, y1, z0), P(x0, y0, z0), P(x0, y0, z1), P(x0, y1, z1)], [-1, 0, 0]],
+    [[P(x1, y1, z0), P(x0, y1, z0), P(x0, y1, z1), P(x1, y1, z1)], [0, 1, 0]],
+  ];
+  return '<g class="iso-solid iso-face" data-mat="' + mat + '"' + (extra || "") + ">" + c.map(([p, n]) => cara(C, p, n)).join("") + "</g>";
+}
+// un prisma: unos contornos en el plano X-Z (el primero, el de fuera; los demás, huecos) estirados de y0 (delante) a y1.
+// Se pintan primero las paredes, de la más lejana a la más cercana, y al final la cara de delante.
+function prisma(C, contornos, y0, y1, mat) {
+  const area = (r) => r.reduce((s, p, i) => { const q = r[(i + 1) % r.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0) / 2;
+  const paredes = [];
+  contornos.forEach((r, k) => {
+    const sig = (area(r) > 0 ? 1 : -1) * (k === 0 ? 1 : -1);
+    for (let i = 0; i < r.length; i++) {
+      const a = r[i], b = r[(i + 1) % r.length], dx = b[0] - a[0], dz = b[1] - a[1], L = Math.hypot(dx, dz) || 1;
+      const n = [(sig * dz) / L, 0, (-sig * dx) / L];
+      const pts = [[a[0], y0, a[1]], [b[0], y0, b[1]], [b[0], y1, b[1]], [a[0], y1, a[1]]];
+      paredes.push({ h: hondo(C, [(a[0] + b[0]) / 2, (y0 + y1) / 2, (a[1] + b[1]) / 2]), s: cara(C, pts, n) });
+    }
+  });
+  paredes.sort((u, v) => u.h - v.h);
+  const delante = contornos.map((r) => camino(C, r.map(([x, z]) => [x, y0, z]), true)).join("");
+  return '<g class="iso-solid iso-face" data-mat="' + mat + '">' + paredes.map((p) => p.s).join("") +
+    '<path class="iso-shade" data-shade="3" fill-rule="evenodd" d="' + delante + '"/><path class="iso-line" data-tone="hi" d="' + delante + '"/></g>';
+}
+// texto pegado a una cara: u y v son las direcciones (unitarias) del renglón y de «hacia abajo» en el mundo
+function textoEn(C, p, u, v, txt, size, extra) {
+  const o = pr(C, p), a = pr(C, [p[0] + u[0], p[1] + u[1], p[2] + u[2]]), b = pr(C, [p[0] + v[0], p[1] + v[1], p[2] + v[2]]);
+  const m = [(a[0] - o[0]) / C.K, (a[1] - o[1]) / C.K, (b[0] - o[0]) / C.K, (b[1] - o[1]) / C.K, o[0], o[1]].map((x) => x.toFixed(4)).join(" ");
+  return '<text transform="matrix(' + m + ')" font-size="' + (size * C.K).toFixed(1) + '"' + (extra || "") + ">" + txt + "</text>";
+}
 
+const W0 = 660, H0 = 470;
+const $ = (id) => document.getElementById(id);
+const stage = document.querySelector(".iso-stage"), svg = stage.querySelector("svg"), cajaIso = document.querySelector(".iso"), readout = document.querySelector("[data-readout]");
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+
+// ---------- el modelo de la 2D, sin tocar (dibujo de 800 × 480; la y va hacia abajo)
 let cur='cable', on=false, s=1, b=1; // s: +1 la corriente sale; b: +1 campo hacia la derecha (N a la izquierda)
-let disp=0, phi=0.35, w=0, last=performance.now();
+let disp=0, phi=0.35, w=0;
 const CX=400, CY=240, R=110, B0=1, K=70;
 function wires(){
   if(cur==='cable') return [{x:CX,y:CY+disp,s:on?s:0}];
@@ -163,69 +455,18 @@ function trace(x0,y0,sg,W){
   }
   return {pts,closed:false};
 }
-function drawPoles(){
-  const g=$('gPoles');g.innerHTML='';
-  const L=b>0?'N':'S', Rr=b>0?'S':'N', col=p=>p==='N'?'#D9362E':'#8a939c';
-  el('rect',{x:0,y:20,width:90,height:440,rx:8,fill:col(L)},g);el('rect',{x:710,y:20,width:90,height:440,rx:8,fill:col(Rr)},g);
-  const t1=el('text',{x:45,y:256,'text-anchor':'middle','font-size':48,'font-weight':700,fill:'#fff'},g);t1.textContent=L;
-  const t2=el('text',{x:755,y:256,'text-anchor':'middle','font-size':48,'font-weight':700,fill:'#fff'},g);t2.textContent=Rr;
-}
-function drawLines(W){
-  const g=$('gLines');g.innerHTML='';
-  const seeds=[];for(let y=35;y<=445;y+=26)seeds.push([400,y]);
-  if(cur==='cable'&&on){const w=W[0];for(const d of [22,34])seeds.push([w.x,w.y-d],[w.x,w.y+d]);}
-  const seen=[];
-  for(const [sx,sy] of seeds){
-    const fw=trace(sx,sy,1,W);let p=fw.pts;
-    if(!fw.closed){const bw=trace(sx,sy,-1,W);p=bw.pts.reverse().concat(fw.pts.slice(1));}
-    // evita repetir la misma línea
-    const key=p.length>20?p[Math.floor(p.length/2)]:null;
-    el('path',{d:'M'+p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L'),class:'fl run'},g);
-    let acc=0,next=90;for(let i=1;i<p.length;i++){const[x1,y1]=p[i-1],[x2,y2]=p[i];acc+=Math.hypot(x2-x1,y2-y1);if(acc>=next){if(x2>100&&x2<700)el('polygon',{points:'7,0 -5,-5.5 -5,5.5',class:'arr',transform:`translate(${x2.toFixed(1)} ${y2.toFixed(1)}) rotate(${(Math.atan2(y2-y1,x2-x1)*180/Math.PI).toFixed(1)})`},g);next+=220;}}
-  }
-}
-function wireEl(g,w){
-  el('circle',{cx:w.x,cy:w.y,r:16,fill:'var(--cu)',stroke:'var(--ink)','stroke-width':2.2},g);
-  if(w.s>0)el('circle',{cx:w.x,cy:w.y,r:4.5,fill:'#1a1a1a'},g);
-  else if(w.s<0)el('path',{d:`M${w.x-7} ${w.y-7}l14 14m0-14l-14 14`,stroke:'#1a1a1a','stroke-width':2.6},g);
-}
-function force(g,x,y,dirY,len){
-  if(!dirY)return;const y2=y+dirY*len;
-  el('line',{x1:x,y1:y+dirY*20,x2:x,y2:y2-dirY*12,stroke:'var(--force)','stroke-width':6,'stroke-linecap':'round'},g);
-  el('polygon',{points:`${x},${y2} ${x-11},${y2-dirY*16} ${x+11},${y2-dirY*16}`,fill:'var(--force)'},g);
-}
-function drawObj(W){
-  const g=$('gObj');g.innerHTML='';
-  if(cur==='cable'){
-    el('line',{x1:CX,y1:0,x2:CX,y2:W[0].y-16,stroke:'var(--muted)','stroke-width':1.5,'stroke-dasharray':'3 5'},g); // hilos de los que cuelga
-    wireEl(g,W[0]);
-    if(on){force(g,W[0].x,W[0].y,-s*b,70);const t=el('text',{x:W[0].x+18,y:W[0].y-s*b*60+5,'font-size':17,'font-weight':700,fill:'var(--force)'},g);t.textContent='fuerza';}
-  }else{
-    const[a,c]=W;
-    el('line',{x1:a.x,y1:a.y,x2:c.x,y2:c.y,stroke:'var(--cu)','stroke-width':5,opacity:.55},g);
-    el('circle',{cx:CX,cy:CY,r:6,fill:'var(--ink)'},g);
-    el('circle',{cx:CX,cy:CY,r:R,fill:'none',stroke:'var(--line)','stroke-width':1.5,'stroke-dasharray':'4 6'},g);
-    wireEl(g,a);wireEl(g,c);
-    if(on){force(g,a.x,a.y,-a.s*b,60);force(g,c.x,c.y,-c.s*b,60);
-      const cw=s*b<0; // sentido de giro en pantalla
-      el('rect',{x:CX-150,y:448,width:300,height:26,rx:8,fill:'var(--card)',opacity:.9},g);const t=el('text',{x:CX,y:467,'text-anchor':'middle','font-size':18,'font-weight':700,fill:'var(--force)'},g);t.textContent=cw?'gira en sentido horario ↻':'gira en sentido antihorario ↺';}
-  }
-}
 function inset(W){
   const w=cur==='cable'?W[0]:(W[0].x>=CX?W[0]:W[1]);
   const sI=on?w.s:s, fy=-sI*b; // fuerza en pantalla (arriba = -1)
   let h='';
   const px=150,py=112;
   h+=`<rect x="${px-34}" y="${py-30}" width="68" height="60" rx="18" fill="#F3C9A2" stroke="#7a4a2c" stroke-width="1.8"/>`;
-  // índice = campo (horizontal)
   const ix=px+b*105;
   h+=`<line x1="${px}" y1="${py-6}" x2="${ix-b*10}" y2="${py-6}" stroke="var(--field)" stroke-width="6" stroke-linecap="round"/><polygon points="${ix},${py-6} ${ix-b*14},${py-15} ${ix-b*14},${py+3}" fill="var(--field)"/>`;
   h+=`<text x="${px+b*70}" y="${py-18}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--field)">índice: campo</text>`;
-  // pulgar = fuerza (vertical)
   const ty=py+fy*95;
   h+=`<line x1="${px-14}" y1="${py}" x2="${px-14}" y2="${ty-fy*10}" stroke="var(--force)" stroke-width="6" stroke-linecap="round"/><polygon points="${px-14},${ty} ${px-23},${ty-fy*14} ${px-5},${ty-fy*14}" fill="var(--force)"/>`;
   h+=`<text x="${px-24}" y="${py+fy*70}" text-anchor="end" font-size="13" font-weight="700" fill="var(--force)">pulgar:</text><text x="${px-24}" y="${py+fy*70+15}" text-anchor="end" font-size="13" font-weight="700" fill="var(--force)">fuerza</text>`;
-  // corazón = corriente (sale o entra)
   h+=`<circle cx="${px+12}" cy="${py+8}" r="13" fill="var(--card)" stroke="var(--cur)" stroke-width="3"/>`;
   h+=sI>0?`<circle cx="${px+12}" cy="${py+8}" r="4" fill="var(--cur)"/>`:`<path d="M${px+5} ${py+1}l14 14m0-14l-14 14" stroke="var(--cur)" stroke-width="3"/>`;
   h+=`<text x="${px+32}" y="${py+30}" font-size="13" font-weight="700" fill="var(--cur)">corazón: corriente</text>`;
@@ -237,36 +478,207 @@ const TXT={
   cable:()=>on?`El campo del cable se suma al del imán por un lado y se resta por el otro. Mira las líneas: <b>se amontonan en un lado</b> y se separan en el otro. Las líneas empujan al cable hacia donde hay menos: el cable se mueve hacia <b>${-s*b<0?'arriba':'abajo'}</b>.<br><br>Si cambias el sentido de la corriente <b>o</b> das la vuelta al imán, la fuerza cambia de sentido. Si cambias las dos cosas, no cambia.`:'Sin corriente, el cable cuelga quieto y las líneas del imán van rectas del N al S. <b>Da corriente</b> y mira qué pasa.',
   espira:()=>on?`En los dos lados de la espira la corriente va en sentidos contrarios, así que las fuerzas también: <b>un lado sube y el otro baja</b>. Las dos fuerzas juntas hacen <b>girar</b> la espira: es el principio del <b>motor eléctrico</b>.<br><br>Cada media vuelta, el <b>colector</b> cambia el sentido de la corriente en la espira para que siga girando siempre hacia el mismo lado.`:'La espira puede girar sobre su eje, en medio del imán. <b>Da corriente</b> y mira qué pasa.'
 };
-function frame(t){
-  const dt=Math.min(.05,(t-last)/1000);last=t;
-  if(cur==='cable'){const tgt=on?-s*b*90:0;disp+=(tgt-disp)*Math.min(1,dt*3);}
-  else{const tau=on?s*b*Math.abs(Math.cos(phi))*6+ s*b*0.6:0;w+=(tau-w*1.2)*dt;phi+=w*dt;}
-  const W=wires();drawLines(W);drawObj(W);
-  requestAnimationFrame(frame);
-}
-function texts(){const W=wires();inset(W);$('exp').innerHTML='<h2>Qué pasa</h2><p>'+TXT[cur]()+'</p>';$('bOn').textContent=on?'Quitar corriente':'Dar corriente';$('bOn').classList.toggle('on',on);drawPoles();}
-$('bOn').onclick=()=>{on=!on;texts();};
-$('bInv').onclick=()=>{s=-s;texts();};
-$('bMag').onclick=()=>{b=-b;texts();};
-document.querySelectorAll('.tabs button').forEach(x=>x.onclick=()=>{document.querySelectorAll('.tabs button').forEach(y=>y.setAttribute('aria-selected',y===x));cur=x.dataset.c;disp=0;w=0;texts();});
-texts();requestAnimationFrame(frame);
-setInterval(()=>{if(on)inset(wires());},200);
 
-</script>
-<script>(function(){ // tira del tema: esta animación queda como «vista» y las ya abiertas llevan ✓; Esc y Retroceso vuelven al índice
-  try {
-    var me = location.pathname.split('/').pop(); if (me && !/\.html$/.test(me)) me += '.html';
-    if (me) localStorage.setItem('maq-visto:' + me, '1');
-    document.querySelectorAll('.tnav .steps a').forEach(function(a){
-      if (localStorage.getItem('maq-visto:' + a.getAttribute('href'))) { a.classList.add('seen'); a.title = (a.title ? a.title + ' · ' : '') + 'ya la has visto'; }
-    });
-  } catch(e) {}
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' || e.key === 'Backspace') { var t = e.target.tagName; if (t !== 'INPUT' && t !== 'TEXTAREA' && t !== 'SELECT') { e.preventDefault(); location.href = 'index.html#animaciones'; } } });
-})();
-(function(){const b=document.getElementById('themeBtn'),r=document.documentElement;
- const cur=()=>{const t=r.getAttribute('data-theme');if(t==='light'||t==='dark')return t;return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';};
- const paint=()=>{const d=cur()==='dark';b.textContent=d?'☀️':'🌙';b.setAttribute('aria-label',d?'Cambiar a modo claro':'Cambiar a modo oscuro');b.title=b.getAttribute('aria-label');};
- b.onclick=()=>{const t=cur()==='dark'?'light':'dark';r.setAttribute('data-theme',t);try{localStorage.setItem('maq-tema',t);}catch(e){}paint();};paint();})();
+// ---------- el mundo (mm): X a la derecha (del N al S), Y hacia el fondo, Z arriba. El dibujo de la 2D es la hoja Y = 0, a 0,25 mm por punto
+const ES = 0.25, hoja = (u, v) => [(u - 400) * ES, 0, -(v - 240) * ES];
+const POLO = { x0: 77.5, x1: 100, y: 40, z: 55 }, LARGO = 70, TECHO = 82, RCU = 16 * ES;
+const VISTA = { iso: [34, 24], corte: [0, 0] };
+let lenta = false, t = 0, tMeta = 0, anim = 0, last = 0, lineasClave = '', lineasD = '';
+const ESQ = [];
+for (const x of [-POLO.x1, POLO.x1]) for (const y of [-LARGO - 8, POLO.y + 10]) for (const z of [-POLO.z - 6, TECHO + 4]) ESQ.push([x, y, z]);
+
+const tubo = (C, pts, r, cls = 'cu') => { const d = camino(C, pts); return '<path class="' + cls + '0" style="stroke-width:' + ((2 * r + 0.8) * C.K).toFixed(1) + '" d="' + d + '"/><path class="' + cls + '" style="stroke-width:' + (2 * r * C.K).toFixed(1) + '" d="' + d + '"/>'; };
+const puntos = (C, pts) => '<path class="corr" d="' + camino(C, pts) + '"/>';
+// una flecha gruesa en 3D (de p0 a p1)
+function flecha3(C, p0, p1, cls, grueso) {
+  const a = pr(C, p0), z = pr(C, p1), dx = z[0] - a[0], dy = z[1] - a[1], L = Math.hypot(dx, dy);
+  if (L < 6) return '';
+  const ux = dx / L, uy = dy / L, cab = Math.min(16, L * 0.45), g = grueso || 6, bx = z[0] - ux * cab, by = z[1] - uy * cab;
+  return '<line class="' + cls + '" x1="' + f1(a[0]) + '" y1="' + f1(a[1]) + '" x2="' + f1(bx + ux * 2) + '" y2="' + f1(by + uy * 2) + '" style="stroke-width:' + g + 'px"/>' +
+    '<polygon class="' + cls + 'p" points="' + f1(z[0]) + ',' + f1(z[1]) + ' ' + f1(bx - uy * g * 1.7) + ',' + f1(by + ux * g * 1.7) + ' ' + f1(bx + uy * g * 1.7) + ',' + f1(by - ux * g * 1.7) + '"/>';
+}
+// un polo del imán, con su letra en la cara de delante
+function polo(C, x0, x1, letra) {
+  return caja(C, x0, x1, -POLO.y, POLO.y, -POLO.z, POLO.z, letra === 'N' ? 'norte' : 'sur') + textoEn(C, [(x0 + x1) / 2 - 6, -POLO.y - 0.2, 7], [1, 0, 0], [0, 0, -1], letra, 20, ' class="letra"');
+}
+// un cilindro a lo largo de Y (el eje, el colector)
+function cilY(C, r, y0, y1, cls) {
+  const q = []; for (let i = 0; i < 24; i++) { const a = i / 24 * 2 * Math.PI; q.push(pr(C, [r * Math.cos(a), y0, r * Math.sin(a)]), pr(C, [r * Math.cos(a), y1, r * Math.sin(a)])); }
+  q.sort((u, v) => u[0] - v[0] || u[1] - v[1]);
+  const cr = (o, a, c) => (a[0] - o[0]) * (c[1] - o[1]) - (a[1] - o[1]) * (c[0] - o[0]), lo = [], hi = [];
+  for (const p of q) { while (lo.length > 1 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); }
+  for (const p of q.slice().reverse()) { while (hi.length > 1 && cr(hi[hi.length - 2], hi[hi.length - 1], p) <= 0) hi.pop(); hi.push(p); }
+  const casco = lo.slice(0, -1).concat(hi.slice(0, -1));
+  const tapa = []; for (let i = 0; i < 24; i++) { const a = i / 24 * 2 * Math.PI; tapa.push([r * Math.cos(a), y0, r * Math.sin(a)]); }
+  return '<path class="' + cls + '" d="M' + casco.map((p) => f1(p[0]) + ' ' + f1(p[1])).join('L') + 'Z"/><path class="' + cls + ' tapa" d="' + camino(C, tapa, true) + '"/>';
+}
+
+function dibuja() {
+  const e = t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+  const C = ajusta(camara(VISTA.iso[0] * (1 - e), VISTA.iso[1] * (1 - e)), ESQ, W0, H0, 14);
+  const W = wires(), N = b > 0 ? 'N' : 'S', Sd = b > 0 ? 'S' : 'N';
+  // los polos: el de la izquierda queda más lejos
+  $('gLejos').innerHTML = polo(C, -POLO.x1, -POLO.x0, N);
+  $('gCerca').innerHTML = polo(C, POLO.x0, POLO.x1, Sd);
+  // la hoja del corte (en medio del hueco) y las líneas del imán, como en la 2D
+  $('gHoja').innerHTML = '<path class="hoja" style="fill-opacity:' + (0.35 + 0.5 * e).toFixed(2) + '" d="' + camino(C, [hoja(92, 20), hoja(708, 20), hoja(708, 460), hoja(92, 460)], true) + '"/>';
+  const clave = W.map((q) => q.x.toFixed(1) + ',' + q.y.toFixed(1) + ',' + q.s).join(';') + b + cur + on;
+  if (clave !== lineasClave) {
+    lineasClave = clave;
+    const seeds = []; for (let y = 35; y <= 445; y += 26) seeds.push([400, y]);
+    if (cur === 'cable' && on) { const q = W[0]; for (const d of [22, 34]) seeds.push([q.x, q.y - d], [q.x, q.y + d]); }
+    lineasD = '';
+    for (const [sx, sy] of seeds) {
+      const fw = trace(sx, sy, 1, W); let p = fw.pts;
+      if (!fw.closed) { const bw = trace(sx, sy, -1, W); p = bw.pts.reverse().concat(fw.pts.slice(1)); }
+      lineasD += '@' + JSON.stringify(p.filter((_, i) => i % 2 === 0 || i === p.length - 1).map((q) => [+q[0].toFixed(1), +q[1].toFixed(1)]));
+    }
+  }
+  let l = '';
+  for (const tr of lineasD.split('@').slice(1)) {
+    const p = JSON.parse(tr), d = camino(C, p.map(([u, v]) => hoja(u, v)));
+    l += '<path class="fl" d="' + d + '"/><path class="fl puntos" d="' + d + '"/>';
+    let acc = 0, next = 90;
+    for (let i = 1; i < p.length; i++) {
+      const [x1, y1] = p[i - 1], [x2, y2] = p[i]; acc += Math.hypot(x2 - x1, y2 - y1);
+      if (acc >= next) { if (x2 > 100 && x2 < 700) { const a = Math.atan2(y2 - y1, x2 - x1), c = Math.cos(a), sn = Math.sin(a); l += '<path class="arr" d="' + camino(C, [[7, 0], [-5, -5.5], [-5, 5.5]].map(([x, y]) => hoja(x2 + x * c - y * sn, y2 + x * sn + y * c)), true) + '"/>'; } next += 220; }
+    }
+  }
+  $('gLineas').innerHTML = l;
+  // el conductor: lo de detrás de la hoja (Y > 0), antes; lo de delante, después
+  let det = '', del = '', fl = '';
+  const ve = 1 - e;
+  if (cur === 'cable') {
+    const z = -disp * ES, ya = LARGO - 8;
+    det += '<path class="hilo" d="' + camino(C, [[0, ya, TECHO], [0, ya, z]]) + '"/>' + tubo(C, [[0, LARGO, z], [0, 0, z]], RCU);
+    del += tubo(C, [[0, 0, z], [0, -LARGO, z]], RCU) + '<path class="hilo" d="' + camino(C, [[0, -ya, TECHO], [0, -ya, z]]) + '"/>';
+    if (on) { const ida = [[0, LARGO, z], [0, 0, z]], vuelta = [[0, 0, z], [0, -LARGO, z]]; if (s > 0) { det += puntos(C, ida); del += puntos(C, vuelta); } else { det += puntos(C, vuelta.slice().reverse()); del += puntos(C, ida.slice().reverse()); } }
+    det = caja(C, -3, 3, -LARGO - 4, LARGO + 4, TECHO, TECHO + 4, 'soporte') + det;
+    // las tres flechas de la regla de la mano izquierda, junto al cable
+    if (on) {
+      const y0 = -LARGO * 0.78, o = [0, y0, z];
+      fl += '<g style="opacity:' + ve.toFixed(2) + '">' + flecha3(C, o, [b * 30, y0, z], 'fcampo', 5) + flecha3(C, [0, y0 + s * 4, z], [0, y0 - s * 26, z], 'fcorr', 5) + '</g>';
+      const pc = pr(C, [b * 33, y0, z + 3]), pi = pr(C, [0, -LARGO - 6, z - 3]);
+      if (ve > 0.05) fl += '<text class="tcampo" style="opacity:' + ve.toFixed(2) + '" x="' + f1(pc[0]) + '" y="' + f1(pc[1]) + '" text-anchor="' + (b > 0 ? 'start' : 'end') + '">campo</text><text class="tcorr" style="opacity:' + ve.toFixed(2) + '" x="' + f1(pi[0]) + '" y="' + f1(pi[1] + 14) + '" text-anchor="middle">corriente</text>';
+      const fz = s * b;
+      const yf = 12 * (1 - e);
+      fl += flecha3(C, [0, yf, z + fz * 5], [0, yf, z + fz * 22], 'ffuerza', 6);
+      const pf = pr(C, [0, yf, z + fz * 17]);
+      fl += '<text class="tfuerza" x="' + f1(pf[0] + 12) + '" y="' + f1(pf[1] + 5) + '">fuerza</text>';
+    }
+  } else {
+    // la espira: dos lados largos (a lo largo de Y) en (X, Z) = (r cos φ, r sin φ) y el contrario; se cierra por detrás y, por delante, va al colector
+    const r = R * ES, L = 38, ca = Math.cos(phi), sa = Math.sin(phi), A = [r * ca, r * sa], Cc = [-r * ca, -r * sa], YC = -L - 14;
+    det += tubo(C, [[A[0], 0, A[1]], [A[0], L, A[1]], [Cc[0], L, Cc[1]], [Cc[0], 0, Cc[1]]], RCU * 0.8);
+    // por delante, cada lado baja hacia el eje y llega a su mitad del colector
+    const pa = [[A[0], 0, A[1]], [A[0], -L, A[1]], [A[0] * 0.2, -L - 6, A[1] * 0.2], [A[0] * 0.12, YC + 2, A[1] * 0.12]];
+    const pc = [[Cc[0], 0, Cc[1]], [Cc[0], -L, Cc[1]], [Cc[0] * 0.2, -L - 6, Cc[1] * 0.2], [Cc[0] * 0.12, YC + 2, Cc[1] * 0.12]];
+    del += tubo(C, pa, RCU * 0.8) + tubo(C, pc, RCU * 0.8);
+    if (on && W[0].s) {
+      // la corriente: con sA > 0 va por el lado A hacia ti (sale en el corte), baja al colector, vuelve por el lado C hacia el fondo y cierra por detrás
+      const sA = W[0].s > 0, sen = (q) => sA ? q : q.slice().reverse();
+      det += puntos(C, sen([[A[0], L, A[1]], [A[0], 0, A[1]]])) + puntos(C, sen([[Cc[0], 0, Cc[1]], [Cc[0], L, Cc[1]]])) + puntos(C, sen([[Cc[0], L, Cc[1]], [A[0], L, A[1]]]));
+      del += puntos(C, sen(pa)) + puntos(C, sen(pc.slice().reverse()));
+    }
+    // el eje, el colector (dos medias cañas de cobre) y las dos escobillas
+    del += cilY(C, 2.4, YC - 14, L + 10, 'eje');
+    del += cilY(C, 8, YC + 4, YC - 8, 'colector');
+    for (const g of [phi + Math.PI / 2, phi - Math.PI / 2]) { const p0 = [8.1 * Math.cos(g), YC - 8, 8.1 * Math.sin(g)], p1 = [8.1 * Math.cos(g), YC + 4, 8.1 * Math.sin(g)]; if (-Math.cos(g) * C.V[0] * 0 + pdot([Math.cos(g), 0, Math.sin(g)], C.V) > 0) del += '<path class="raja" d="' + camino(C, [p0, p1]) + '"/>'; }
+    for (const sg of [1, -1]) {
+      del += caja(C, sg > 0 ? 8 : -16, sg > 0 ? 16 : -8, YC - 5, YC + 1, -3.5, 3.5, 'escobilla');
+      del += '<path class="cable ' + (on ? (sg * s > 0 ? 'rojo' : 'azul') : 'apagado') + '" d="' + camino(C, [[sg * 16, YC - 2, 0], [sg * 24, YC - 2, 0], [sg * 24, YC - 2, -34]]) + '"/>';
+    }
+    // la corriente, con flechas rojas grandes: por los dos lados largos (al lado del cobre, por fuera) y por el lado de detrás
+    if (on && W[0].s) {
+      const ida = W[0].s > 0; // lado a: hacia ti
+      for (const [q, sg] of [[A, ida ? -1 : 1], [Cc, ida ? 1 : -1]]) {
+        const n = Math.hypot(q[0], q[1]) || 1, ox = q[0] / n * 5.5, oz = q[1] / n * 5.5;
+        fl += flecha3(C, [q[0] + ox, -sg * 12 + 2, q[1] + oz], [q[0] + ox, sg * 16 + 2, q[1] + oz], 'fcorr', 4.5);
+      }
+      const m = [(A[0] + Cc[0]) / 2, L + 5, (A[1] + Cc[1]) / 2], dx = (ida ? A[0] - Cc[0] : Cc[0] - A[0]) * 0.32, dz = (ida ? A[1] - Cc[1] : Cc[1] - A[1]) * 0.32;
+      fl += flecha3(C, [m[0] - dx, m[1], m[2] - dz], [m[0] + dx, m[1], m[2] + dz], 'fcorr', 4.5);
+    }
+    // los dos lados se llaman a y b (la gráfica dice cómo va la corriente por el lado a)
+    for (const [q, nm] of [[A, 'a'], [Cc, 'b']]) { const n = Math.hypot(q[0], q[1]) || 1, pp = pr(C, [q[0] * (1 + 9 / n), -L - 2, q[1] * (1 + 9 / n)]); fl += '<text class="tlado" style="opacity:' + ve.toFixed(2) + '" x="' + f1(pp[0]) + '" y="' + f1(pp[1] + 5) + '" text-anchor="middle">' + nm + '</text>'; }
+    // las fuerzas, una en cada lado
+    if (on) for (const [q, wq] of [[A, W[0]], [Cc, W[1]]]) { const fz = wq.s * b; if (fz) fl += flecha3(C, [q[0], -L * 0.5, q[1] + fz * 4], [q[0], -L * 0.5, q[1] + fz * 19], 'ffuerza', 5); }
+  }
+  $('gDetras').innerHTML = det; $('gDetras').style.opacity = ve.toFixed(2);
+  $('gDelante').innerHTML = del; $('gDelante').style.opacity = ve.toFixed(2);
+  $('gFlechas').innerHTML = fl;
+  // en el corte, el dibujo de la 2D: el cable de punta con ⊙ o ⊗ (y, en la espira, la línea entre los dos lados y el eje)
+  let cc = '';
+  if (e > 0.02) {
+    const rr = 16 * ES * C.K, mk = (q) => { const p = pr(C, hoja(q.x, q.y)); let h = '<g transform="translate(' + f1(p[0]) + ' ' + f1(p[1]) + ')"><circle r="' + rr.toFixed(1) + '" class="cw"/>'; if (q.s > 0) h += '<circle r="' + (rr * .28).toFixed(1) + '" class="mk"/>'; else if (q.s < 0) h += '<path class="mkx" style="stroke-width:' + (rr * .16).toFixed(1) + '" d="M' + f1(-rr * .44) + ' ' + f1(-rr * .44) + 'L' + f1(rr * .44) + ' ' + f1(rr * .44) + 'M' + f1(rr * .44) + ' ' + f1(-rr * .44) + 'L' + f1(-rr * .44) + ' ' + f1(rr * .44) + '"/>'; return h + '</g>'; };
+    if (cur === 'cable') cc += '<path class="hilo2" d="' + camino(C, [hoja(CX, 0), hoja(CX, W[0].y - 16)]) + '"/>' + mk(W[0]);
+    else { const [a, c] = W; cc += '<path class="radio" d="' + camino(C, [hoja(a.x, a.y), hoja(c.x, c.y)]) + '"/>'; const circ = []; for (let i = 0; i <= 48; i++) circ.push(hoja(CX + R * Math.cos(i / 48 * 2 * Math.PI), CY + R * Math.sin(i / 48 * 2 * Math.PI))); cc += '<path class="giro" d="' + camino(C, circ) + '"/>'; const o = pr(C, hoja(CX, CY)); cc += '<circle cx="' + f1(o[0]) + '" cy="' + f1(o[1]) + '" r="' + (6 * ES * C.K).toFixed(1) + '" class="ejep"/>' + mk(a) + mk(c); for (const [q, nm] of [[a, 'a'], [c, 'b']]) { const d = Math.hypot(q.x - CX, q.y - CY) || 1, pp = pr(C, hoja(q.x + (q.x - CX) / d * 34, q.y + (q.y - CY) / d * 34)); cc += '<text class="tlado" x="' + f1(pp[0]) + '" y="' + f1(pp[1] + 6) + '" text-anchor="middle">' + nm + '</text>'; } }
+  }
+  $('gCorte').innerHTML = cc; $('gCorte').style.opacity = e.toFixed(2);
+  // rótulos
+  let ro = '';
+  if (cur === 'espira' && on) ro += '<text class="tgiro" x="' + (W0 / 2) + '" y="' + (H0 - 12) + '" text-anchor="middle">' + (s * b < 0 ? 'gira en sentido horario ↻' : 'gira en sentido antihorario ↺') + '</text>';
+  $('gRot').innerHTML = ro;
+}
+
+function paso(now) {
+  const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60; last = now;
+  let sigue = false;
+  if (t !== tMeta) { t = still.matches ? tMeta : tMeta > t ? Math.min(tMeta, t + dt / 0.9) : Math.max(tMeta, t - dt / 0.9); sigue = true; }
+  const vel = (still.matches ? 0.4 : 1) * (lenta ? 0.25 : 1);
+  if (cur === 'cable') { const tgt = on ? -s * b * 90 : 0; if (Math.abs(tgt - disp) > 0.05) { disp += (tgt - disp) * Math.min(1, dt * 3); sigue = true; } else disp = tgt; }
+  else { const tau = on ? s * b * Math.abs(Math.cos(phi)) * 6 + s * b * 0.6 : 0; w += (tau - w * 1.2) * dt * vel; phi += w * dt * vel; if (on || Math.abs(w) > 0.01) sigue = true; else w = 0; }
+  if (cur === 'espira') { reloj += dt * (lenta ? 0.25 : 1); const W = wires(); hist.push([reloj, on ? W[0].s : 0, on ? s : 0]); while (hist.length && hist[0][0] < reloj - VENT) hist.shift(); grafica(); }
+  dibuja();
+  anim = sigue ? requestAnimationFrame(paso) : 0;
+  if (!sigue) last = 0;
+}
+// la gráfica del sentido de la corriente: arriba, por los cables de las escobillas (siempre igual); abajo, por el lado a de la espira (cambia cada media vuelta)
+const VENT = 6; let reloj = 0, hist = [];
+function grafica() {
+  const g = $('graf'); if (!g) return;
+  const X0 = 64, X1 = 292, fila = (y0, k, cls, txt) => {
+    let h = '<line x1="' + X0 + '" y1="' + y0 + '" x2="' + X1 + '" y2="' + y0 + '" class="g-cero"/>';
+    const et = k === 1 ? ['sale ⊙', 'entra ⊗'] : ['un sentido', 'el otro'];
+    h += '<text x="' + (X0 - 6) + '" y="' + (y0 - 9) + '" class="g-eje" text-anchor="end">' + et[0] + '</text><text x="' + (X0 - 6) + '" y="' + (y0 + 17) + '" class="g-eje" text-anchor="end">' + et[1] + '</text>';
+    h += '<text x="' + X0 + '" y="' + (y0 - 24) + '" class="g-tit">' + txt + '</text>';
+    if (hist.length > 1) {
+      const t1 = hist[hist.length - 1][0], xs = (tt) => X1 - (t1 - tt) / VENT * (X1 - X0);
+      let d = '', prev = null;
+      for (const q of hist) { const x = xs(q[0]).toFixed(1), y = (y0 - q[k] * 13).toFixed(1); if (prev === null) d += 'M' + x + ' ' + y; else { if (prev !== y) d += 'L' + x + ' ' + prev; d += 'L' + x + ' ' + y; } prev = y; }
+      h += '<path class="' + cls + '" d="' + d + '"/>';
+      if (k === 1) for (let i = 1; i < hist.length; i++) if (hist[i][1] !== hist[i - 1][1] && hist[i][1] && hist[i - 1][1]) { const x = xs(hist[i][0]).toFixed(1); h += '<line x1="' + x + '" y1="' + (y0 - 20) + '" x2="' + x + '" y2="' + (y0 + 20) + '" class="g-col"/>'; }
+    }
+    return h;
+  };
+  g.innerHTML = fila(42, 2, 'g-esc', 'Por los cables de las escobillas') + fila(122, 1, 'g-esp', 'Por el lado a de la espira') + '<text x="' + X1 + '" y="158" class="g-eje" text-anchor="end">ahora →</text>';
+}
+const mueve = () => { if (!anim) anim = requestAnimationFrame(paso); };
+let tick = 0;
+function texts() {
+  const W = wires(); inset(W); $('exp').innerHTML = '<p>' + TXT[cur]() + '</p>';
+  const bt = $('bOn'); bt.innerHTML = (on ? 'Quitar corriente' : 'Dar corriente') + '<span class="small">tecla Espacio</span>'; bt.classList.toggle('on', on); bt.setAttribute('aria-pressed', String(on));
+  stage.setAttribute('aria-pressed', String(on));
+  readout.textContent = on ? (cur === 'cable' ? 'Fuerza hacia ' + (-s * b < 0 ? 'arriba' : 'abajo') : (s * b < 0 ? 'Gira: horario ↻' : 'Gira: antihorario ↺')) : 'Sin corriente';
+  document.querySelectorAll('#sV button').forEach((x) => x.setAttribute('aria-pressed', String((x.dataset.v === 'corte') === (tMeta === 1))));
+  $('pGraf').hidden = cur !== 'espira'; $('pLenta').hidden = cur !== 'espira'; $('bLenta').setAttribute('aria-pressed', String(lenta)); if (cur !== 'espira') { hist = []; } grafica();
+  lineasClave = ''; mueve(); dibuja();
+}
+const toggle = () => { on = !on; texts(); };
+$('bOn').onclick = toggle;
+$('bInv').onclick = () => { s = -s; texts(); };
+$('bMag').onclick = () => { b = -b; texts(); };
+$('bLenta').onclick = () => { lenta = !lenta; texts(); };
+document.querySelectorAll('.tabs button').forEach((x) => x.onclick = () => { document.querySelectorAll('.tabs button').forEach((y) => y.setAttribute('aria-selected', y === x)); cur = x.dataset.c; disp = 0; w = 0; texts(); });
+document.querySelectorAll('#sV button').forEach((x) => x.addEventListener('click', () => { tMeta = x.dataset.v === 'corte' ? 1 : 0; texts(); }));
+stage.addEventListener('click', toggle);
+stage.addEventListener('keydown', (ev) => { if (ev.key === ' ' || ev.key === 'Enter') { ev.preventDefault(); toggle(); } });
+document.addEventListener('keydown', (ev) => { const x = ev.target; if (ev.key === ' ' && x.tagName !== 'BUTTON' && x.tagName !== 'INPUT' && x !== stage) { ev.preventDefault(); toggle(); } });
+setInterval(() => { if (on) inset(wires()); }, 200);
+const pinta = () => cajaIso.setAttribute('data-theme', window.temaActual() === 'dark' ? 'dark' : 'light');
+document.addEventListener('tema', pinta);
+pinta();
+window.__iso = { toggle, get on() { return on; }, caso: (c) => document.querySelector('[data-c="' + c + '"]').click(), corte: (v) => document.querySelector('#sV [data-v="' + (v ? 'corte' : 'iso') + '"]').click(), inv: () => $('bInv').click(), iman: () => $('bMag').click(), fase: (p) => { phi = p; dibuja(); } };
+texts();
 </script>
 </body>
 </html>
