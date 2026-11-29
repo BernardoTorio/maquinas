@@ -86,8 +86,8 @@ Las de los Temas 4 y 5 ya se enseñan (las dos desde el 17/11/2026; las del 4, t
 | Tema 4 | 4.13 | `dev_imb2_bobinas.html` | Devanados imbricados de doble capa, de la tabla a la caja: paso entero, grupos pares en la misma ranura, uniones; V y W simplificadas o enteras |
 | Tema 4 | 4.14 a 4.16 | `dev_conc_grupos.html` | Devanados concéntricos, de la tabla a la caja: bobina pequeña y amplitud, grupos, por polos o polos consecuentes |
 | Tema 5 | 5.1 | `motor_generador.html` | Motor o generador: coche eléctrico (acelerar, soltar el pedal, bajar un puerto) y central de bombeo; reto ¿motor o generador? |
-| Tema 5 | 5.3 | `partes_motor.html` | Las partes del motor: se desmonta en 4 pasos, jaula o rótor bobinado, corte de frente y reto de encontrar piezas |
-| Tema 5 | 5.4 | `campo_giratorio.html` | Campo giratorio, polos, frecuencia, carga e intercambio de fases |
+| Tema 5 | 5.3 | `partes_motor.html` | **Animación 3D** (three.js, unos 600 KB): el motor se abre a lo largo del eje, se gira y se toca cada pieza; jaula o rótor bobinado y jaula sin chapas |
+| Tema 5 | 5.4 | `campo_giratorio.html` | **Animación isométrica** (kit de Anatomy): campo giratorio con 2, 4 o 6 polos, frecuencia de 1 a 60 Hz, cámara lenta o velocidad real, carga e intercambio de fases |
 | Tema 5 | 5.4.2 a 5.8 | `curva_par.html` | Curvas de par e intensidad, deslizamiento, térmico |
 | Tema 5 | 5.6 | `placa_bornes.html` | Estrella o triángulo según la placa y la red |
 | Tema 5 | 5.7 | `arranques.html` | Directo, estrella-triángulo, arrancador suave y variador |
@@ -116,8 +116,12 @@ Las de los Temas 4 y 5 ya se enseñan (las dos desde el 17/11/2026; las del 4, t
 - Orden de los pasos (24/11/2026, lo pidió el profesor; es la tabla de pasos del formulario): en los imbricados, primero los grupos impares (los de la tabla) y se cierran con sus saltos; después los pares (en una capa, desde la ranura siguiente a la que llega el primer haz; en doble capa, en esa misma) y se cierran; luego, «principio largo, final corto» y las uniones. En el concéntrico, primero los lados del grupo (U lados, m ranuras libres y otros U), sin cerrar; después se cierran las bobinas, luego los otros grupos y los saltos. **Las uniones, siguiendo la corriente y un paso para cada cosa** (25/11/2026): desde U1 por el grupo 1 hasta su F; «¿por polos o por polos consecuentes?» y la unión al F o al P del grupo 2; la corriente por el grupo 2; la unión al 3… Lo que queda libre al final es U2.
 - Mismos criterios que los dibujos del tema: U rojo, V azul, W verde; cabezas arriba; saltos, uniones y cables abajo; doble capa continua arriba y discontinua abajo; cables a la caja siempre en vertical; flechas solo en U; S grises en los polos consecuentes.
 
-### Las del Tema 5 nuevas (5.1, 5.3 y 5.9)
-- Se editan directamente, como las otras del tema (cada `.html` lleva todo dentro; la cabecera de estilos es la de `campo_giratorio.html`). Si cambia la tira, se pasa `tira_tema.py`.
+### Las del Tema 5: 5.3 y 5.4, generadas (desde el 29/11/2026)
+- `partes_motor.html` (animación 3D) y `campo_giratorio.html` (animación isométrica) las eligió el profesor entre dos versiones de cada una y sustituyen a las de antes en 2D, con el mismo nombre (las de antes están en el historial de git, en el commit `4349796`). **No se editan a mano**: salen de los generadores del proyecto «Materiales para instituto», en `claude/maquinas/T5_3d_iso/` (cómo se regeneran, en `claude/maquinas/T5_3d_iso_estado.md`; las pautas, en las skills `animacion-isometrica` y `godogen-web-3d`). La tira del tema la llevan puesta por su generador (`marco_maq.mjs`, lista `TIRA`): si cambia la tira del Tema 5, se cambia allí y se regeneran, además de pasar `tira_tema.py` a las demás.
+- El campo giratorio se abre en «Cámara lenta» (el campo de 2 polos a 50 Hz da una vuelta cada 8 s); a «Velocidad real», cuando gira demasiado rápido para verlo, las flechas se quedan transparentes y la jaula se ve como un borrón.
+
+### Las del Tema 5 de 5.1 y 5.9
+- Se editan directamente, como las otras del tema (cada `.html` lleva todo dentro; la cabecera de estilos es la de `curva_par.html`). Si cambia la tira, se pasa `tira_tema.py`.
 - `motor_generador.html` tiene dos dibujos: uno ancho y otro estrecho para el móvil (menos de 560 px).
 - `averias_motor.html`: motor de 5,5 kW, Δ 400 V 11 A / Y 690 V 6,4 A, red de 400 V (va en triángulo), bobinas de 1,8 Ω, aislamiento bueno «> 999 MΩ» (como en `aislamiento.html`). Las 8 averías: falta una fase (fusible fundido), derivación a masa (salta el diferencial), sobrecarga, térmico mal regulado (ruleta a 8 A), espiras en cortocircuito (1,4 Ω), dos fases cambiadas, estrella en vez de triángulo y rodamientos gastados. Para medir en Ω o con el megóhmetro hay que quitar antes la tensión (consignar) y las chapas y los cables. Con la fase que falta y el contactor cerrado, ese borne marca unos 200 V con las otras (le llega por las bobinas); con el contactor abierto, 0 V.
 - En el Word del tema, los tres llevan su recuadro «MÍRALO EN MARCHA» con QR (en el 5.1, el 5.3 y el 5.9).
