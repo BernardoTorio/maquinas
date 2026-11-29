@@ -125,6 +125,7 @@ Las de los Temas 4 y 5 ya se enseñan (las dos desde el 17/11/2026; las del 4, t
 - `motor_generador.html` tiene dos dibujos: uno ancho y otro estrecho para el móvil (menos de 560 px).
 - `averias_motor.html`: motor de 5,5 kW, Δ 400 V 11 A / Y 690 V 6,4 A, red de 400 V (va en triángulo), bobinas de 1,8 Ω, aislamiento bueno «> 999 MΩ» (como en `aislamiento.html`). Las 8 averías: falta una fase (fusible fundido), derivación a masa (salta el diferencial), sobrecarga, térmico mal regulado (ruleta a 8 A), espiras en cortocircuito (1,4 Ω), dos fases cambiadas, estrella en vez de triángulo y rodamientos gastados. Para medir en Ω o con el megóhmetro hay que quitar antes la tensión (consignar) y las chapas y los cables. Con la fase que falta y el contactor cerrado, ese borne marca unos 200 V con las otras (le llega por las bobinas); con el contactor abierto, 0 V.
 - En el Word del tema, los tres llevan su recuadro «MÍRALO EN MARCHA» con QR (en el 5.1, el 5.3 y el 5.9).
+- Apuntes del Tema 5 (PDF de 12 páginas desde el 29/11/2026): incluyen el punto **5.10 Ampliación: los motores del coche eléctrico** (sin animación ni QR), y el recuadro del 5.3 dice «Abre el motor en 3D, gíralo y toca cada pieza…».
 
 ### Al añadir, quitar o reordenar una animación
 1. `index.html`: una línea en `ANIM` (o en `HERR`, si es una herramienta de la práctica).
