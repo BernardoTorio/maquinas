@@ -19,7 +19,7 @@ test_intermedio.html       Test intermedio (100 preguntas; las de la práctica, 
 test_intermedio_2.html     Test intermedio 2 (100 preguntas sobre lo que explican las animaciones)
 *.html                     una animación por archivo (en la raíz)
 temas/                     apuntes en PDF (T1_T3_Electromagnetismo_Transformadores_Maquinas.pdf, T4_Devanados_Maquinas.pdf, T5_Motores_electricos_Maquinas.pdf, T6_Variadores_Maquinas.pdf)
-practicas/                 enunciados y hojas de las prácticas en PDF (P1_Maquinas.pdf, P1_Hoja_ensayos_Maquinas.pdf, P1_Resultados_4_trafos.pdf,
+practicas/                 enunciados y hojas de las prácticas en PDF (P1_Maquinas.pdf, P1_Hoja_ensayos_Maquinas.pdf, P1_Resultados_4_trafos.pdf, Resumen_Practica1_Maquinas_2MB.pdf,
                            P2_Maquinas.pdf, P2_Plantilla_24_ranuras_Maquinas.pdf, P2_Plantilla_36_ranuras_Maquinas.pdf)
 .github/, .lycheeignore    revisión de enlaces al subir (ver «Comprobaciones automáticas»)
 subir.bat                  publica todo con doble clic
