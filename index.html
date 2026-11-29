@@ -134,6 +134,39 @@ details.grp summary{color:var(--ink)}
 .tema .chips a.missing:after{font-weight:400;margin-left:.3em}
 .sec.mas{margin-top:22px}
 .pblk+.pblk{margin-top:34px}
+/* ===== retoques de interfaz (29/11/2026): «make-interfaces-feel-better» + «antialgorithm» (opción B); igual en las cuatro webs ===== */
+/* 1 · zona de toque: los accesos de cada tema, a 44 px como el resto de los botones */
+.tema .chips a{min-height:44px}
+/* 2 · al pulsar, los botones se hunden 2 px, como un pulsador del aula; las tarjetas grandes cambian de fondo */
+.folder,.ahora .acts a,.ahora .ruta a,.tema .chips a,.themebtn{transition:transform .08s ease-out}
+.folder:active,.ahora .acts a:active,.ahora .ruta a:active,.tema .chips a:active,.themebtn:active{transform:translateY(2px)}
+a.card:active,.pdf:active,details.grp summary:active{background:var(--bg)}
+/* 3 · títulos sin una palabra suelta en la última línea */
+h1,h2,h3{text-wrap:balance}
+.card p,.pdf small,.ahora .acts a small{text-wrap:pretty}
+/* 4 · con el teclado, lo que tiene el foco se marca como un pulsador fijado en las animaciones: recuadro amarillo */
+a.card:focus-visible,.pdf:focus-visible,.folder:focus-visible,details.grp summary:focus-visible,
+.ahora .acts a:focus-visible,.ahora .ruta a:focus-visible,.tema .chips a:focus-visible,.themebtn:focus-visible{outline:3px solid #F2B400;outline-offset:2px;background:rgba(242,180,0,.18)}
+/* 5 · el fondo del título de un grupo, con la misma esquina que su recuadro */
+details.grp summary:hover,details.grp summary:focus-visible{border-radius:5px}
+/* 6 · el tema que se da ahora «tiene corriente»: los puntos amarillos de las animaciones bajan por su barra verde */
+.ahora,.tema.hoy{position:relative}
+.ahora::before,.tema.hoy::before{content:"";position:absolute;left:-6px;top:6px;bottom:6px;width:4px;pointer-events:none;
+  background:radial-gradient(circle,#FFE28A 1.5px,transparent 2px) 0 0/4px 18px repeat-y;animation:tension .9s linear infinite}
+@keyframes tension{to{background-position:0 18px}}
+@media (prefers-reduced-motion: reduce){
+  .folder,.ahora .acts a,.ahora .ruta a,.tema .chips a,.themebtn{transition:none}
+  .folder:active,.ahora .acts a:active,.ahora .ruta a:active,.tema .chips a:active,.themebtn:active{transform:none;border-color:var(--green)}
+  .ahora::before,.tema.hoy::before{animation:none}
+}
+/* ===== distribución (29/11/2026): las tarjetas, 4 columnas en el ordenador y 2 en el móvil; igual en las cuatro webs ===== */
+.cards2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cards2 a.card{flex-direction:column;align-items:flex-start;gap:10px;padding:14px}
+.cards2 .card h2{font-size:1.05rem;line-height:1.25}
+.cards2 .card p{font-size:.9rem;line-height:1.4}
+@media (min-width:1000px){main{max-width:1180px}.cards2{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:700px){.cards2{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:4px 8px 10px}
+  .cards2 a.card{padding:12px 10px}.cards2 .card h2{font-size:1rem}.cards2 .card p{font-size:.86rem}}
 </style>
 </head>
 <body>
