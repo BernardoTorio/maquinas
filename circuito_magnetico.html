@@ -9,61 +9,67 @@
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <script>(function(){try{var t=localStorage.getItem('maq-tema');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <style>
-:root{--bg:#EEF1F4;--ink:#1a1a1a;--muted:#56606b;--card:#fff;--line:#cfd6de;--acc:#1F4E79;--field:#2E75B6;--cu:#C87533;--fe:#9aa5b1;
-  --cF:#7B4FA0;--cH:#2E75B6;--cB:#C0602B;--cP:#6A9A1F;
+:root{--bg:#EEF1F4;--ink:#1a1a1a;--muted:#56606b;--card:#fff;--line:#cfd6de;--acc:#1F4E79;--field:#2E75B6;--cu:#C87533;--cur:#D9362E;--gray:#8a939c;--force:#3F8F2A;--ph1:#D9362E;--ph2:#2E75B6;--ph3:#3F8F2A;--steel:#9aa5b1;--steel2:#c3cbd3;--warn:#C00000;--ok:#3F8F2A;--grid:#e3e8ee;
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15191e;--ink:#eef1f4;--muted:#a9b3bd;--card:#1f252c;--line:#36404b;--acc:#8EC1F0;--field:#6FAEE8;--fe:#5d6873;--cF:#B58BDB;--cH:#6FAEE8;--cB:#EE9A62;--cP:#9BCB4F}}
-:root[data-theme="dark"]{--bg:#15191e;--ink:#eef1f4;--muted:#a9b3bd;--card:#1f252c;--line:#36404b;--acc:#8EC1F0;--field:#6FAEE8;--fe:#5d6873;--cF:#B58BDB;--cH:#6FAEE8;--cB:#EE9A62;--cP:#9BCB4F}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15191e;--ink:#eef1f4;--muted:#a9b3bd;--card:#1f252c;--line:#36404b;--acc:#8EC1F0;--field:#6FAEE8;--force:#7BC45A;--ph1:#F06A5F;--ph2:#6FAEE8;--ph3:#7BC45A;--steel:#5d6874;--steel2:#3e4852;--warn:#FF7B72;--ok:#7BC45A;--grid:#2a323b}}
+:root[data-theme="dark"]{--bg:#15191e;--ink:#eef1f4;--muted:#a9b3bd;--card:#1f252c;--line:#36404b;--acc:#8EC1F0;--field:#6FAEE8;--force:#7BC45A;--ph1:#F06A5F;--ph2:#6FAEE8;--ph3:#7BC45A;--steel:#5d6874;--steel2:#3e4852;--warn:#FF7B72;--ok:#7BC45A;--grid:#2a323b}
 *,*::before,*::after{box-sizing:inherit}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",Verdana,Arial,sans-serif;font-size:18px;line-height:1.45}
-main{max-width:1180px;margin:0 auto;padding:22px 16px 36px}
+main{max-width:1180px;margin:0 auto;padding:16px 16px 36px}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid var(--acc);color:var(--acc);background:var(--card);font-weight:700;font-size:.95rem;text-decoration:none}
+.back:hover,.back:focus-visible{background:var(--acc);color:#fff;outline:none}
+.crumbs{font-size:.88rem;color:var(--muted);flex:1 1 auto}
+.crumbs a{color:var(--muted)} .crumbs b{color:var(--ink)}
+.theme{font:inherit;font-size:.9rem;font-weight:700;padding:7px 12px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .top{border-bottom:4px solid var(--acc);padding-bottom:8px;margin-bottom:16px}
 .top small{color:var(--muted);font-weight:700}
 h1{margin:2px 0 4px;font-size:clamp(1.5rem,3.6vw,2.2rem);line-height:1.15;color:var(--acc)}
 .sub{margin:0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.stage,.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+.stage svg{display:block;width:100%;height:auto;touch-action:manipulation;user-select:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.88rem;color:var(--muted);padding:6px 6px 2px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.panel{padding:14px 16px}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.ctrl button,.seg button{font:inherit;font-weight:700;padding:11px 12px;border-radius:10px;border:2px solid var(--acc);cursor:pointer;flex:1 1 120px;background:var(--card);color:var(--acc)}
+.ctrl button.main{background:var(--acc);color:#fff}
+.ctrl button.main.on{background:var(--cur);border-color:var(--cur)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
+.seg button{flex:1 1 70px;padding:8px 8px;font-size:.92rem;border-width:2px}
+.seg button[aria-pressed="true"],.ctrl button[aria-pressed="true"]:not(.main){background:var(--acc);color:#fff}
+.lab{font-weight:700;font-size:.95rem;margin:2px 0 2px}
+.sl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;font-size:.95rem;margin-bottom:12px}
+.sl label{font-weight:700} .sl output{font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums}
+.sl input{grid-column:1/3}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #F2B400;outline-offset:2px}
+.read{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+.read div{border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+.read small{display:block;color:var(--muted);font-size:.8rem}
+.read b{font-size:1.25rem;font-variant-numeric:tabular-nums}
+.state{border-radius:10px;padding:8px 12px;font-weight:700;margin-bottom:10px;background:var(--grid)}
+.state.ok{background:rgba(63,143,42,.16);color:var(--ok)} .state.bad{background:rgba(217,54,46,.15);color:var(--warn)} .state.mid{background:rgba(242,180,0,.2)}
 .boxes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
 @media (max-width:620px){.boxes{grid-template-columns:1fr}}
 .box{border-radius:12px;padding:14px 16px;font-size:1rem;line-height:1.45;margin:0;background:var(--card);border:1px solid var(--line)}
 .box h2{font-size:1.05rem;margin:0 0 6px;color:var(--acc)}
 .box.blue{background:rgba(46,117,182,.10);border-left:6px solid var(--field)}
-.boxes.wide{grid-template-columns:1fr 2fr}
-.boxes.wide ul{columns:2;column-gap:26px}.boxes.wide li{break-inside:avoid}
-@media (max-width:620px){.boxes.wide{grid-template-columns:1fr}.boxes.wide ul{columns:1}}
-.box ul{margin:0;padding-left:18px}.box li{margin-bottom:6px}
-.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;align-items:start}
-@media (max-width:860px){.grid{grid-template-columns:1fr}}
-.stage,.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
-.stage>svg{display:block;width:100%;height:auto}
-.panel{padding:14px 16px}
-.ctl{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;margin-bottom:10px;font-size:.95rem}
-.ctl label{font-weight:700}
-.ctl output{font-weight:700;min-width:70px;text-align:right}
-input[type=range]{width:100%;accent-color:var(--acc)}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0 12px;font-size:.95rem}
-.row button{font:inherit;font-weight:700;padding:8px 12px;border-radius:9px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.row button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
-button:focus-visible,input:focus-visible{outline:3px solid #F2B400;outline-offset:2px}
-.mag{margin:0 0 8px}
-.mag .h{display:flex;justify-content:space-between;font-size:.95rem}
-.mag .h b{font-size:1rem}
-.mag .h span{color:var(--muted);font-size:.85rem}
-.bar{height:16px;background:var(--line);border-radius:8px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;border-radius:8px;transition:width .4s}
-.mag p{margin:2px 0 0;font-size:.86rem;color:var(--muted)}
-.note{background:rgba(46,117,182,.10);border-left:5px solid var(--field);border-radius:6px;padding:8px 12px;font-size:.93rem;margin-top:10px;min-height:3em}
-.fl{fill:none;stroke:var(--field);stroke-width:2;stroke-dasharray:8 8;animation:run 1s linear infinite}
-@keyframes run{to{stroke-dashoffset:-16}}
-@media (prefers-reduced-motion:reduce){.fl{animation:none}}
+.box.green{background:rgba(63,143,42,.10);border-left:6px solid var(--force)}
+.box ul,.box ol{margin:0;padding-left:20px}.box li{margin-bottom:6px}
+.box p{margin:0 0 8px}
+.box li.on{background:rgba(242,180,0,.25);border-radius:6px}
+.hint{font-size:.88rem;color:var(--muted);margin:6px 4px 0}
+svg text{font-family:"Atkinson Hyperlegible",Verdana,Arial,sans-serif}
+.hit{cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.inset{border:1px dashed var(--line);border-radius:10px;padding:6px;margin-bottom:6px}
+.inset svg{display:block;width:100%;height:auto}
+.cap{margin:2px 4px 0;font-size:.85rem;color:var(--muted)}
 
-.back{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:7px 14px;border-radius:999px;border:2px solid var(--acc);color:var(--acc);background:var(--card);font-weight:700;font-size:.95rem;text-decoration:none}
-.back:hover,.back:focus-visible{background:var(--acc);color:#fff;outline:none}
-/* --- barra de arriba: volver, dónde estás y modo claro/oscuro (como en los Temas 5 y 6) --- */
-.tbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-.tbar .back{margin:0}
-.crumbs{font-size:.88rem;color:var(--muted);flex:1 1 auto}
-.crumbs a{color:var(--muted)} .crumbs b{color:var(--ink)}
-.theme{font:inherit;font-size:.9rem;font-weight:700;padding:7px 12px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 /* --- tira del tema, «Para qué sirve» y botón Siguiente (como las del Tema 6 de Automatismos) --- */
 .tnav{--tok:#2E8B3E;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 14px}
 .tnav a{text-decoration:none;color:var(--ink);border:2px solid var(--line);border-radius:10px;font-weight:700;background:var(--card);min-height:44px;display:flex;align-items:center;justify-content:center;padding:0 12px}
@@ -104,102 +110,329 @@ button:focus-visible,input:focus-visible{outline:3px solid #F2B400;outline-offse
 .topbar .crumbs b{color:var(--ink)}
 .themebtn{flex:none;width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--ink);font-size:1.15rem;cursor:pointer;line-height:1;padding:0}
 @media (max-width:620px){.topbar .crumbs{display:none}}
+
+.side,.izq{display:flex;flex-direction:column;gap:14px;min-width:0}
+.izq .panel h2{font-size:1.05rem;margin:0 0 8px;color:var(--acc)}
+.side .panel h2{font-size:1.05rem;margin:0 0 8px;color:var(--acc)}
+.side .ctrl:last-child,.side .seg:last-child{margin-bottom:0}
+.ctrl button .small{font-size:.82rem;font-weight:400;display:block;opacity:.8}
+.estado{font-weight:700;margin:0;font-variant-numeric:tabular-nums}
+.lista{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr;gap:6px;font-size:.93rem}
+.lista i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-2px;border:1px solid #0003}
+.nota{font-size:.86rem;color:var(--muted);margin:8px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:inherit;font-size:.9rem;font-weight:700;padding:7px 10px;min-height:40px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--card)}
+.stage{position:relative}
+.foot{color:var(--muted);font-size:.9rem;margin:14px 2px 0}
+kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;font-family:inherit;font-size:.85em}
+.box.b4{border-left:6px solid var(--field);background:rgba(46,117,182,.10)}
+@media (max-width:860px){.izq{display:contents}.izq>.stage{order:1}.grid>.side{order:2}.izq>.panel{order:3}}
+.boxes.tres{grid-template-columns:1fr 1fr 1fr}
+@media (max-width:980px){.boxes.tres{grid-template-columns:1fr}}
+
+
+
+.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+
+.iso[data-theme="light"] [data-mat="hierro"]{--anatomy-paper:hsl(214 12% 61%);--anatomy-face:hsl(214 12% 67%);--anatomy-top:hsl(214 12% 73%);--anatomy-lit-top:hsl(214 12% 73%);--anatomy-lit-shade:hsl(214 12% 61%);--anatomy-shade-0:hsl(214 12% 48%);--anatomy-shade-1:hsl(214 12% 55%);--anatomy-shade-2:hsl(214 12% 61%);--anatomy-shade-3:hsl(214 12% 67%);--anatomy-hi:hsl(214 9.600000000000001% 18%);--anatomy-mid:hsl(214 9.600000000000001% 30%);--anatomy-lo:hsl(214 9.600000000000001% 42%);--anatomy-faint:hsl(214 9.600000000000001% 52%)}
+.iso[data-theme="light"] [data-mat="fuente"]{--anatomy-paper:hsl(210 10% 83%);--anatomy-face:hsl(210 10% 89%);--anatomy-top:hsl(210 10% 95%);--anatomy-lit-top:hsl(210 10% 95%);--anatomy-lit-shade:hsl(210 10% 83%);--anatomy-shade-0:hsl(210 10% 70%);--anatomy-shade-1:hsl(210 10% 77%);--anatomy-shade-2:hsl(210 10% 83%);--anatomy-shade-3:hsl(210 10% 89%);--anatomy-hi:hsl(210 8% 40%);--anatomy-mid:hsl(210 8% 52%);--anatomy-lo:hsl(210 8% 64%);--anatomy-faint:hsl(210 8% 74%)}
+.iso:not([data-theme="light"]) [data-mat="hierro"]{--anatomy-paper:hsl(214 12% 37%);--anatomy-face:hsl(214 12% 42%);--anatomy-top:hsl(214 12% 47%);--anatomy-lit-top:hsl(214 12% 47%);--anatomy-lit-shade:hsl(214 12% 37%);--anatomy-shade-0:hsl(214 12% 27%);--anatomy-shade-1:hsl(214 12% 32%);--anatomy-shade-2:hsl(214 12% 37%);--anatomy-shade-3:hsl(214 12% 42%);--anatomy-hi:hsl(214 9.600000000000001% 84%);--anatomy-mid:hsl(214 9.600000000000001% 66%);--anatomy-lo:hsl(214 9.600000000000001% 55%);--anatomy-faint:hsl(214 9.600000000000001% 48%)}
+.iso:not([data-theme="light"]) [data-mat="fuente"]{--anatomy-paper:hsl(210 10% 48%);--anatomy-face:hsl(210 10% 53%);--anatomy-top:hsl(210 10% 58%);--anatomy-lit-top:hsl(210 10% 58%);--anatomy-lit-shade:hsl(210 10% 48%);--anatomy-shade-0:hsl(210 10% 38%);--anatomy-shade-1:hsl(210 10% 43%);--anatomy-shade-2:hsl(210 10% 48%);--anatomy-shade-3:hsl(210 10% 53%);--anatomy-hi:hsl(210 8% 95%);--anatomy-mid:hsl(210 8% 77%);--anatomy-lo:hsl(210 8% 66%);--anatomy-faint:hsl(210 8% 59%)}
+
+.iso{min-width:0}
+.iso-figure{margin:0}
+.iso-plate{padding:40px 14px 44px;box-shadow:none;border-radius:8px;background:radial-gradient(circle at 50% 35%,var(--card),var(--bg))}
+.iso-plate-corner{font-family:inherit;font-size:12px;letter-spacing:0;text-transform:none!important}
+.iso-plate-corner[data-corner="fig"],.iso-plate-corner[data-corner="readout"]{color:var(--ink);font-weight:700}
+.iso-plate-corner[data-corner="title"],.iso-plate-corner[data-corner="hint"]{color:var(--muted)}
+.iso-stage{outline-offset:4px;touch-action:none}
+.iso-stage svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.iso-face path.iso-line{stroke-width:.7px}
+svg text{font-family:"Atkinson Hyperlegible",Verdana,Arial,sans-serif}
+@media (max-width:560px){.iso-plate{padding:36px 6px 40px}.iso-plate-corner[data-corner="hint"]{bottom:0}.iso-plate-corner[data-corner="title"]{display:none}}
+
+:root{--fe:#9aa5b1;--cF:#7B4FA0;--cH:#2E75B6;--cB:#C0602B;--cP:#6A9A1F}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--fe:#5d6873;--cF:#B58BDB;--cH:#6FAEE8;--cB:#EE9A62;--cP:#9BCB4F}}
+:root[data-theme="dark"]{--fe:#5d6873;--cF:#B58BDB;--cH:#6FAEE8;--cB:#EE9A62;--cP:#9BCB4F}
+.iso-stage{cursor:pointer}
+.cu0{fill:none;stroke:#5a2f0f;stroke-linecap:round;stroke-linejoin:round}
+.cu{fill:none;stroke:#D2803A;stroke-linecap:round;stroke-linejoin:round}
+.iso:not([data-theme="light"]) .cu{stroke:#C47431}
+.corr{fill:none;stroke:#FFE28A;stroke-width:2.6px;stroke-linecap:round;stroke-dasharray:.1 12;animation:corre 1.6s linear infinite}
+.fl{fill:none;stroke:var(--field);stroke-width:1.6px;stroke-linejoin:round}
+.fl.puntos{stroke:#fff;stroke-width:2.4px;stroke-linecap:round;stroke-dasharray:.1 17;animation:corre 1.4s linear infinite}
+.iso:not([data-theme="light"]) .fl.puntos{stroke:#eaf4ff}
+.fl.debil{stroke-dasharray:5 6;opacity:.6}
+.fl.puntos.debil{stroke-dasharray:.1 13;opacity:.8}
+@keyframes corre{to{stroke-dashoffset:-36}}
+.media{fill:none;stroke:var(--ink);stroke-width:1.1px;stroke-dasharray:1.5 5;stroke-linecap:round;opacity:.55}
+.fantasma{fill:none;stroke:var(--muted);stroke-width:1.5px;stroke-dasharray:6 6}
+.cable{fill:none;stroke-width:2.8px;stroke-linejoin:round;stroke-linecap:round}
+.cable.rojo{stroke:#D9362E}.cable.apagado{stroke:#e39a95}.cable.azul{stroke:#2E75B6}
+.iso:not([data-theme="light"]) .cable.apagado{stroke:#7a4d4a}
+.borne{stroke:#1a2430;stroke-width:1px}.borne.mas{fill:#D9362E}.borne.menos{fill:#2E75B6}
+.pantalla{fill:#18222c;stroke:#0b1117;stroke-width:1px}
+.tx{fill:var(--muted);font-size:12px}
+.tx.fuerte{fill:var(--ink);font-weight:700}
+.tx.digitos{fill:#9BE58A;font-weight:700}
+.tx.azul{fill:var(--field);font-weight:700}
+.flecha{fill:none;stroke:var(--field);stroke-width:3px}
+.punta{fill:var(--field);stroke:none}
+.iso-stage[data-on="0"] .corr,.iso-stage[data-on="0"] .fl{display:none}
+.ctl{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;margin-bottom:10px;font-size:.95rem}
+.ctl label{font-weight:700}
+.ctl output{font-weight:700;min-width:70px;text-align:right;color:var(--acc)}
+.ctl input{accent-color:var(--acc)}
+.mag{margin:0 0 8px}
+.mag .h{display:flex;justify-content:space-between;gap:8px;font-size:.95rem}
+.mag .h b{font-size:1rem}
+.mag .h span{color:var(--muted);font-size:.85rem;text-align:right}
+.bar{height:16px;background:var(--line);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:8px;transition:width .4s}
+#mano svg{display:block;width:100%;max-width:230px;height:auto;margin:0 auto}
+.m-fe{fill:var(--fe);stroke:var(--ink);stroke-width:1.2}
+.m-cu{fill:var(--cu);stroke:var(--ink);stroke-width:.8}
+.m-i{fill:#D9362E}
+.m-fl{stroke:var(--field);stroke-width:4}
+.m-flp{fill:var(--field)}
+.m-tx{fill:var(--field);font-weight:700;font-size:15px}
 </style>
 </head>
 <body>
 <main>
   <header class="topbar"><div class="tb-left"><a class="tbback" href="index.html#animaciones" title="Volver al índice (tecla Esc)">← Volver al índice</a><nav class="crumbs" aria-label="Dónde estás"><span class="in"><a href="index.html">Máquinas Eléctricas</a><span class="sep">›</span><a href="index.html#animaciones">Animaciones</a><span class="sep">›</span><a href="index.html#animaciones">Tema 1</a><span class="sep">›</span><b>T1.3 a 1.5 El circuito magnético</b></span></nav></div><button id="themeBtn" class="themebtn" type="button" aria-label="Cambiar modo claro u oscuro">🌙</button></header>
   <nav class="tnav" aria-label="Animaciones del Tema 1"><a class="tarr" href="flujo_induccion.html" aria-label="Anterior: Campo, flujo e inducción">‹ T1.2 y 1.3</a><span class="where">Tema 1 · 3 de 9</span><a class="tarr" href="campo_corriente.html" aria-label="Siguiente: La corriente crea un campo magnético">T1.6 ›</a><div class="steps"><a href="imanes_lineas.html" title="Imanes y líneas de fuerza">T1.2</a><a href="flujo_induccion.html" title="Campo, flujo e inducción">T1.2 y 1.3</a><a href="circuito_magnetico.html" class="cur" aria-current="page" title="La bobina y el circuito magnético">T1.3 a 1.5</a><a href="campo_corriente.html" title="La corriente crea un campo magnético">T1.6</a><a href="fuerza_conductor.html" title="Fuerza sobre un conductor con corriente">T1.7</a><a href="induccion.html" title="Tensión y corriente inducidas">T1.8</a><a href="curva_magnetizacion.html" title="Curva de magnetización">T1.9</a><a href="histeresis.html" title="Histéresis magnética">T1.10</a><a href="foucault.html" title="Corrientes de Foucault">T1.11</a></div></nav>
-  <header class="top">
-    <small>Máquinas Eléctricas 2MB · Tema 1 · Puntos 1.3, 1.4 y 1.5</small>
-    <h1>La bobina y el circuito magnético</h1>
-    <p class="sub">Cambia una cosa cada vez y mira qué barras se mueven y cuáles no.</p>
-  </header>
-
+  <header class="top"><small>Máquinas Eléctricas 2MB · Tema 1 · Puntos 1.3, 1.4 y 1.5</small><h1>La bobina y el circuito magnético</h1><p class="sub">Cambia una cosa cada vez y mira qué barras se mueven y cuáles no.</p></header>
   <div class="grid">
-    <div class="left">
-    <div class="stage">
-      <svg id="sv" viewBox="0 0 760 460" role="img" aria-label="Circuito magnético con bobina y núcleo">
-        <g id="gHB"></g><g id="gCore"></g><g id="gLines"></g><g id="gCoil"></g><g id="gTxt"></g>
-      </svg>
+    <div class="izq">
+      <div class="stage"><div class="iso" data-theme="light"><figure class="iso-figure"><div class="iso-plate"><div class="iso-plate-corners" aria-hidden="true"><span class="iso-plate-corner" data-corner="fig">T1.3 a 1.5</span><span class="iso-plate-corner" data-corner="title">El circuito magnético</span><span class="iso-plate-corner" data-corner="hint">Toca el dibujo</span><span class="iso-plate-corner" data-corner="readout" data-readout></span></div><div class="iso-stage" tabindex="0" role="button" aria-pressed="true" aria-label="Circuito magnético: pulsa Espacio o Intro para conectar o desconectar la fuente"><svg xmlns="http://www.w3.org/2000/svg" class="iso-svg" viewBox="0 0 660 470" role="img" aria-label="Una fuente alimenta una bobina enrollada en la pata izquierda de un núcleo de hierro con forma de marco. Las líneas de flujo dan la vuelta por dentro del núcleo."><g id="gAtras"></g><g id="gNucleo"></g><g id="gFlujo"></g><g id="gDelante"></g><g id="gTxt"></g></svg></div></div></figure></div></div>
+      <div class="panel"><h2>Los colores</h2><ul class="lista"><li><i style="background:hsl(214 12% 64%)"></i>Núcleo de hierro (chapas)</li><li><i style="background:#D2803A"></i>Bobina de cobre</li><li><i style="background:#2E75B6"></i>Líneas de flujo, por dentro del núcleo</li><li><i style="background:#FFE28A"></i>Puntos claros: la corriente por la bobina y los cables</li></ul></div>
     </div>
-    <div class="boxes wide b3">
-      <div class="box blue">
-        <h2>Qué está pasando</h2>
-        <div id="note"></div>
-      </div>
-        <div class="box pqs"><h2>Para qué sirve</h2><p>Para entender <b>de qué depende el flujo de un núcleo</b>: la corriente y las espiras dan el empuje, y el material, la longitud, el grosor y los cortes de aire deciden cuánto flujo sale. Por eso los transformadores llevan un núcleo de hierro cerrado.</p></div>
-      <div class="box">
-        <h2>Qué es cada barra</h2>
-        <ul>
-          <li><b style="color:var(--cF)">Fuerza magnetomotriz</b>: el "empuje" que da la bobina. Sube con más corriente o más espiras.</li>
-          <li><b style="color:var(--cH)">Intensidad de campo</b>: ese empuje repartido a lo largo del circuito. Si el circuito es más largo, toca a menos por cada metro. No depende del material.</li>
-          <li><b style="color:var(--cB)">Inducción</b>: cuántas líneas hay en cada cm² del núcleo, es decir, lo juntas que van. Aquí sí importa el material.</li>
-          <li><b style="color:var(--cP)">Flujo</b>: todas las líneas que dan la vuelta por el núcleo. Con un núcleo más grueso caben más.</li>
-        </ul>
-      </div>
-    </div>
-    </div>
-
-    <aside class="panel">
-      <div class="ctl">
-        <label for="rI">Corriente</label><input id="rI" type="range" min="0" max="5" step="0.5" value="2"><output id="oI"></output>
-        <label for="rN">Espiras</label><input id="rN" type="range" min="100" max="500" step="50" value="250"><output id="oN"></output>
-        <label for="rL">Longitud</label><input id="rL" type="range" min="0" max="4" step="1" value="1"><output id="oL"></output>
-        <label for="rS">Grosor</label><input id="rS" type="range" min="0" max="4" step="1" value="2"><output id="oS"></output>
-      </div>
-      <div class="row"><b>Núcleo:</b>
-        <button data-m="fe" aria-pressed="true">Hierro</button>
-        <button data-m="air" aria-pressed="false">Sin núcleo (aire)</button>
-      </div>
-      <div class="row"><b>Entrehierro:</b>
-        <button data-g="0" aria-pressed="true">Núcleo cerrado</button>
-        <button data-g="1" aria-pressed="false">Con un corte de aire</button>
-      </div>
-      <div class="row"><button id="bHand" aria-pressed="true">✋ Mano derecha: sí</button></div>
-
-      <div class="mag"><div class="h"><b style="color:var(--cF)">Fuerza magnetomotriz</b><span>amperio-vuelta (A·v)</span></div>
-        <div class="bar"><i id="bF" style="background:var(--cF)"></i></div></div>
-      <div class="mag"><div class="h"><b style="color:var(--cH)">Intensidad de campo</b><span>amperio-vuelta por metro (A·v/m)</span></div>
-        <div class="bar"><i id="bH" style="background:var(--cH)"></i></div></div>
-      <div class="mag"><div class="h"><b style="color:var(--cB)">Inducción</b><span>tesla (T)</span></div>
-        <div class="bar"><i id="bB" style="background:var(--cB)"></i></div></div>
-      <div class="mag"><div class="h"><b style="color:var(--cP)">Flujo</b><span>weber (Wb)</span></div>
-        <div class="bar"><i id="bP" style="background:var(--cP)"></i></div></div>
+    <aside class="side">
+      <div class="panel">
+  <div class="ctrl"><button id="bOn" class="main on" aria-pressed="true">Desconectar la fuente<span class="small">tecla Espacio</span></button></div>
+  <div class="ctl">
+    <label for="rI">Corriente</label><input id="rI" type="range" min="0" max="5" step="0.5" value="2"><output id="oI"></output>
+    <label for="rN">Espiras</label><input id="rN" type="range" min="100" max="500" step="50" value="250"><output id="oN"></output>
+    <label for="rL">Longitud</label><input id="rL" type="range" min="0" max="4" step="1" value="1"><output id="oL"></output>
+    <label for="rS">Grosor</label><input id="rS" type="range" min="0" max="4" step="1" value="2"><output id="oS"></output>
+  </div>
+  <p class="lab">Núcleo</p>
+  <div class="seg"><button data-m="fe" aria-pressed="true">Hierro</button><button data-m="air" aria-pressed="false">Sin núcleo (aire)</button></div>
+  <p class="lab">Entrehierro</p>
+  <div class="seg"><button data-g="0" aria-pressed="true">Núcleo cerrado</button><button data-g="1" aria-pressed="false">Con un corte de aire</button></div>
+</div>
+<div class="panel">
+  <div class="mag"><div class="h"><b style="color:var(--cF)">Fuerza magnetomotriz</b><span>amperio-vuelta (A·v)</span></div><div class="bar"><i id="bF" style="background:var(--cF)"></i></div></div>
+  <div class="mag"><div class="h"><b style="color:var(--cH)">Intensidad de campo</b><span>amperio-vuelta por metro (A·v/m)</span></div><div class="bar"><i id="bH" style="background:var(--cH)"></i></div></div>
+  <div class="mag"><div class="h"><b style="color:var(--cB)">Inducción</b><span>tesla (T)</span></div><div class="bar"><i id="bB" style="background:var(--cB)"></i></div></div>
+  <div class="mag"><div class="h"><b style="color:var(--cP)">Flujo</b><span>weber (Wb)</span></div><div class="bar"><i id="bP" style="background:var(--cP)"></i></div></div>
+</div>
+<div class="panel">
+  <div class="ctrl"><button id="bHand" aria-pressed="true">✋ Mano derecha: sí</button></div>
+  <div id="mano"><svg id="svMano" viewBox="0 -40 260 290" aria-label="La mano derecha coge la bobina: los dedos van como la corriente y el pulgar marca el sentido del flujo" role="img"></svg></div>
+</div>
     </aside>
   </div>
+  <div class="boxes">
+    <div class="box"><h2>Qué está pasando</h2><div id="exp" aria-live="polite"></div></div>
+    <div class="box pqs"><h2>Para qué sirve</h2><p>Para entender <b>de qué depende el flujo de un núcleo</b>: la corriente y las espiras dan el empuje, y el material, la longitud, el grosor y los cortes de aire deciden cuánto flujo sale. Por eso los transformadores llevan un núcleo de hierro cerrado.</p></div><div class="box"><h2>Qué es cada barra</h2><ul>
+  <li><b style="color:var(--cF)">Fuerza magnetomotriz</b>: el "empuje" que da la bobina. Sube con más corriente o más espiras.</li>
+  <li><b style="color:var(--cH)">Intensidad de campo</b>: ese empuje repartido a lo largo del circuito. Si el circuito es más largo, toca a menos por cada metro. No depende del material.</li>
+  <li><b style="color:var(--cB)">Inducción</b>: cuántas líneas hay en cada cm² del núcleo, es decir, lo juntas que van. Aquí sí importa el material.</li>
+  <li><b style="color:var(--cP)">Flujo</b>: todas las líneas que dan la vuelta por el núcleo. Con un núcleo más grueso caben más.</li></ul></div>
+  </div>
+  <p class="foot">El corte de aire está dibujado más ancho que de verdad (las cuentas son con 2 mm), para que se vea. Toca el dibujo o el botón para conectar o desconectar la fuente. Teclado: <kbd>Espacio</kbd> conecta o desconecta, <kbd>Esc</kbd> vuelve al índice.</p>
   <a class="nextbig" href="campo_corriente.html">Siguiente: T1.6 La corriente crea un campo magnético →</a>
 </main>
-
-<script>
-const NS='http://www.w3.org/2000/svg', $=id=>document.getElementById(id);
-const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e;};
-const LEN=[0.4,0.6,0.8,1.0,1.2], LENTXT=['muy corto','corto','medio','largo','muy largo'];
-const SEC=[4,7,10,13,16], SECTXT=['muy fino','fino','medio','grueso','muy grueso'];
-let mat='fe', gap=0, showHand=true;
-const mu0=4e-7*Math.PI, mur=800, Bsat=1.6, g=0.002;
-
-function Bfe(H){return Bsat*Math.tanh(mur*mu0*H/Bsat);}
-function calc(){
-  const I=+$('rI').value, N=+$('rN').value, L=LEN[$('rL').value], S=SEC[$('rS').value];
-  const F=N*I, H=F/L;
-  let B;
-  if(mat==='air') B=mu0*H;
-  else if(!gap) B=Bfe(H);
-  else { // hierro + corte de aire: repartir el empuje
-    let lo=0,hi=Bsat*0.9999;
-    for(let k=0;k<60;k++){const b=(lo+hi)/2; const Hfe=Bsat/(mur*mu0)*Math.atanh(Math.min(b/Bsat,0.99999)); const need=Hfe*L+b/mu0*g; need>F?hi=b:lo=b;}
-    B=(lo+hi)/2;
-  }
-  return {I,N,L,S,F,H,B,P:B*S*1e-4};
+<script>(function(){var b=document.getElementById('themeBtn'),r=document.documentElement;
+ function cur(){var t=r.getAttribute('data-theme');if(t==='light'||t==='dark')return t;return (window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}
+ function paint(){var d=cur()==='dark';b.textContent=d?'☀️':'🌙';b.setAttribute('aria-label',d?'Cambiar a modo claro':'Cambiar a modo oscuro');b.title=b.getAttribute('aria-label');document.dispatchEvent(new CustomEvent('tema',{detail:cur()}));}
+ b.onclick=function(){var t=cur()==='dark'?'light':'dark';r.setAttribute('data-theme',t);try{localStorage.setItem('maq-tema',t);}catch(e){}paint();};
+ if(window.matchMedia)matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paint);
+ window.temaActual=cur;paint();})();</script>
+<script>(function(){ // tira del tema: esta animación queda como «vista» y las ya abiertas llevan ✓; Esc y Retroceso vuelven al índice
+  try {
+    var me = location.pathname.split('/').pop(); if (me && !/\.html$/.test(me)) me += '.html';
+    if (me) localStorage.setItem('maq-visto:' + me, '1');
+    document.querySelectorAll('.tnav .steps a').forEach(function(a){
+      if (localStorage.getItem('maq-visto:' + a.getAttribute('href'))) { a.classList.add('seen'); a.title = (a.title ? a.title + ' · ' : '') + 'ya la has visto'; }
+    });
+  } catch(e) {}
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' || e.key === 'Backspace') { var t = e.target.tagName; if (t !== 'INPUT' && t !== 'TEXTAREA' && t !== 'SELECT') { e.preventDefault(); location.href = 'index.html#animaciones'; } } });
+})();</script>
+<script type="module">
+const RAD = Math.PI / 180;
+const pdot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+function camara(az, el) {
+  const a = az * RAD, e = el * RAD, sa = Math.sin(a), ca = Math.cos(a), se = Math.sin(e), ce = Math.cos(e);
+  return { az, el, R: [ca, sa, 0], U: [-sa * se, ca * se, ce], V: [sa * ce, -ca * ce, se], K: 1, O: [0, 0] };
+}
+const pr = (C, p) => [C.O[0] + C.K * pdot(p, C.R), C.O[1] - C.K * pdot(p, C.U)];
+const hondo = (C, p) => pdot(p, C.V); // cuanto más grande, más cerca de quien mira
+// escala y origen para que todos los puntos quepan en W × H
+function ajusta(C, pts, W, H, pad, K) {
+  C.K = 1; C.O = [0, 0];
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  for (const p of pts) { const q = pr(C, p); x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); }
+  C.K = K || Math.min((W - 2 * pad) / (x1 - x0), (H - 2 * pad) / (y1 - y0));
+  C.O = [W / 2 - ((x0 + x1) / 2) * C.K, H / 2 - ((y0 + y1) / 2) * C.K];
+  return C;
+}
+const f1 = (v) => (Math.round(v * 10) / 10).toString();
+const camino = (C, pts, cerrado) => pts.length ? "M" + pts.map((p) => { const q = pr(C, p); return f1(q[0]) + " " + f1(q[1]); }).join("L") + (cerrado ? "Z" : "") : "";
+const LUZ = (() => { const l = [-0.5, -0.62, 0.6], n = Math.hypot(...l); return l.map((v) => v / n); })();
+// una cara plana: se pinta si mira hacia quien mira; las de arriba con el tono «top» y las demás con su sombra
+function cara(C, pts, n) {
+  if (pdot(n, C.V) <= 1e-4) return "";
+  const d = camino(C, pts, true);
+  const cls = n[2] > 0.9 ? 'iso-top' : 'iso-shade" data-shade="' + Math.min(3, Math.max(0, Math.floor(((pdot(n, LUZ) + 1) / 2) * 4)));
+  return '<path class="' + cls + '" d="' + d + '"/><path class="iso-line" data-tone="hi" d="' + d + '"/>';
+}
+// una caja alineada con los ejes, con su material
+function caja(C, x0, x1, y0, y1, z0, z1, mat, extra) {
+  const P = (x, y, z) => [x, y, z];
+  const c = [
+    [[P(x0, y0, z1), P(x1, y0, z1), P(x1, y1, z1), P(x0, y1, z1)], [0, 0, 1]],
+    [[P(x0, y0, z0), P(x1, y0, z0), P(x1, y0, z1), P(x0, y0, z1)], [0, -1, 0]],
+    [[P(x1, y0, z0), P(x1, y1, z0), P(x1, y1, z1), P(x1, y0, z1)], [1, 0, 0]],
+    [[P(x0, y1, z0), P(x0, y0, z0), P(x0, y0, z1), P(x0, y1, z1)], [-1, 0, 0]],
+    [[P(x1, y1, z0), P(x0, y1, z0), P(x0, y1, z1), P(x1, y1, z1)], [0, 1, 0]],
+  ];
+  return '<g class="iso-solid iso-face" data-mat="' + mat + '"' + (extra || "") + ">" + c.map(([p, n]) => cara(C, p, n)).join("") + "</g>";
+}
+// un prisma: unos contornos en el plano X-Z (el primero, el de fuera; los demás, huecos) estirados de y0 (delante) a y1.
+// Se pintan primero las paredes, de la más lejana a la más cercana, y al final la cara de delante.
+function prisma(C, contornos, y0, y1, mat) {
+  const area = (r) => r.reduce((s, p, i) => { const q = r[(i + 1) % r.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0) / 2;
+  const paredes = [];
+  contornos.forEach((r, k) => {
+    const sig = (area(r) > 0 ? 1 : -1) * (k === 0 ? 1 : -1);
+    for (let i = 0; i < r.length; i++) {
+      const a = r[i], b = r[(i + 1) % r.length], dx = b[0] - a[0], dz = b[1] - a[1], L = Math.hypot(dx, dz) || 1;
+      const n = [(sig * dz) / L, 0, (-sig * dx) / L];
+      const pts = [[a[0], y0, a[1]], [b[0], y0, b[1]], [b[0], y1, b[1]], [a[0], y1, a[1]]];
+      paredes.push({ h: hondo(C, [(a[0] + b[0]) / 2, (y0 + y1) / 2, (a[1] + b[1]) / 2]), s: cara(C, pts, n) });
+    }
+  });
+  paredes.sort((u, v) => u.h - v.h);
+  const delante = contornos.map((r) => camino(C, r.map(([x, z]) => [x, y0, z]), true)).join("");
+  return '<g class="iso-solid iso-face" data-mat="' + mat + '">' + paredes.map((p) => p.s).join("") +
+    '<path class="iso-shade" data-shade="3" fill-rule="evenodd" d="' + delante + '"/><path class="iso-line" data-tone="hi" d="' + delante + '"/></g>';
+}
+// texto pegado a una cara: u y v son las direcciones (unitarias) del renglón y de «hacia abajo» en el mundo
+function textoEn(C, p, u, v, txt, size, extra) {
+  const o = pr(C, p), a = pr(C, [p[0] + u[0], p[1] + u[1], p[2] + u[2]]), b = pr(C, [p[0] + v[0], p[1] + v[1], p[2] + v[2]]);
+  const m = [(a[0] - o[0]) / C.K, (a[1] - o[1]) / C.K, (b[0] - o[0]) / C.K, (b[1] - o[1]) / C.K, o[0], o[1]].map((x) => x.toFixed(4)).join(" ");
+  return '<text transform="matrix(' + m + ')" font-size="' + (size * C.K).toFixed(1) + '"' + (extra || "") + ">" + txt + "</text>";
 }
 
-// ---------- mano derecha dibujada, vista como la ves tú en tu propia mano (pulgar arriba) ----------
-// Agarra una barra vertical en x=0 de semiancho R.
-//  back : dedos. Salen de detrás de la barra hacia la izquierda y se doblan: lo que se ve es el
-//         nudillo del medio (extremo izquierdo redondeado). Van ANTES que la barra/bobina.
-//  front: yemas que vuelven hacia la barra, palma, muñeca y pulgar. Van DESPUÉS.
-// Por delante de la barra la corriente va hacia la derecha (+x), como las yemas; el pulgar marca -y.
 function handOwner(R=20){
   const S='#F3C9A2', P='#EBB892', O='#7a4a2c', w='stroke="'+O+'" stroke-width="1.7" stroke-linejoin="round"', L='stroke="'+O+'" fill="none" stroke-linecap="round"';
   let back='', front='';
@@ -224,72 +457,103 @@ function handOwner(R=20){
   return {back,front};
 }
 
-const air0=()=>mat==='air';
-function draw(v){
-  $('gHB').innerHTML='';
-  const gc=$('gCore'),gl=$('gLines'),gk=$('gCoil'),gt=$('gTxt');
-  gc.innerHTML=gl.innerHTML=gk.innerHTML=gt.innerHTML='';
-  const li=+$('rL').value, si=+$('rS').value;
-  const W=280+li*85, Hh=350, t=28+si*11, cy=226;
-  // centrar todo el conjunto (fuente + mano + núcleo + rótulo del corte) en el dibujo
-  const hs=(t+26)/52, hand=v.I>0&&showHand;
-  const offL=150, offR=W+(gap&&!air0()?118:16);
-  const x0c=380-(offL+offR)/2+offL, cx=x0c+W/2;
-  // si no cabe, ampliar la vista (se ve un poco más pequeño, pero entero)
-  const tot=offL+offR+30, vw=Math.max(760,tot), vh=460*vw/760;
-  $('sv').setAttribute('viewBox',`${(380-vw/2).toFixed(1)} ${(230-vh/2).toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}`);
-  const x0=cx-W/2, y0=cy-Hh/2, x1=cx+W/2, y1=cy+Hh/2;
-  const air=mat==='air';
-  // núcleo
-  const core=`M${x0} ${y0}H${x1}V${y1}H${x0}Z M${x0+t} ${y0+t}V${y1-t}H${x1-t}V${y0+t}Z`;
-  el('path',{d:core,'fill-rule':'evenodd',fill:air?'none':'var(--fe)',stroke:air?'var(--line)':'var(--ink)','stroke-width':air?2:1.5,'stroke-dasharray':air?'6 6':''},gc);
-  if(gap&&!air) el('rect',{x:x1-t-2,y:cy-7,width:t+4,height:14,fill:'var(--card)'},gc);
-  if(gap&&!air){const tx=el('text',{x:x1+12,y:cy+5,'font-size':15,fill:'var(--muted)'},gt);tx.textContent='corte de aire';}
-  // longitud media
-  el('path',{d:`M${x0+t/2} ${y0+t/2}H${x1-t/2}V${y1-t/2}H${x0+t/2}Z`,fill:'none',stroke:'var(--muted)','stroke-width':1,'stroke-dasharray':'2 6',opacity:.8},gc);
-  const lt=el('text',{x:cx,y:y1+28,'text-anchor':'middle','font-size':15,fill:'var(--muted)'},gt);lt.textContent='longitud del circuito (línea de puntos): '+LENTXT[li];
-  // líneas de flujo: cuántas = flujo; lo juntas que van = inducción
-  const Pmax=Bsat*16e-4, n=v.P<=0?0:Math.max(1,Math.round(v.P/Pmax*14));
-  if(air){
-    if(v.P>0){ // aire: casi nada, una línea débil y desparramada
-      el('ellipse',{cx:x0+t/2,cy,rx:60,ry:Hh/2+30,class:'fl',opacity:.5},gl);
-    }
-  } else {
-    // repartir n líneas en un ancho proporcional a n/B (las que caben con esa densidad), limitado al grosor
-    const Bmax=Bsat, span=Math.min(t-6, n>1? (n-1)*Math.max(2.5,(t-6)/13*(Bmax/Math.max(v.B,.05))) : 0);
-    for(let k=0;k<n;k++){
-      const off=(n>1? -span/2+span*k/(n-1):0), m=t/2+off;
-      el('path',{d:`M${x0+m} ${y0+m}H${x1-m}V${y1-m}H${x0+m}Z`,class:'fl'},gl);
-    }
-  }
-  // bobina en la pata izquierda
-  const turns=Math.round(v.N/25), cy0=cy-110, cy1=cy+110, step=(cy1-cy0)/(turns-1);
-  for(let k=0;k<turns;k++){
-    const y=cy0+k*step;
-    el('rect',{x:x0-8,y:y-3,width:t+16,height:6,rx:3,fill:'var(--cu)',stroke:'var(--ink)','stroke-width':.8},gk);
-    if(v.I>0&&k%2===0) el('polygon',{points:'6,0 -4,-4.5 -4,4.5',fill:'#D9362E',transform:`translate(${x0+t+14} ${y})`},gk);
-  }
-  // cables a la fuente
-  const col=v.I>0?'#D9362E':'var(--muted)';
-  const fy=cy-45;
-  el('path',{d:`M${x0-8} ${cy0}H${x0-70}V${fy-26}`,fill:'none',stroke:col,'stroke-width':2.5},gk);
-  el('path',{d:`M${x0-8} ${cy1}H${x0-70}V${fy+26}`,fill:'none',stroke:'#2E75B6','stroke-width':2.5},gk);
-  el('rect',{x:x0-110,y:fy-26,width:80,height:52,rx:8,fill:'var(--card)',stroke:'var(--ink)','stroke-width':2},gk);
-  const at=el('text',{x:x0-70,y:fy+6,'text-anchor':'middle','font-size':16,'font-weight':700,fill:'var(--ink)'},gk);at.textContent='Fuente';
-  const it=el('text',{x:x0-118,y:fy+6,'text-anchor':'end','font-size':15,fill:'var(--muted)'},gt);it.textContent=v.I.toLocaleString('es-ES')+' A';
-  const nt=el('text',{x:x0-14,y:cy-110-8,'text-anchor':'end','font-size':15,fill:'var(--muted)'},gt);nt.textContent=v.N+' espiras';
-  if(v.I>0){ // sentido del flujo, encima del núcleo
-    el('polygon',{points:'10,0 -6,-7 -6,7',fill:'var(--field)',transform:`translate(${cx+44} ${y0-14})`},gt);
-    el('line',{x1:cx-10,y1:y0-14,x2:cx+38,y2:y0-14,stroke:'var(--field)','stroke-width':3},gt);
-    const ft=el('text',{x:cx-16,y:y0-9,'text-anchor':'end','font-size':15,fill:'var(--field)','font-weight':700},gt);ft.textContent='sentido del flujo';
-  }
-  if(hand){ // los dedos van por detrás de la pata (se dibujan debajo); palma y pulgar, por delante
-    const H=handOwner((t/2)/hs), tr=`translate(${x0+t/2} ${cy+45}) scale(${hs.toFixed(2)})`;
-    el('g',{transform:tr},$('gHB')).innerHTML=H.back;
-    el('g',{transform:tr},gt).innerHTML=H.front;
-  }
-}
 
+const M = {"ancho":[120,150,180,210,240],"grueso":[20,25,30,35,40],"alto":150,"corte":9,"bobina":56,"holgura":3,"fuente":{"x0":-118,"x1":-62,"z0":-30,"z1":30,"fondo":30}}, W = 660, H = 470;
+const $ = (id) => document.getElementById(id);
+const stage = document.querySelector(".iso-stage"), svg = stage.querySelector("svg"), cajaIso = document.querySelector(".iso"), readout = document.querySelector("[data-readout]");
+// ---------- las cuentas de la 2D, sin tocar
+const LEN=[0.4,0.6,0.8,1.0,1.2], LENTXT=['muy corto','corto','medio','largo','muy largo'];
+const SEC=[4,7,10,13,16], SECTXT=['muy fino','fino','medio','grueso','muy grueso'];
+let mat='fe', gap=0, showHand=true, on=true;
+const mu0=4e-7*Math.PI, mur=800, Bsat=1.6, g=0.002;
+function Bfe(H){return Bsat*Math.tanh(mur*mu0*H/Bsat);}
+function calc(){
+  const I=on?+$('rI').value:0, N=+$('rN').value, L=LEN[$('rL').value], S=SEC[$('rS').value];
+  const F=N*I, H=F/L;
+  let B;
+  if(mat==='air') B=mu0*H;
+  else if(!gap) B=Bfe(H);
+  else {
+    let lo=0,hi=Bsat*0.9999;
+    for(let k=0;k<60;k++){const b=(lo+hi)/2; const Hfe=Bsat/(mur*mu0)*Math.atanh(Math.min(b/Bsat,0.99999)); const need=Hfe*L+b/mu0*g; need>F?hi=b:lo=b;}
+    B=(lo+hi)/2;
+  }
+  return {I,N,L,S,F,H,B,P:B*S*1e-4};
+}
+// ---------- el dibujo
+// la escala es siempre la del núcleo más largo y más grueso, para que al cambiar la longitud o el grosor se vea crecer
+const C0 = camara(34, 26);
+const caben = (w, t) => { const h = M.alto / 2, yF = -t / 2 - M.holgura, f = M.fuente; return [[f.x0, yF, f.z0], [f.x0, yF + f.fondo, f.z1 + 4], [w + 70, -t / 2, 0], [w, t / 2, h + 26], [w, -t / 2, -h - 24], [0, t / 2, h + 26], [f.x0, yF, -h - 24]]; };
+const KFIJA = ajusta(camara(34, 26), caben(M.ancho[4], M.grueso[4]), W, H, 14).K;
+
+// en el móvil el dibujo se ve pequeño: los rótulos, más grandes
+const letra = () => Math.min(2.4, Math.max(1, 690 / (svg.getBoundingClientRect().width || 690)));
+function dibuja(v) {
+  const L = letra();
+  const li = +$('rL').value, si = +$('rS').value, Wn = M.ancho[li], t = M.grueso[si], h = M.alto / 2, air = mat === 'air', corte = gap && !air;
+  const C = ajusta(camara(34, 26), caben(Wn, t), W, H, 14, KFIJA);
+  const yF = -t / 2, yB = t / 2, c = M.holgura, yC = yF - c, yCB = yB + c, z0 = -M.bobina, z1 = M.bobina;
+  // la bobina: una vuelta cada 25 espiras; lo de detrás de la pata se pinta antes que el núcleo y lo de delante, después
+  const n = Math.round(v.N / 25), paso = (z1 - z0) / (n - 1), grosorV = Math.min(5.2, paso * 0.82);
+  let atras = "", delante = "", flujoBob = "";
+  for (let i = 0; i < n; i++) {
+    const z = z1 - i * paso;
+    const tras = [[t + c, yCB, z], [-c, yCB, z], [-c, yC, z]], dela = [[-c, yC, z], [t + c, yC, z], [t + c, yCB - 0.01, z]];
+    atras += '<path class="cu0" style="stroke-width:' + ((grosorV + 0.9) * C.K).toFixed(1) + '" d="' + camino(C, tras) + '"/><path class="cu" style="stroke-width:' + (grosorV * C.K).toFixed(1) + '" d="' + camino(C, tras) + '"/>';
+    const d = camino(C, dela);
+    delante += '<path class="cu0" style="stroke-width:' + ((grosorV + 0.9) * C.K).toFixed(1) + '" d="' + d + '"/><path class="cu" style="stroke-width:' + (grosorV * C.K).toFixed(1) + '" d="' + d + '"/>';
+    if (v.I > 0) flujoBob += '<path class="corr" d="' + d + '"/>';
+  }
+  $("gAtras").innerHTML = atras;
+  // el núcleo: un marco de hierro; con el corte de aire, con una raja en la pata de la derecha
+  const fuera = [[0, -h], [Wn, -h], [Wn, h], [0, h]], hueco = [[t, -h + t], [Wn - t, -h + t], [Wn - t, h - t], [t, h - t]], gz = M.corte / 2;
+  const cee = [[0, -h], [Wn, -h], [Wn, -gz], [Wn - t, -gz], [Wn - t, -h + t], [t, -h + t], [t, h - t], [Wn - t, h - t], [Wn - t, gz], [Wn, gz], [Wn, h], [0, h]];
+  let nuc;
+  if (air) nuc = '<path class="fantasma" d="' + [fuera, hueco].map((r) => camino(C, r.map(([x, z]) => [x, yF, z]), true)).join("") + '"/>';
+  else nuc = prisma(C, corte ? [cee] : [fuera, hueco], yF, yB, "hierro");
+  // la longitud media (línea de puntos)
+  const m2 = t / 2;
+  nuc += '<path class="media" d="' + camino(C, [[m2, yF - 0.3, -h + m2], [m2, yF - 0.3, h - m2], [Wn - m2, yF - 0.3, h - m2], [Wn - m2, yF - 0.3, -h + m2]], true) + '"/>';
+  $("gNucleo").innerHTML = nuc;
+  // las líneas de flujo: cuántas = flujo; lo juntas que van = inducción (como en la 2D)
+  const Pmax = Bsat * 16e-4, nl = v.P <= 0 ? 0 : Math.max(1, Math.round(v.P / Pmax * 14));
+  let fl = "";
+  if (air) {
+    if (v.P > 0) { const pts = []; for (let j = 0; j <= 48; j++) { const a = (j / 48) * 2 * Math.PI; pts.push([t / 2 - 42 * Math.sin(a), yC - 0.5, (h + 18) * Math.cos(a)]); } fl += '<path class="fl debil" d="' + camino(C, pts, true) + '"/><path class="fl puntos debil" d="' + camino(C, pts, true) + '"/>'; }
+  } else {
+    const ts = t * 1.1, span = Math.min(ts - 4, nl > 1 ? (nl - 1) * Math.max(1.4, (ts - 4) / 13 * (Bsat / Math.max(v.B, .05))) : 0), esc = t / ts;
+    for (let i = 0; i < nl; i++) {
+      const m = t / 2 + (nl > 1 ? -span / 2 + span * i / (nl - 1) : 0) * esc;
+      const d = camino(C, [[m, yF - 0.4, -h + m], [m, yF - 0.4, h - m], [Wn - m, yF - 0.4, h - m], [Wn - m, yF - 0.4, -h + m]], true);
+      fl += '<path class="fl" d="' + d + '"/><path class="fl puntos" d="' + d + '"/>';
+    }
+  }
+  $("gFlujo").innerHTML = fl;
+  // la fuente y sus cables (rojo al principio de la bobina, azul al final)
+  const f = M.fuente, col = v.I > 0 ? "rojo" : "apagado";
+  let fu = caja(C, f.x0, f.x1, yC, yC + f.fondo, f.z0, f.z1, "fuente");
+  fu += textoEn(C, [f.x0 + 6, yC - 0.2, f.z1 - 13], [1, 0, 0], [0, 0, -1], "Fuente", 9.5 * L, ' class="tx fuerte"');
+  fu += '<path class="pantalla" d="' + camino(C, [[f.x0 + 6, yC - 0.2, -4], [f.x1 - 14, yC - 0.2, -4], [f.x1 - 14, yC - 0.2, -22], [f.x0 + 6, yC - 0.2, -22]], true) + '"/>';
+  fu += textoEn(C, [f.x0 + 10, yC - 0.3, -17.5], [1, 0, 0], [0, 0, -1], v.I.toLocaleString('es-ES') + " A", 11 * L, ' class="tx digitos"');
+  const bornes = [[f.x1 - 7, 14, "mas"], [f.x1 - 7, -14, "menos"]];
+  for (const [x, z, cl] of bornes) fu += '<circle class="borne ' + cl + '" cx="' + f1(pr(C, [x, yC, z])[0]) + '" cy="' + f1(pr(C, [x, yC, z])[1]) + '" r="' + (3.2 * C.K).toFixed(1) + '"/>';
+  const r1 = [[-c, yC, z1], [-30, yC, z1], [-30, yC, 14], [f.x1 - 7, yC, 14]], r2 = [[-c, yC, z0], [-22, yC, z0], [-22, yC, -14], [f.x1 - 7, yC, -14]];
+  fu += '<path class="cable ' + col + '" d="' + camino(C, r1) + '"/><path class="cable azul" d="' + camino(C, r2) + '"/>';
+  if (v.I > 0) fu += '<path class="corr" d="' + camino(C, r1.slice().reverse()) + '"/><path class="corr" d="' + camino(C, r2) + '"/>';
+  $("gDelante").innerHTML = fu + delante + flujoBob;
+  // rótulos
+  let tx = textoEn(C, [-c - 4, yC, z1 + 9], [1, 0, 0], [0, 0, -1], v.N + " espiras", 9.5 * L, ' class="tx" text-anchor="end"');
+  tx += textoEn(C, [Wn / 2, yF, -h - 14], [1, 0, 0], [0, 0, -1], (L > 1.2 ? "longitud: " : "longitud del circuito (línea de puntos): ") + LENTXT[li], 9 * L, ' class="tx" text-anchor="middle"');
+  if (corte) tx += textoEn(C, [Wn + 5, yB + 4, -2], [1, 0, 0], [0, 0, -1], "corte de aire", 9.5 * L, ' class="tx"');
+  if (v.I > 0) {
+    const zf = h + 12, a = [[Wn / 2 + 6, yF, zf], [Wn / 2 + 36, yF, zf]];
+    tx += '<path class="flecha" d="' + camino(C, a) + '"/><path class="punta" d="' + camino(C, [[Wn / 2 + 42, yF, zf], [Wn / 2 + 33, yF, zf + 4.5], [Wn / 2 + 33, yF, zf - 4.5]], true) + '"/>';
+    tx += textoEn(C, [Wn / 2 + 2, yF, zf - 3.5], [1, 0, 0], [0, 0, -1], (L > 1.2 ? "flujo" : "sentido del flujo"), 9.5 * L, ' class="tx azul" text-anchor="end"');
+  }
+  $("gTxt").innerHTML = tx;
+  stage.dataset.on = on ? "1" : "0";
+  stage.setAttribute("aria-pressed", String(on));
+}
 function bars(v){
   const pct=(x,m)=>Math.min(100,x/m*100).toFixed(1)+'%';
   $('bF').style.width=pct(v.F,2500);
@@ -297,45 +561,53 @@ function bars(v){
   $('bB').style.width=pct(v.B,1.7);
   $('bP').style.width=pct(v.P,1.7*16e-4);
 }
-
 function note(v,why){
   let t='';
-  if(v.I===0) t='Sin corriente, la bobina no crea nada: todas las barras a cero.';
+  if(!on) t='<b>La fuente está desconectada</b>: no pasa corriente por la bobina y no crea nada. Todas las barras, a cero. Toca el dibujo para conectarla.';
+  else if(v.I===0) t='Sin corriente, la bobina no crea nada: todas las barras a cero.';
   else if(mat==='air') t='<b>Sin núcleo</b> hay el mismo empuje y la misma intensidad de campo, pero la inducción y el flujo son casi cero. El hierro "conduce" las líneas muchísimo mejor que el aire: por eso las máquinas llevan núcleo de hierro.';
   else if(gap) t='<b>El corte de aire frena muchísimo el flujo</b>, aunque sea de solo 2 mm. En el circuito magnético el aire es como una resistencia muy grande en un circuito eléctrico. Por eso los núcleos de los transformadores van cerrados.';
   else if(v.B>1.45) t='<b>El hierro está saturado.</b> Aunque subas la corriente o las espiras, la inducción ya casi no sube: el hierro no admite más líneas por cm².';
   else t={I:'Más corriente: sube el empuje de la bobina y con él todo lo demás.',N:'Más espiras con la misma corriente: sube el empuje, igual que si subieras la corriente.',L:'Circuito más largo: el empuje es el mismo, pero repartido en más metros. Baja la intensidad de campo y con ella la inducción.',S:'Núcleo más grueso: la inducción no cambia (las líneas van igual de juntas), pero caben más líneas: sube el flujo.',m:'Con hierro las líneas van por dentro del núcleo, juntas y ordenadas.',g:'Núcleo cerrado: el flujo da la vuelta entero por el hierro.',h:'<b>Regla de la mano derecha</b>: coge la bobina como en el dibujo, con los dedos en el sentido de la corriente: por delante va como las flechas rojas y los dedos dan la vuelta por detrás. El pulgar marca hacia dónde va el flujo dentro del núcleo.'}[why]||'Este es un <b>circuito magnético</b>: la bobina empuja el flujo y el núcleo de hierro lo lleva dando la vuelta, igual que un cable lleva la corriente.';
-  $('note').innerHTML=t;
+  $('exp').innerHTML='<p>'+t+'</p>';
 }
-
+// la mano derecha, en su cajón: la de la 2D cogiendo una pata con su bobina
+function mano(){
+  const box=$('mano'); box.hidden=!showHand; if(!showHand) return;
+  const Hm=handOwner(20); let s='<g transform="translate(110 112)">'+Hm.back;
+  s+='<rect x="-20" y="-96" width="40" height="192" class="m-fe"/>';
+  for(let y=-66;y<=66;y+=12) s+='<rect x="-27" y="'+(y-3)+'" width="54" height="6" rx="3" class="m-cu"/>';
+  for(let y=-66;y<=66;y+=24) s+='<polygon points="6,0 -4,-4.5 -4,4.5" transform="translate(40 '+y+')" class="m-i"/>';
+  s+=Hm.front+'<line x1="0" y1="-100" x2="0" y2="-128" class="m-fl"/><polygon points="0,-138 -7,-124 7,-124" class="m-flp"/></g>';
+  s+='<text x="122" y="-8" class="m-tx">flujo</text>';
+  $('svMano').innerHTML=s;
+}
+let ultimo;
 function update(why){
   $('oI').textContent=(+$('rI').value).toLocaleString('es-ES')+' A';
   $('oN').textContent=$('rN').value;
   $('oL').textContent=LENTXT[$('rL').value];
   $('oS').textContent=SECTXT[$('rS').value];
-  const v=calc(); draw(v); bars(v); note(v,why);
+  const v=calc(); dibuja(v); bars(v); note(v,why); mano();
+  $('bOn').innerHTML=(on?'Desconectar la fuente':'Conectar la fuente')+'<span class="small">tecla Espacio</span>';
+  $('bOn').classList.toggle('on',on); $('bOn').setAttribute('aria-pressed',String(on));
+  readout.textContent=on?(v.I>0?v.I.toLocaleString('es-ES')+' A · '+v.N+' espiras'+(mat!=='air'&&v.B>1.45?' · saturado':''):'0 A'):'Fuente desconectada';
 }
+const conecta=()=>{on=!on;update('I');};
 [['rI','I'],['rN','N'],['rL','L'],['rS','S']].forEach(([id,w])=>$(id).addEventListener('input',()=>update(w)));
 document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mat=b.dataset.m;document.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b));update('m');});
+document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{gap=+b.dataset.g;document.querySelectorAll('[data-g]').forEach(x=>x.setAttribute('aria-pressed',x===b));update('g');});
 $('bHand').onclick=()=>{showHand=!showHand;$('bHand').setAttribute('aria-pressed',showHand);$('bHand').textContent='✋ Mano derecha: '+(showHand?'sí':'no');update('h');};
-document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{gap=+b.dataset.g;$('bHand').onclick=()=>{showHand=!showHand;$('bHand').setAttribute('aria-pressed',showHand);$('bHand').textContent='✋ Mano derecha: '+(showHand?'sí':'no');update('h');};
-document.querySelectorAll('[data-g]').forEach(x=>x.setAttribute('aria-pressed',x===b));update('g');});
+$('bOn').onclick=conecta;
+stage.addEventListener('click',conecta);
+stage.addEventListener('keydown',(e)=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();conecta();}});
+document.addEventListener('keydown',(e)=>{const t=e.target;if(e.key===' '&&t.tagName!=='BUTTON'&&t.tagName!=='INPUT'&&t!==stage){e.preventDefault();conecta();}});
+const pinta=()=>cajaIso.setAttribute('data-theme',window.temaActual()==='dark'?'dark':'light');
+document.addEventListener('tema',pinta);
+pinta();
+let anchoAntes=0;new ResizeObserver(()=>{const w=Math.round(svg.getBoundingClientRect().width);if(w&&w!==anchoAntes){anchoAntes=w;update();}}).observe(svg);
+window.__iso={conecta,get on(){return on;},pon:(id,v)=>{$(id).value=v;update(id[1]);},mat:(m)=>document.querySelector('[data-m="'+m+'"]').click(),corte:(g)=>document.querySelector('[data-g="'+g+'"]').click()};
 update();
-</script>
-<script>(function(){ // tira del tema: esta animación queda como «vista» y las ya abiertas llevan ✓; Esc y Retroceso vuelven al índice
-  try {
-    var me = location.pathname.split('/').pop(); if (me && !/\.html$/.test(me)) me += '.html';
-    if (me) localStorage.setItem('maq-visto:' + me, '1');
-    document.querySelectorAll('.tnav .steps a').forEach(function(a){
-      if (localStorage.getItem('maq-visto:' + a.getAttribute('href'))) { a.classList.add('seen'); a.title = (a.title ? a.title + ' · ' : '') + 'ya la has visto'; }
-    });
-  } catch(e) {}
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' || e.key === 'Backspace') { var t = e.target.tagName; if (t !== 'INPUT' && t !== 'TEXTAREA' && t !== 'SELECT') { e.preventDefault(); location.href = 'index.html#animaciones'; } } });
-})();
-(function(){const b=document.getElementById('themeBtn'),r=document.documentElement;
- const cur=()=>{const t=r.getAttribute('data-theme');if(t==='light'||t==='dark')return t;return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';};
- const paint=()=>{const d=cur()==='dark';b.textContent=d?'☀️':'🌙';b.setAttribute('aria-label',d?'Cambiar a modo claro':'Cambiar a modo oscuro');b.title=b.getAttribute('aria-label');};
- b.onclick=()=>{const t=cur()==='dark'?'light':'dark';r.setAttribute('data-theme',t);try{localStorage.setItem('maq-tema',t);}catch(e){}paint();};paint();})();
 </script>
 </body>
 </html>

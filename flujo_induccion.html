@@ -9,60 +9,67 @@
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <script>(function(){try{var t=localStorage.getItem('maq-tema');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <style>
-:root{--bg:#EEF1F4;--ink:#1a1a1a;--muted:#56606b;--card:#fff;--line:#cfd6de;--acc:#1F4E79;--field:#2E75B6;--flux:#6A9A1F;--ind:#C0602B;--grid:#e3e8ee;
+:root{--bg:#EEF1F4;--ink:#1a1a1a;--muted:#56606b;--card:#fff;--line:#cfd6de;--acc:#1F4E79;--field:#2E75B6;--cu:#C87533;--cur:#D9362E;--gray:#8a939c;--force:#3F8F2A;--ph1:#D9362E;--ph2:#2E75B6;--ph3:#3F8F2A;--steel:#9aa5b1;--steel2:#c3cbd3;--warn:#C00000;--ok:#3F8F2A;--grid:#e3e8ee;
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15191e;--ink:#eef1f4;--muted:#a9b3bd;--card:#1f252c;--line:#36404b;--acc:#8EC1F0;--field:#6FAEE8;--flux:#9BCB4F;--ind:#EE9A62;--grid:#2a323b}}
-:root[data-theme="dark"]{--bg:#15191e;--ink:#eef1f4;--muted:#a9b3bd;--card:#1f252c;--line:#36404b;--acc:#8EC1F0;--field:#6FAEE8;--flux:#9BCB4F;--ind:#EE9A62;--grid:#2a323b}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15191e;--ink:#eef1f4;--muted:#a9b3bd;--card:#1f252c;--line:#36404b;--acc:#8EC1F0;--field:#6FAEE8;--force:#7BC45A;--ph1:#F06A5F;--ph2:#6FAEE8;--ph3:#7BC45A;--steel:#5d6874;--steel2:#3e4852;--warn:#FF7B72;--ok:#7BC45A;--grid:#2a323b}}
+:root[data-theme="dark"]{--bg:#15191e;--ink:#eef1f4;--muted:#a9b3bd;--card:#1f252c;--line:#36404b;--acc:#8EC1F0;--field:#6FAEE8;--force:#7BC45A;--ph1:#F06A5F;--ph2:#6FAEE8;--ph3:#7BC45A;--steel:#5d6874;--steel2:#3e4852;--warn:#FF7B72;--ok:#7BC45A;--grid:#2a323b}
 *,*::before,*::after{box-sizing:inherit}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",Verdana,Arial,sans-serif;font-size:18px;line-height:1.45}
-main{max-width:1180px;margin:0 auto;padding:22px 16px 36px}
+main{max-width:1180px;margin:0 auto;padding:16px 16px 36px}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid var(--acc);color:var(--acc);background:var(--card);font-weight:700;font-size:.95rem;text-decoration:none}
+.back:hover,.back:focus-visible{background:var(--acc);color:#fff;outline:none}
+.crumbs{font-size:.88rem;color:var(--muted);flex:1 1 auto}
+.crumbs a{color:var(--muted)} .crumbs b{color:var(--ink)}
+.theme{font:inherit;font-size:.9rem;font-weight:700;padding:7px 12px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .top{border-bottom:4px solid var(--acc);padding-bottom:8px;margin-bottom:16px}
 .top small{color:var(--muted);font-weight:700}
 h1{margin:2px 0 4px;font-size:clamp(1.5rem,3.6vw,2.2rem);line-height:1.15;color:var(--acc)}
 .sub{margin:0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.stage,.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+.stage svg{display:block;width:100%;height:auto;touch-action:manipulation;user-select:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.88rem;color:var(--muted);padding:6px 6px 2px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.panel{padding:14px 16px}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.ctrl button,.seg button{font:inherit;font-weight:700;padding:11px 12px;border-radius:10px;border:2px solid var(--acc);cursor:pointer;flex:1 1 120px;background:var(--card);color:var(--acc)}
+.ctrl button.main{background:var(--acc);color:#fff}
+.ctrl button.main.on{background:var(--cur);border-color:var(--cur)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
+.seg button{flex:1 1 70px;padding:8px 8px;font-size:.92rem;border-width:2px}
+.seg button[aria-pressed="true"],.ctrl button[aria-pressed="true"]:not(.main){background:var(--acc);color:#fff}
+.lab{font-weight:700;font-size:.95rem;margin:2px 0 2px}
+.sl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;font-size:.95rem;margin-bottom:12px}
+.sl label{font-weight:700} .sl output{font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums}
+.sl input{grid-column:1/3}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #F2B400;outline-offset:2px}
+.read{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+.read div{border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+.read small{display:block;color:var(--muted);font-size:.8rem}
+.read b{font-size:1.25rem;font-variant-numeric:tabular-nums}
+.state{border-radius:10px;padding:8px 12px;font-weight:700;margin-bottom:10px;background:var(--grid)}
+.state.ok{background:rgba(63,143,42,.16);color:var(--ok)} .state.bad{background:rgba(217,54,46,.15);color:var(--warn)} .state.mid{background:rgba(242,180,0,.2)}
 .boxes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
 @media (max-width:620px){.boxes{grid-template-columns:1fr}}
 .box{border-radius:12px;padding:14px 16px;font-size:1rem;line-height:1.45;margin:0;background:var(--card);border:1px solid var(--line)}
 .box h2{font-size:1.05rem;margin:0 0 6px;color:var(--acc)}
 .box.blue{background:rgba(46,117,182,.10);border-left:6px solid var(--field)}
-.box ul{margin:0;padding-left:18px}.box li{margin-bottom:6px}
-.grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:16px;align-items:start}
-@media (max-width:860px){.grid{grid-template-columns:1fr}}
-.stage,.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
-.stage>svg{display:block;width:100%;height:auto;touch-action:none}
-.panel{padding:14px 16px}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
-.row b{margin-right:4px}
-.row button{font:inherit;font-weight:700;padding:8px 10px;border-radius:9px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-width:46px}
-.row button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
-button:focus-visible{outline:3px solid #F2B400;outline-offset:2px}
-.out{border-radius:10px;padding:10px 12px;margin:0 0 10px;border-left:6px solid}
-.out.f{background:rgba(106,154,31,.12);border-color:var(--flux)}
-.out.b{background:rgba(192,96,43,.12);border-color:var(--ind)}
-.out .big{font-size:1.9rem;font-weight:700;line-height:1.1}
-.out.f .big{color:var(--flux)} .out.b .big{color:var(--ind)}
-.out p{margin:0 0 2px;font-size:.95rem}
-.hint{font-size:.9rem;color:var(--muted);margin:0 0 10px}
-.defs{font-size:.93rem;margin:0;padding-left:18px}
-.defs li{margin-bottom:6px}
-.reto{background:rgba(46,117,182,.10);border-left:5px solid var(--field);border-radius:6px;padding:8px 12px;font-size:.93rem;margin-top:10px}
-.inset{border:1px dashed var(--line);border-radius:10px;padding:6px;margin-bottom:12px}
+.box.green{background:rgba(63,143,42,.10);border-left:6px solid var(--force)}
+.box ul,.box ol{margin:0;padding-left:20px}.box li{margin-bottom:6px}
+.box p{margin:0 0 8px}
+.box li.on{background:rgba(242,180,0,.25);border-radius:6px}
+.hint{font-size:.88rem;color:var(--muted);margin:6px 4px 0}
+svg text{font-family:"Atkinson Hyperlegible",Verdana,Arial,sans-serif}
+.hit{cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.inset{border:1px dashed var(--line);border-radius:10px;padding:6px;margin-bottom:6px}
 .inset svg{display:block;width:100%;height:auto}
 .cap{margin:2px 4px 0;font-size:.85rem;color:var(--muted)}
-#win{cursor:grab}
-#win.drag{cursor:grabbing}
-.dot{fill:var(--field)}
-.dot.in{fill:var(--flux)}
 
-.back{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:7px 14px;border-radius:999px;border:2px solid var(--acc);color:var(--acc);background:var(--card);font-weight:700;font-size:.95rem;text-decoration:none}
-.back:hover,.back:focus-visible{background:var(--acc);color:#fff;outline:none}
-/* --- barra de arriba: volver, dónde estás y modo claro/oscuro (como en los Temas 5 y 6) --- */
-.tbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-.tbar .back{margin:0}
-.crumbs{font-size:.88rem;color:var(--muted);flex:1 1 auto}
-.crumbs a{color:var(--muted)} .crumbs b{color:var(--ink)}
-.theme{font:inherit;font-size:.9rem;font-weight:700;padding:7px 12px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 /* --- tira del tema, «Para qué sirve» y botón Siguiente (como las del Tema 6 de Automatismos) --- */
 .tnav{--tok:#2E8B3E;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 14px}
 .tnav a{text-decoration:none;color:var(--ink);border:2px solid var(--line);border-radius:10px;font-weight:700;background:var(--card);min-height:44px;display:flex;align-items:center;justify-content:center;padding:0 12px}
@@ -103,145 +110,224 @@ button:focus-visible{outline:3px solid #F2B400;outline-offset:2px}
 .topbar .crumbs b{color:var(--ink)}
 .themebtn{flex:none;width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--ink);font-size:1.15rem;cursor:pointer;line-height:1;padding:0}
 @media (max-width:620px){.topbar .crumbs{display:none}}
+
+.side,.izq{display:flex;flex-direction:column;gap:14px;min-width:0}
+.izq .panel h2{font-size:1.05rem;margin:0 0 8px;color:var(--acc)}
+.side .panel h2{font-size:1.05rem;margin:0 0 8px;color:var(--acc)}
+.side .ctrl:last-child,.side .seg:last-child{margin-bottom:0}
+.ctrl button .small{font-size:.82rem;font-weight:400;display:block;opacity:.8}
+.estado{font-weight:700;margin:0;font-variant-numeric:tabular-nums}
+.lista{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr;gap:6px;font-size:.93rem}
+.lista i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-2px;border:1px solid #0003}
+.nota{font-size:.86rem;color:var(--muted);margin:8px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:inherit;font-size:.9rem;font-weight:700;padding:7px 10px;min-height:40px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--card)}
+.stage{position:relative}
+.foot{color:var(--muted);font-size:.9rem;margin:14px 2px 0}
+kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;font-family:inherit;font-size:.85em}
+.box.b4{border-left:6px solid var(--field);background:rgba(46,117,182,.10)}
+@media (max-width:860px){.izq{display:contents}.izq>.stage{order:1}.grid>.side{order:2}.izq>.panel{order:3}}
+.boxes.tres{grid-template-columns:1fr 1fr 1fr}
+@media (max-width:980px){.boxes.tres{grid-template-columns:1fr}}
+
+
+
+.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+
+.iso[data-theme="light"] [data-mat="norte"]{--anatomy-paper:hsl(3 68% 55%);--anatomy-face:hsl(3 68% 61%);--anatomy-top:hsl(3 68% 67%);--anatomy-lit-top:hsl(3 68% 67%);--anatomy-lit-shade:hsl(3 68% 55%);--anatomy-shade-0:hsl(3 68% 42%);--anatomy-shade-1:hsl(3 68% 49%);--anatomy-shade-2:hsl(3 68% 55%);--anatomy-shade-3:hsl(3 68% 61%);--anatomy-hi:hsl(3 54.400000000000006% 12%);--anatomy-mid:hsl(3 54.400000000000006% 24%);--anatomy-lo:hsl(3 54.400000000000006% 36%);--anatomy-faint:hsl(3 54.400000000000006% 46%)}
+.iso[data-theme="light"] [data-mat="sur"]{--anatomy-paper:hsl(210 8% 63%);--anatomy-face:hsl(210 8% 69%);--anatomy-top:hsl(210 8% 75%);--anatomy-lit-top:hsl(210 8% 75%);--anatomy-lit-shade:hsl(210 8% 63%);--anatomy-shade-0:hsl(210 8% 50%);--anatomy-shade-1:hsl(210 8% 57%);--anatomy-shade-2:hsl(210 8% 63%);--anatomy-shade-3:hsl(210 8% 69%);--anatomy-hi:hsl(210 6.4% 20%);--anatomy-mid:hsl(210 6.4% 32%);--anatomy-lo:hsl(210 6.4% 44%);--anatomy-faint:hsl(210 6.4% 54%)}
+.iso:not([data-theme="light"]) [data-mat="norte"]{--anatomy-paper:hsl(3 68% 34%);--anatomy-face:hsl(3 68% 39%);--anatomy-top:hsl(3 68% 44%);--anatomy-lit-top:hsl(3 68% 44%);--anatomy-lit-shade:hsl(3 68% 34%);--anatomy-shade-0:hsl(3 68% 24%);--anatomy-shade-1:hsl(3 68% 29%);--anatomy-shade-2:hsl(3 68% 34%);--anatomy-shade-3:hsl(3 68% 39%);--anatomy-hi:hsl(3 54.400000000000006% 81%);--anatomy-mid:hsl(3 54.400000000000006% 63%);--anatomy-lo:hsl(3 54.400000000000006% 52%);--anatomy-faint:hsl(3 54.400000000000006% 45%)}
+.iso:not([data-theme="light"]) [data-mat="sur"]{--anatomy-paper:hsl(210 8% 38%);--anatomy-face:hsl(210 8% 43%);--anatomy-top:hsl(210 8% 48%);--anatomy-lit-top:hsl(210 8% 48%);--anatomy-lit-shade:hsl(210 8% 38%);--anatomy-shade-0:hsl(210 8% 28%);--anatomy-shade-1:hsl(210 8% 33%);--anatomy-shade-2:hsl(210 8% 38%);--anatomy-shade-3:hsl(210 8% 43%);--anatomy-hi:hsl(210 6.4% 85%);--anatomy-mid:hsl(210 6.4% 67%);--anatomy-lo:hsl(210 6.4% 56%);--anatomy-faint:hsl(210 6.4% 49%)}
+
+.iso{min-width:0}
+.iso-figure{margin:0}
+.iso-plate{padding:40px 14px 44px;box-shadow:none;border-radius:8px;background:radial-gradient(circle at 50% 35%,var(--card),var(--bg))}
+.iso-plate-corner{font-family:inherit;font-size:12px;letter-spacing:0;text-transform:none!important}
+.iso-plate-corner[data-corner="fig"],.iso-plate-corner[data-corner="readout"]{color:var(--ink);font-weight:700}
+.iso-plate-corner[data-corner="title"],.iso-plate-corner[data-corner="hint"]{color:var(--muted)}
+.iso-stage{outline-offset:4px;touch-action:none}
+.iso-stage svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.iso-face path.iso-line{stroke-width:.7px}
+svg text{font-family:"Atkinson Hyperlegible",Verdana,Arial,sans-serif}
+@media (max-width:560px){.iso-plate{padding:36px 6px 40px}.iso-plate-corner[data-corner="hint"]{bottom:0}.iso-plate-corner[data-corner="title"]{display:none}}
+
+:root{--flux:#4E8A12;--ind:#C0602B}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--flux:#9BCB4F;--ind:#EE9A62}}
+:root[data-theme="dark"]{--flux:#9BCB4F;--ind:#EE9A62}
+.iso-stage{cursor:pointer}
+.iso-stage.drag{cursor:grabbing}
+.letra{fill:#fff;font-weight:700}
+.letra.arriba{fill:#D9362E}
+.ln{fill:none;stroke:var(--field);stroke-width:.9px;opacity:.5;stroke-linecap:round}
+.ln.in{stroke:var(--flux);stroke-width:1.5px;opacity:.95}
+.hoja{fill:var(--card);fill-opacity:.62;stroke:var(--muted);stroke-width:1px}
+.iso:not([data-theme="light"]) .hoja{fill-opacity:.55}
+.rejilla{fill:none;stroke:var(--line);stroke-width:1px}
+.dot{fill:var(--field)}
+.dot.in{fill:var(--flux)}
+.win{fill:rgba(106,154,31,.18);stroke:var(--flux);stroke-width:3.5px;stroke-linejoin:round;cursor:grab;outline:none}
+.win:focus-visible{stroke:#F2B400}
+.rot{fill:var(--flux);font-weight:700;font-size:15px}
+@media (max-width:560px){.rot{font-size:25px}}
+.out{border-radius:10px;padding:10px 12px;margin:0 0 10px;border-left:6px solid}
+.out.f{background:rgba(106,154,31,.12);border-color:var(--flux)}
+.out.b{background:rgba(192,96,43,.12);border-color:var(--ind)}
+.out .big{font-size:1.7rem;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.out.f .big{color:var(--flux)} .out.b .big{color:var(--ind)}
+.out p{margin:0 0 2px;font-size:.95rem}
+#oA{font-size:.9rem;color:var(--muted);margin:0}
 </style>
 </head>
 <body>
 <main>
   <header class="topbar"><div class="tb-left"><a class="tbback" href="index.html#animaciones" title="Volver al índice (tecla Esc)">← Volver al índice</a><nav class="crumbs" aria-label="Dónde estás"><span class="in"><a href="index.html">Máquinas Eléctricas</a><span class="sep">›</span><a href="index.html#animaciones">Animaciones</a><span class="sep">›</span><a href="index.html#animaciones">Tema 1</a><span class="sep">›</span><b>T1.2 y 1.3 Campo, flujo e inducción</b></span></nav></div><button id="themeBtn" class="themebtn" type="button" aria-label="Cambiar modo claro u oscuro">🌙</button></header>
   <nav class="tnav" aria-label="Animaciones del Tema 1"><a class="tarr" href="imanes_lineas.html" aria-label="Anterior: Imanes y líneas de fuerza">‹ T1.2</a><span class="where">Tema 1 · 2 de 9</span><a class="tarr" href="circuito_magnetico.html" aria-label="Siguiente: La bobina y el circuito magnético">T1.3 a 1.5 ›</a><div class="steps"><a href="imanes_lineas.html" title="Imanes y líneas de fuerza">T1.2</a><a href="flujo_induccion.html" class="cur" aria-current="page" title="Campo, flujo e inducción">T1.2 y 1.3</a><a href="circuito_magnetico.html" title="La bobina y el circuito magnético">T1.3 a 1.5</a><a href="campo_corriente.html" title="La corriente crea un campo magnético">T1.6</a><a href="fuerza_conductor.html" title="Fuerza sobre un conductor con corriente">T1.7</a><a href="induccion.html" title="Tensión y corriente inducidas">T1.8</a><a href="curva_magnetizacion.html" title="Curva de magnetización">T1.9</a><a href="histeresis.html" title="Histéresis magnética">T1.10</a><a href="foucault.html" title="Corrientes de Foucault">T1.11</a></div></nav>
-  <header class="top">
-    <small>Máquinas Eléctricas 2MB · Tema 1 · Puntos 1.2 y 1.3</small>
-    <h1>Campo, flujo e inducción</h1>
-    <p class="sub">Arrastra la ventana verde por encima del imán y cuenta las líneas que la atraviesan.</p>
-  </header>
-
+  <header class="top"><small>Máquinas Eléctricas 2MB · Tema 1 · Puntos 1.2 y 1.3</small><h1>Campo, flujo e inducción</h1><p class="sub">Arrastra la ventana verde por encima del imán y cuenta las líneas que la atraviesan. Luego míralo desde arriba.</p></header>
   <div class="grid">
-    <div class="left">
-    <div class="stage">
-      <svg id="sv" viewBox="0 0 800 480" role="img" aria-label="Líneas de campo vistas desde arriba y una ventana que se puede mover">
-        <g id="gGrid"></g>
-        <rect x="300" y="170" width="200" height="140" rx="14" fill="#D9362E" opacity=".10"/>
-        <text x="400" y="258" text-anchor="middle" font-size="44" font-weight="700" fill="#D9362E" opacity=".22">N</text>
-        <g id="gDots"></g>
-        <g id="win" tabindex="0" role="button" aria-label="Ventana. Muévela con el ratón, el dedo o las flechas del teclado">
-          <rect id="winR" fill="rgba(106,154,31,.13)" stroke="var(--flux)" stroke-width="4" rx="3"/>
-        </g>
-      </svg>
+    <div class="izq">
+      <div class="stage"><div class="iso" data-theme="light"><figure class="iso-figure"><div class="iso-plate"><div class="iso-plate-corners" aria-hidden="true"><span class="iso-plate-corner" data-corner="fig">T1.2 y 1.3</span><span class="iso-plate-corner" data-corner="title">Flujo e inducción</span><span class="iso-plate-corner" data-corner="hint">Arrastra la ventana</span><span class="iso-plate-corner" data-corner="readout" data-readout></span></div><div class="iso-stage" tabindex="0" aria-label="Imán con la hoja y la ventana: toca la hoja para llevar la ventana; con las flechas del teclado se mueve y con Espacio cambias la vista"><svg xmlns="http://www.w3.org/2000/svg" class="iso-svg" viewBox="0 0 640 520" role="img" aria-label="Un imán de pie con el polo norte arriba. Encima, una hoja cuadriculada: cada línea de campo que sale del polo norte la atraviesa en un punto. Una ventana verde, que se puede mover, cuenta las líneas que pasan por ella."><g id="gIman"></g><g id="gAbajo"></g><g id="gHoja"></g><g id="gPuntos"></g><g id="gVentana"></g><g id="gArriba"></g><g id="gRotulos"></g></svg></div></div></figure></div></div>
+      <div class="panel"><h2>Los colores</h2><ul class="lista"><li><i style="background:hsl(3 68% 58%)"></i>Polo norte (N), arriba</li><li><i style="background:hsl(210 8% 66%)"></i>Polo sur (S), abajo</li><li><i style="background:#2E75B6"></i>Líneas de campo y los puntos donde atraviesan la hoja</li><li><i style="background:#4E8A12"></i>La ventana y las líneas que pasan por ella</li></ul></div>
     </div>
-    <div class="boxes">
-      <div class="box">
-        <h2>Qué significa cada cosa</h2>
-        <ul>
-          <li><b>Campo magnético</b>: toda la zona donde se nota el imán, es decir, donde hay puntos.</li>
-          <li><b style="color:var(--flux)">Flujo</b>: todas las líneas que atraviesan la ventana. Se mide en <b>weber (Wb)</b>.</li>
-          <li><b style="color:var(--ind)">Inducción</b>: cuántas líneas hay en cada cuadradito. Dice lo fuerte que es el campo en ese sitio. Se mide en <b>tesla (T)</b>.</li>
-        </ul>
-      </div>
-      <div class="box blue">
-        <h2>Pruébalo</h2>
-        <ul>
-          <li>Si <b>agrandas la ventana</b> en el mismo sitio, el flujo sube mucho, pero la inducción casi no cambia: el campo es igual de fuerte ahí.</li>
-          <li>Si <b>alejas la ventana</b> del polo, bajan las dos: hay menos líneas y más separadas.</li>
-          <li><b>Reto:</b> consigue unas 20 líneas de flujo con la ventana pequeña y luego con la grande. ¿Dónde tienes que poner cada una? ¿En cuál de los dos sitios hay más inducción?</li>
-        </ul>
-      </div>
-        <div class="box pqs full"><h2>Para qué sirve</h2><p>Para <b>no confundir flujo con inducción</b>. El flujo es el total de líneas que pasan (weber); la inducción, lo juntas que van en cada sitio (tesla). La inducción es la que usarás al calcular un trafo: dice si el hierro trabaja bien o se satura.</p></div>
-    </div>
-    </div>
-
-    <aside class="panel">
-      <div class="inset">
-        <svg viewBox="0 0 260 150" aria-hidden="true">
-          <g stroke="var(--field)" stroke-width="2" fill="none">
-            <path d="M112 96 C104 60 60 40 40 20"/><path d="M122 96 C120 60 104 36 96 14"/>
-            <path d="M130 96 V10"/><path d="M138 96 C140 60 156 36 164 14"/><path d="M148 96 C156 60 200 40 220 20"/>
-          </g>
-          <polygon points="84,52 176,52 196,68 104,68" fill="rgba(106,154,31,.25)" stroke="var(--flux)" stroke-width="2.5"/>
-          <rect x="104" y="96" width="52" height="24" fill="#D9362E"/><rect x="104" y="120" width="52" height="24" fill="#8a939c"/>
-          <text x="130" y="113" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">N</text>
-          <text x="130" y="137" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">S</text>
-          <text x="204" y="72" font-size="12" fill="var(--flux)" font-weight="700">ventana</text>
-        </svg>
-        <p class="cap">Miras el imán desde arriba. Cada punto azul es una línea de campo que sale del polo N hacia ti.</p>
-      </div>
-
-      <div class="row"><b>Ventana:</b>
-        <button data-s="1" aria-pressed="false">1×1</button>
-        <button data-s="2" aria-pressed="true">2×2</button>
-        <button data-s="3" aria-pressed="false">3×3</button>
-        <button data-s="4" aria-pressed="false">4×4</button>
-      </div>
-      <div class="row"><b>Imán:</b>
-        <button data-m="1" aria-pressed="true">Fuerte</button>
-        <button data-m="0.5" aria-pressed="false">Débil</button>
-      </div>
-
-      <div class="out f"><p><b>Flujo</b> (Wb)</p><div class="big" id="oF">0 líneas</div></div>
-      <div class="out b"><p><b>Inducción</b> (T)</p><div class="big" id="oB">0 por cuadradito</div></div>
-      <p class="hint" id="oA"></p>
-
+    <aside class="side">
+      <div class="panel"><h2>La ventana</h2>
+  <div class="seg" role="group" aria-label="Tamaño de la ventana"><button data-s="1" aria-pressed="false">1×1</button><button data-s="2" aria-pressed="true">2×2</button><button data-s="3" aria-pressed="false">3×3</button><button data-s="4" aria-pressed="false">4×4</button></div>
+  <p class="lab">Imán</p>
+  <div class="seg" role="group" aria-label="Imán"><button data-m="1" aria-pressed="true">Fuerte</button><button data-m="0.5" aria-pressed="false">Débil</button></div>
+  <p class="lab">Cómo lo miras</p>
+  <div class="seg" id="sV" role="group" aria-label="Cómo lo miras"><button data-v="iso" aria-pressed="true">De lado</button><button data-v="top" aria-pressed="false">Desde arriba</button></div>
+</div>
+<div class="panel">
+  <div class="out f"><p><b>Flujo</b> (Wb)</p><div class="big" id="oF">0 líneas</div></div>
+  <div class="out b"><p><b>Inducción</b> (T)</p><div class="big" id="oB">0 por cuadradito</div></div>
+  <p id="oA"></p>
+</div>
     </aside>
   </div>
+  <div class="boxes">
+    <div class="box"><h2>Qué está pasando</h2><div id="exp" aria-live="polite"></div></div>
+    <div class="box pqs"><h2>Para qué sirve</h2><p>Para <b>no confundir flujo con inducción</b>. El flujo es el total de líneas que pasan (weber); la inducción, lo juntas que van en cada sitio (tesla). La inducción es la que usarás al calcular un trafo: dice si el hierro trabaja bien o se satura.</p></div><div class="box"><h2>Qué significa cada cosa</h2><ul>
+  <li><b>Campo magnético</b>: toda la zona donde se nota el imán, es decir, donde hay puntos.</li>
+  <li><b style="color:var(--flux)">Flujo</b>: todas las líneas que atraviesan la ventana. Se mide en <b>weber (Wb)</b>.</li>
+  <li><b style="color:var(--ind)">Inducción</b>: cuántas líneas hay en cada cuadradito. Dice lo fuerte que es el campo en ese sitio. Se mide en <b>tesla (T)</b>.</li></ul></div><div class="box blue"><h2>Pruébalo</h2><ul>
+  <li>Si <b>agrandas la ventana</b> en el mismo sitio, el flujo sube mucho, pero la inducción casi no cambia: el campo es igual de fuerte ahí.</li>
+  <li>Si <b>alejas la ventana</b> del polo, bajan las dos: hay menos líneas y más separadas.</li>
+  <li><b>Reto:</b> consigue unas 20 líneas de flujo con la ventana pequeña y luego con la grande. ¿Dónde tienes que poner cada una? ¿En cuál de los dos sitios hay más inducción?</li></ul></div>
+  </div>
+  <p class="foot">De las líneas que no pasan por la ventana solo está dibujada una de cada tres, para que se vean bien las verdes. Toca la hoja para llevar la ventana o arrástrala. Teclado: las <kbd>flechas</kbd> mueven la ventana, <kbd>Espacio</kbd> cambia la vista y <kbd>Esc</kbd> vuelve al índice.</p>
   <a class="nextbig" href="circuito_magnetico.html">Siguiente: T1.3 a 1.5 La bobina y el circuito magnético →</a>
 </main>
-
-<script>
-const NS='http://www.w3.org/2000/svg', $=id=>document.getElementById(id);
-const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e;};
-const C=40; // lado del cuadradito
-let size=2, mag=1, wx=9, wy=5; // posición de la ventana en cuadraditos
-
-// cuadrícula
-const gg=$('gGrid');
-for(let x=0;x<=800;x+=C) el('line',{x1:x,y1:0,x2:x,y2:480,stroke:'var(--grid)','stroke-width':1.2},gg);
-for(let y=0;y<=480;y+=C) el('line',{x1:0,y1:y,x2:800,y2:y,stroke:'var(--grid)','stroke-width':1.2},gg);
-
-// puntos (líneas de campo que salen hacia ti), siempre los mismos
-let seed=7; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-const pts=[];
-for(let y=5;y<480;y+=10) for(let x=5;x<800;x+=10){
-  const px=x+(rnd()-.5)*8, py=y+(rnd()-.5)*8, u=rnd();
-  const dx=(px-400)/150, dy=(py-240)/115;
-  const d=0.04+0.6*Math.exp(-(dx*dx+dy*dy)/1.3);
-  pts.push({x:px,y:py,u,d});
-}
-const gd=$('gDots'); pts.forEach(p=>{p.e=el('circle',{cx:p.x.toFixed(1),cy:p.y.toFixed(1),r:3,class:'dot'},gd);});
-
-function update(){
-  wx=Math.max(0,Math.min(20-size,wx)); wy=Math.max(0,Math.min(12-size,wy));
-  const x0=wx*C,y0=wy*C,x1=x0+size*C,y1=y0+size*C;
-  const r=$('winR'); r.setAttribute('x',x0); r.setAttribute('y',y0); r.setAttribute('width',size*C); r.setAttribute('height',size*C);
-  let n=0;
-  pts.forEach(p=>{
-    const vis=p.u<p.d*mag;
-    p.e.style.display=vis?'':'none';
-    const inside=vis&&p.x>=x0&&p.x<x1&&p.y>=y0&&p.y<y1;
-    p.e.setAttribute('class',inside?'dot in':'dot');
-    if(inside) n++;
-  });
-  const a=size*size, b=n/a;
-  $('oF').textContent=n+(n===1?' línea':' líneas');
-  $('oB').textContent=b.toLocaleString('es-ES',{maximumFractionDigits:1})+' por cuadradito';
-  $('oA').textContent=`La ventana ocupa ${a} ${a===1?'cuadradito':'cuadraditos'}: ${n} líneas repartidas en ${a} ${a===1?'cuadradito':'cuadraditos'}.`;
-}
-
-// arrastrar
-const sv=$('sv'), win=$('win');
-let drag=null;
-const toSvg=e=>{const pt=sv.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;return pt.matrixTransform(sv.getScreenCTM().inverse());};
-win.addEventListener('pointerdown',e=>{const p=toSvg(e);drag={dx:p.x-wx*C,dy:p.y-wy*C};win.classList.add('drag');win.setPointerCapture(e.pointerId);});
-win.addEventListener('pointermove',e=>{if(!drag)return;const p=toSvg(e);wx=Math.round((p.x-drag.dx)/C);wy=Math.round((p.y-drag.dy)/C);update();});
-win.addEventListener('pointerup',()=>{drag=null;win.classList.remove('drag');});
-sv.addEventListener('click',e=>{if(e.target.closest('#win'))return;const p=toSvg(e);wx=Math.floor(p.x/C-size/2+.5);wy=Math.floor(p.y/C-size/2+.5);update();});
-win.addEventListener('keydown',e=>{const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(k){e.preventDefault();wx+=k[0];wy+=k[1];update();}});
-
-document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{
-  const c=wx+size/2,d=wy+size/2; size=+b.dataset.s; wx=Math.round(c-size/2); wy=Math.round(d-size/2);
-  document.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',x===b)); update();});
-document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{
-  mag=+b.dataset.m; document.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b)); update();});
-update();
-</script>
+<script>(function(){var b=document.getElementById('themeBtn'),r=document.documentElement;
+ function cur(){var t=r.getAttribute('data-theme');if(t==='light'||t==='dark')return t;return (window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}
+ function paint(){var d=cur()==='dark';b.textContent=d?'☀️':'🌙';b.setAttribute('aria-label',d?'Cambiar a modo claro':'Cambiar a modo oscuro');b.title=b.getAttribute('aria-label');document.dispatchEvent(new CustomEvent('tema',{detail:cur()}));}
+ b.onclick=function(){var t=cur()==='dark'?'light':'dark';r.setAttribute('data-theme',t);try{localStorage.setItem('maq-tema',t);}catch(e){}paint();};
+ if(window.matchMedia)matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paint);
+ window.temaActual=cur;paint();})();</script>
 <script>(function(){ // tira del tema: esta animación queda como «vista» y las ya abiertas llevan ✓; Esc y Retroceso vuelven al índice
   try {
     var me = location.pathname.split('/').pop(); if (me && !/\.html$/.test(me)) me += '.html';
@@ -251,11 +337,223 @@ update();
     });
   } catch(e) {}
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' || e.key === 'Backspace') { var t = e.target.tagName; if (t !== 'INPUT' && t !== 'TEXTAREA' && t !== 'SELECT') { e.preventDefault(); location.href = 'index.html#animaciones'; } } });
-})();
-(function(){const b=document.getElementById('themeBtn'),r=document.documentElement;
- const cur=()=>{const t=r.getAttribute('data-theme');if(t==='light'||t==='dark')return t;return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';};
- const paint=()=>{const d=cur()==='dark';b.textContent=d?'☀️':'🌙';b.setAttribute('aria-label',d?'Cambiar a modo claro':'Cambiar a modo oscuro');b.title=b.getAttribute('aria-label');};
- b.onclick=()=>{const t=cur()==='dark'?'light':'dark';r.setAttribute('data-theme',t);try{localStorage.setItem('maq-tema',t);}catch(e){}paint();};paint();})();
+})();</script>
+<script type="module">
+const RAD = Math.PI / 180;
+const pdot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+function camara(az, el) {
+  const a = az * RAD, e = el * RAD, sa = Math.sin(a), ca = Math.cos(a), se = Math.sin(e), ce = Math.cos(e);
+  return { az, el, R: [ca, sa, 0], U: [-sa * se, ca * se, ce], V: [sa * ce, -ca * ce, se], K: 1, O: [0, 0] };
+}
+const pr = (C, p) => [C.O[0] + C.K * pdot(p, C.R), C.O[1] - C.K * pdot(p, C.U)];
+const hondo = (C, p) => pdot(p, C.V); // cuanto más grande, más cerca de quien mira
+// escala y origen para que todos los puntos quepan en W × H
+function ajusta(C, pts, W, H, pad, K) {
+  C.K = 1; C.O = [0, 0];
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  for (const p of pts) { const q = pr(C, p); x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); }
+  C.K = K || Math.min((W - 2 * pad) / (x1 - x0), (H - 2 * pad) / (y1 - y0));
+  C.O = [W / 2 - ((x0 + x1) / 2) * C.K, H / 2 - ((y0 + y1) / 2) * C.K];
+  return C;
+}
+const f1 = (v) => (Math.round(v * 10) / 10).toString();
+const camino = (C, pts, cerrado) => pts.length ? "M" + pts.map((p) => { const q = pr(C, p); return f1(q[0]) + " " + f1(q[1]); }).join("L") + (cerrado ? "Z" : "") : "";
+const LUZ = (() => { const l = [-0.5, -0.62, 0.6], n = Math.hypot(...l); return l.map((v) => v / n); })();
+// una cara plana: se pinta si mira hacia quien mira; las de arriba con el tono «top» y las demás con su sombra
+function cara(C, pts, n) {
+  if (pdot(n, C.V) <= 1e-4) return "";
+  const d = camino(C, pts, true);
+  const cls = n[2] > 0.9 ? 'iso-top' : 'iso-shade" data-shade="' + Math.min(3, Math.max(0, Math.floor(((pdot(n, LUZ) + 1) / 2) * 4)));
+  return '<path class="' + cls + '" d="' + d + '"/><path class="iso-line" data-tone="hi" d="' + d + '"/>';
+}
+// una caja alineada con los ejes, con su material
+function caja(C, x0, x1, y0, y1, z0, z1, mat, extra) {
+  const P = (x, y, z) => [x, y, z];
+  const c = [
+    [[P(x0, y0, z1), P(x1, y0, z1), P(x1, y1, z1), P(x0, y1, z1)], [0, 0, 1]],
+    [[P(x0, y0, z0), P(x1, y0, z0), P(x1, y0, z1), P(x0, y0, z1)], [0, -1, 0]],
+    [[P(x1, y0, z0), P(x1, y1, z0), P(x1, y1, z1), P(x1, y0, z1)], [1, 0, 0]],
+    [[P(x0, y1, z0), P(x0, y0, z0), P(x0, y0, z1), P(x0, y1, z1)], [-1, 0, 0]],
+    [[P(x1, y1, z0), P(x0, y1, z0), P(x0, y1, z1), P(x1, y1, z1)], [0, 1, 0]],
+  ];
+  return '<g class="iso-solid iso-face" data-mat="' + mat + '"' + (extra || "") + ">" + c.map(([p, n]) => cara(C, p, n)).join("") + "</g>";
+}
+// un prisma: unos contornos en el plano X-Z (el primero, el de fuera; los demás, huecos) estirados de y0 (delante) a y1.
+// Se pintan primero las paredes, de la más lejana a la más cercana, y al final la cara de delante.
+function prisma(C, contornos, y0, y1, mat) {
+  const area = (r) => r.reduce((s, p, i) => { const q = r[(i + 1) % r.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0) / 2;
+  const paredes = [];
+  contornos.forEach((r, k) => {
+    const sig = (area(r) > 0 ? 1 : -1) * (k === 0 ? 1 : -1);
+    for (let i = 0; i < r.length; i++) {
+      const a = r[i], b = r[(i + 1) % r.length], dx = b[0] - a[0], dz = b[1] - a[1], L = Math.hypot(dx, dz) || 1;
+      const n = [(sig * dz) / L, 0, (-sig * dx) / L];
+      const pts = [[a[0], y0, a[1]], [b[0], y0, b[1]], [b[0], y1, b[1]], [a[0], y1, a[1]]];
+      paredes.push({ h: hondo(C, [(a[0] + b[0]) / 2, (y0 + y1) / 2, (a[1] + b[1]) / 2]), s: cara(C, pts, n) });
+    }
+  });
+  paredes.sort((u, v) => u.h - v.h);
+  const delante = contornos.map((r) => camino(C, r.map(([x, z]) => [x, y0, z]), true)).join("");
+  return '<g class="iso-solid iso-face" data-mat="' + mat + '">' + paredes.map((p) => p.s).join("") +
+    '<path class="iso-shade" data-shade="3" fill-rule="evenodd" d="' + delante + '"/><path class="iso-line" data-tone="hi" d="' + delante + '"/></g>';
+}
+// texto pegado a una cara: u y v son las direcciones (unitarias) del renglón y de «hacia abajo» en el mundo
+function textoEn(C, p, u, v, txt, size, extra) {
+  const o = pr(C, p), a = pr(C, [p[0] + u[0], p[1] + u[1], p[2] + u[2]]), b = pr(C, [p[0] + v[0], p[1] + v[1], p[2] + v[2]]);
+  const m = [(a[0] - o[0]) / C.K, (a[1] - o[1]) / C.K, (b[0] - o[0]) / C.K, (b[1] - o[1]) / C.K, o[0], o[1]].map((x) => x.toFixed(4)).join(" ");
+  return '<text transform="matrix(' + m + ')" font-size="' + (size * C.K).toFixed(1) + '"' + (extra || "") + ">" + txt + "</text>";
+}
+
+const M = {"C":10,"NX":14,"NY":12,"zP":70,"iman":{"x":25,"y":17.5,"zN":-30,"zS":-62},"sx":37.5,"sy":28.75}, W = 640, H = 520;
+const $ = (id) => document.getElementById(id);
+const stage = document.querySelector(".iso-stage"), svg = stage.querySelector("svg"), cajaIso = document.querySelector(".iso"), readout = document.querySelector("[data-readout]");
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+const X0 = -M.NX * M.C / 2, Y0 = -M.NY * M.C / 2;
+// los puntos: siempre los mismos (la misma semilla que en la 2D); 4 × 4 por cuadradito
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const pts = [];
+for (let j = 0; j < M.NY * 4; j++) for (let i = 0; i < M.NX * 4; i++) {
+  const x = X0 + (i + 0.5) * M.C / 4 + (rnd() - 0.5) * M.C * 0.2, y = Y0 + (j + 0.5) * M.C / 4 + (rnd() - 0.5) * M.C * 0.2, u = rnd();
+  const dx = x / M.sx, dy = y / M.sy;
+  pts.push({ x, y, u, d: 0.04 + 0.6 * Math.exp(-(dx * dx + dy * dy) / 1.3), n: pts.length });
+}
+// cada línea de campo: sale del polo N y sube abriéndose hasta su punto de la hoja; después sigue un poco más
+function linea(p) {
+  const s = [Math.max(-M.iman.x + 2, Math.min(M.iman.x - 2, p.x * 0.42)), Math.max(-M.iman.y + 2, Math.min(M.iman.y - 2, p.y * 0.42)), 0];
+  const c1 = [s[0], s[1], M.zP * 0.42], c2 = [p.x * 0.86, p.y * 0.86, M.zP * 0.78], e = [p.x, p.y, M.zP];
+  const ab = [];
+  for (let t = 0; t <= 1.0001; t += 1 / 10) {
+    const a = (1 - t) ** 3, b = 3 * (1 - t) ** 2 * t, c = 3 * (1 - t) * t * t, d = t ** 3;
+    ab.push([0, 1, 2].map((q) => a * s[q] + b * c1[q] + c * c2[q] + d * e[q]));
+  }
+  const dir = [e[0] - c2[0], e[1] - c2[1], e[2] - c2[2]], L = Math.hypot(...dir), largo = 13;
+  return { abajo: ab, arriba: [e, [e[0] + dir[0] / L * largo, e[1] + dir[1] / L * largo, e[2] + dir[2] / L * largo]] };
+}
+pts.forEach((p) => { p.l = linea(p); });
+
+const E = { s: 2, mag: 1, wx: 6, wy: 5, arriba: false };
+const VISTAS = { iso: [30, 36], top: [0, 90] };
+let cam = VISTAS.iso.slice(), C = camara(...cam), anim = 0;
+const ESQ = [];
+for (const x of [X0, -X0]) for (const y of [Y0, -Y0]) ESQ.push([x, y, M.zP], [x * 0.5, y * 0.5, M.iman.zS]);
+const fmt = (x) => x.toLocaleString("es-ES", { maximumFractionDigits: 1 });
+
+function cuenta() {
+  E.wx = Math.max(0, Math.min(M.NX - E.s, E.wx)); E.wy = Math.max(0, Math.min(M.NY - E.s, E.wy));
+  const x0 = X0 + E.wx * M.C, y0 = Y0 + E.wy * M.C, x1 = x0 + E.s * M.C, y1 = y0 + E.s * M.C;
+  let n = 0;
+  for (const p of pts) { p.v = p.u < p.d * E.mag; p.in = p.v && p.x >= x0 && p.x < x1 && p.y >= y0 && p.y < y1; if (p.in) n++; }
+  return { n, a: E.s * E.s, x0, y0, x1, y1 };
+}
+
+function dibuja() {
+  C = ajusta(camara(cam[0], cam[1]), ESQ, W, H, 18);
+  const R = cuenta(), f = Math.max(0, Math.min(1, (88 - cam[1]) / 38)); // f: cuánto se ven las líneas (0 desde arriba)
+  const I = M.iman;
+  // el imán: el polo S debajo y el N encima
+  let s = caja(C, -I.x, I.x, -I.y, I.y, I.zS, I.zN, "sur") + caja(C, -I.x, I.x, -I.y, I.y, I.zN, 0, "norte");
+  s += textoEn(C, [-6, -I.y, -9], [1, 0, 0], [0, 0, -1], "N", 17, ' class="letra"');
+  s += textoEn(C, [-5, -I.y, -40], [1, 0, 0], [0, 0, -1], "S", 15, ' class="letra"');
+  s += textoEn(C, [-9, -8, 0.2], [1, 0, 0], [0, -1, 0], "N", 20, ' class="letra arriba" style="opacity:' + (0.3 * (1 - f)).toFixed(2) + '"');
+  $("gIman").innerHTML = s;
+  // las líneas por debajo de la hoja: todas las de la ventana (verdes) y, de las demás, una de cada tres
+  let ab = "", ar = "";
+  if (f > 0.01) {
+    for (const p of pts) {
+      if (!p.v || (!p.in && p.n % 3)) continue;
+      ab += '<path class="ln' + (p.in ? " in" : "") + '" d="' + camino(C, p.l.abajo) + '"/>';
+      if (p.in) ar += '<path class="ln in" d="' + camino(C, p.l.arriba) + '"/>';
+    }
+  }
+  $("gAbajo").innerHTML = ab; $("gAbajo").style.opacity = f.toFixed(2);
+  $("gArriba").innerHTML = ar; $("gArriba").style.opacity = f.toFixed(2);
+  // la hoja cuadriculada
+  let h = '<path class="hoja" d="' + camino(C, [[X0, Y0, M.zP], [-X0, Y0, M.zP], [-X0, -Y0, M.zP], [X0, -Y0, M.zP]], true) + '"/>', g = "";
+  for (let i = 0; i <= M.NX; i++) g += camino(C, [[X0 + i * M.C, Y0, M.zP], [X0 + i * M.C, -Y0, M.zP]]);
+  for (let j = 0; j <= M.NY; j++) g += camino(C, [[X0, Y0 + j * M.C, M.zP], [-X0, Y0 + j * M.C, M.zP]]);
+  h += '<path class="rejilla" d="' + g + '"/>';
+  $("gHoja").innerHTML = h;
+  // dónde atraviesa cada línea la hoja: un punto
+  const r = (0.78 * C.K).toFixed(1);
+  let d = "";
+  for (const p of pts) if (p.v) { const q = pr(C, [p.x, p.y, M.zP]); d += '<circle class="dot' + (p.in ? " in" : "") + '" cx="' + f1(q[0]) + '" cy="' + f1(q[1]) + '" r="' + r + '"/>'; }
+  $("gPuntos").innerHTML = d;
+  // la ventana
+  const v = [[R.x0, R.y0, M.zP], [R.x1, R.y0, M.zP], [R.x1, R.y1, M.zP], [R.x0, R.y1, M.zP]];
+  if (!$("win")) $("gVentana").innerHTML = '<path id="win" class="win" tabindex="0" role="button" aria-label="Ventana. Muévela con el ratón, el dedo o las flechas del teclado"/>';
+  $("win").setAttribute("d", camino(C, v, true));
+  const q = pr(C, [R.x1, R.y0, M.zP]);
+  $("gRotulos").innerHTML = '<text class="rot" x="' + f1(q[0] + 8) + '" y="' + f1(q[1] + 16) + '">ventana</text>';
+  // lecturas
+  const b = R.n / R.a;
+  $("oF").textContent = R.n + (R.n === 1 ? " línea" : " líneas");
+  $("oB").textContent = fmt(b) + " por cuadradito";
+  const cuad = R.a === 1 ? "cuadradito" : "cuadraditos";
+  $("oA").textContent = "La ventana ocupa " + R.a + " " + cuad + ": " + R.n + " líneas repartidas en " + R.a + " " + cuad + ".";
+  readout.textContent = "Flujo: " + R.n + " · inducción: " + fmt(b);
+  $("exp").innerHTML = (E.arriba
+    ? "<p>Ahora miras <b>desde arriba</b>, como en los apuntes. Cada línea de campo te viene de frente: solo ves <b>el punto</b> donde atraviesa la hoja.</p>"
+    : "<p>Las líneas de campo <b>salen del polo N</b> y suben abriéndose. Cada una atraviesa la hoja en un punto. Las que pasan por la ventana están en <b>verde</b>: esas son el <b>flujo</b>.</p>") +
+    "<p>" + $("oA").textContent + (R.n ? " Toca a <b>" + fmt(b) + "</b> por cuadradito: esa es la <b>inducción</b>." : "") + "</p>";
+}
+
+// mover la cámara a una vista (con «reducir movimiento», de golpe)
+function vista(arriba) {
+  E.arriba = arriba;
+  document.querySelectorAll("#sV button").forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.v === "top") === arriba)));
+  const meta = arriba ? VISTAS.top : VISTAS.iso, desde = cam.slice(), t0 = performance.now(), dur = 900;
+  cancelAnimationFrame(anim);
+  if (still.matches) { cam = meta.slice(); dibuja(); return; }
+  const paso = (now) => {
+    const t = Math.min(1, (now - t0) / dur), e = t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+    cam = [desde[0] + (meta[0] - desde[0]) * e, desde[1] + (meta[1] - desde[1]) * e];
+    dibuja();
+    if (t < 1) anim = requestAnimationFrame(paso);
+  };
+  anim = requestAnimationFrame(paso);
+}
+
+// de la pantalla a la hoja: qué punto de la hoja hay debajo del dedo
+function enHoja(ev) {
+  const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+  const s = pt.matrixTransform(svg.getScreenCTM().inverse());
+  const o = pr(C, [0, 0, M.zP]), ex = pr(C, [1, 0, M.zP]), ey = pr(C, [0, 1, M.zP]);
+  const a = ex[0] - o[0], b = ey[0] - o[0], c = ex[1] - o[1], d = ey[1] - o[1], det = a * d - b * c, X = s.x - o[0], Y = s.y - o[1];
+  return [(d * X - b * Y) / det, (-c * X + a * Y) / det];
+}
+let drag = null;
+svg.addEventListener("pointerdown", (ev) => {
+  const [x, y] = enHoja(ev), en = ev.target.id === "win";
+  if (en) drag = { dx: x - (X0 + E.wx * M.C), dy: y - (Y0 + E.wy * M.C) };
+  else { E.wx = Math.floor((x - X0) / M.C - E.s / 2 + 0.5); E.wy = Math.floor((y - Y0) / M.C - E.s / 2 + 0.5); drag = { dx: (E.s * M.C) / 2, dy: (E.s * M.C) / 2 }; dibuja(); }
+  svg.setPointerCapture(ev.pointerId); stage.classList.add("drag");
+});
+svg.addEventListener("pointermove", (ev) => {
+  if (!drag) return;
+  const [x, y] = enHoja(ev), wx = Math.round((x - drag.dx - X0) / M.C), wy = Math.round((y - drag.dy - Y0) / M.C);
+  if (wx !== E.wx || wy !== E.wy) { E.wx = wx; E.wy = wy; dibuja(); }
+});
+const suelta = () => { drag = null; stage.classList.remove("drag"); };
+svg.addEventListener("pointerup", suelta); svg.addEventListener("pointercancel", suelta);
+// teclado: flechas mueven la ventana; Espacio cambia la vista
+stage.addEventListener("keydown", (ev) => {
+  const m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[ev.key];
+  if (m) { ev.preventDefault(); E.wx += m[0]; E.wy += m[1]; dibuja(); }
+});
+document.addEventListener("keydown", (ev) => { const t = ev.target; if (ev.key === " " && t.tagName !== "BUTTON" && t.tagName !== "INPUT") { ev.preventDefault(); vista(!E.arriba); } });
+document.querySelectorAll("[data-s]").forEach((b) => b.addEventListener("click", () => {
+  const cx = E.wx + E.s / 2, cy = E.wy + E.s / 2; E.s = +b.dataset.s; E.wx = Math.round(cx - E.s / 2); E.wy = Math.round(cy - E.s / 2);
+  document.querySelectorAll("[data-s]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); dibuja();
+}));
+document.querySelectorAll("[data-m]").forEach((b) => b.addEventListener("click", () => {
+  E.mag = +b.dataset.m; document.querySelectorAll("[data-m]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); dibuja();
+}));
+document.querySelectorAll("#sV button").forEach((b) => b.addEventListener("click", () => vista(b.dataset.v === "top")));
+const pinta = () => cajaIso.setAttribute("data-theme", window.temaActual() === "dark" ? "dark" : "light");
+document.addEventListener("tema", pinta);
+pinta();
+window.__iso = { vista, get E() { return E; }, mueve: (x, y) => { E.wx = x; E.wy = y; dibuja(); } };
+dibuja();
 </script>
 </body>
 </html>
