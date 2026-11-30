@@ -161,12 +161,12 @@ Los PDF salen de un Word, que no se sube a GitHub pero **no se pierde**: está e
 2. ¿Decisión nueva del profesor, archivo, animación o test nuevo, o regla que cambia? Se escribe **en su sección**, en presente, **sustituyendo** lo que contradiga, sin fechas. Si va contra la norma o contra lo de siempre, «(lo pidió el profesor)», para que nadie lo «corrija». Si afecta a las tres webs, en las tres.
 3. Word nuevos o cambiados, guardados en `C:\dev\originales`.
 4. `comprobar_web.py` sin errores; `AGENTS.md` sigue siendo solo el puntero.
-5. Si `CLAUDE.md` pasa de **32 KB** (`wc -c CLAUDE.md`), se avisa: toca «compacta los md».
+5. Si `CLAUDE.md` pasa de **64 KB** (`wc -c CLAUDE.md`), se avisa: toca «compacta los md».
 6. Commit (`CLAUDE.md: …` si solo cambian reglas) y push.
 
 *Si lo hace Antigravity u otro agente:* `comprobar_web.py` no está en el PC (está en el proyecto «Materiales para instituto» de claude.ai, `claude/herramientas/`, y en el repositorio privado `BernardoTorio/comprobaciones`); si no lo tienes, prueba a mano las páginas tocadas (escritorio y 400 px, claro y oscuro: volver, Esc, tira, enlaces) y **avisa de que no se ha pasado**. Si solo tienes abierto este repositorio, **avisa de lo que haya que replicar en las otras webs** (automatismos, domotica, maquinas, RecuperacionAutomatismos, provisional).
 
-**«compacta los md»** (cuando pase de 32 KB o una vez por trimestre):
+**«compacta los md»** (cuando pase de 64 KB o una vez por trimestre):
 - **Se quita**: fechas y «desde el…»; cómo era antes; commits de versiones viejas; lo dicho en dos sitios (se deja en el más lógico); detalles que se leen en el código; notas de cosas ya hechas o revisadas.
 - **No se toca**: QR y nombres de archivo y de pestañas; criterios de dibujo; material del aula y letras; reglas de cableado, animaciones y tests; redacción y modelo de clase obligatorios; los «(lo pidió el profesor)»; Word originales y cómo se publica.
 - Commit aparte que solo toque `CLAUDE.md` («CLAUDE.md: compactado»), con lo quitado resumido en el mensaje (se recupera con `git log -p CLAUDE.md`). Las secciones comunes a las tres webs, igual en las tres.
