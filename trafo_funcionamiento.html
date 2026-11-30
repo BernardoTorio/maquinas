@@ -3,68 +3,73 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Principio de funcionamiento del transformador</title>
+<title>Cómo funciona un transformador</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <script>(function(){try{var t=localStorage.getItem('maq-tema');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <style>
-:root{--bg:#EEF1F4;--ink:#1a1a1a;--muted:#56606b;--card:#fff;--line:#cfd6de;--acc:#1F4E79;--field:#2E75B6;--cu:#C87533;--cur:#D9362E;--gray:#8a939c;--force:#3F8F2A;
+:root{--bg:#EEF1F4;--ink:#1a1a1a;--muted:#56606b;--card:#fff;--line:#cfd6de;--acc:#1F4E79;--field:#2E75B6;--cu:#C87533;--cur:#D9362E;--gray:#8a939c;--force:#3F8F2A;--ph1:#D9362E;--ph2:#2E75B6;--ph3:#3F8F2A;--steel:#9aa5b1;--steel2:#c3cbd3;--warn:#C00000;--ok:#3F8F2A;--grid:#e3e8ee;
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15191e;--ink:#eef1f4;--muted:#a9b3bd;--card:#1f252c;--line:#36404b;--acc:#8EC1F0;--field:#6FAEE8;--force:#7BC45A}}
-:root[data-theme="dark"]{--bg:#15191e;--ink:#eef1f4;--muted:#a9b3bd;--card:#1f252c;--line:#36404b;--acc:#8EC1F0;--field:#6FAEE8;--force:#7BC45A}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15191e;--ink:#eef1f4;--muted:#a9b3bd;--card:#1f252c;--line:#36404b;--acc:#8EC1F0;--field:#6FAEE8;--force:#7BC45A;--ph1:#F06A5F;--ph2:#6FAEE8;--ph3:#7BC45A;--steel:#5d6874;--steel2:#3e4852;--warn:#FF7B72;--ok:#7BC45A;--grid:#2a323b}}
+:root[data-theme="dark"]{--bg:#15191e;--ink:#eef1f4;--muted:#a9b3bd;--card:#1f252c;--line:#36404b;--acc:#8EC1F0;--field:#6FAEE8;--force:#7BC45A;--ph1:#F06A5F;--ph2:#6FAEE8;--ph3:#7BC45A;--steel:#5d6874;--steel2:#3e4852;--warn:#FF7B72;--ok:#7BC45A;--grid:#2a323b}
 *,*::before,*::after{box-sizing:inherit}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",Verdana,Arial,sans-serif;font-size:18px;line-height:1.45}
-main{max-width:1180px;margin:0 auto;padding:22px 16px 36px}
+main{max-width:1180px;margin:0 auto;padding:16px 16px 36px}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid var(--acc);color:var(--acc);background:var(--card);font-weight:700;font-size:.95rem;text-decoration:none}
+.back:hover,.back:focus-visible{background:var(--acc);color:#fff;outline:none}
+.crumbs{font-size:.88rem;color:var(--muted);flex:1 1 auto}
+.crumbs a{color:var(--muted)} .crumbs b{color:var(--ink)}
+.theme{font:inherit;font-size:.9rem;font-weight:700;padding:7px 12px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .top{border-bottom:4px solid var(--acc);padding-bottom:8px;margin-bottom:16px}
 .top small{color:var(--muted);font-weight:700}
 h1{margin:2px 0 4px;font-size:clamp(1.5rem,3.6vw,2.2rem);line-height:1.15;color:var(--acc)}
 .sub{margin:0;color:var(--muted)}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.tabs button{font:inherit;font-weight:700;padding:10px 18px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.tabs button[aria-selected="true"]{border-color:var(--acc);background:var(--acc);color:#fff}
 .grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:16px;align-items:start}
 @media (max-width:860px){.grid{grid-template-columns:1fr}}
 .stage,.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
-.stage>svg{display:block;width:100%;height:auto;touch-action:none}
+.stage svg{display:block;width:100%;height:auto;touch-action:manipulation;user-select:none}
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.88rem;color:var(--muted);padding:6px 6px 2px}
 .legend span{display:inline-flex;align-items:center;gap:6px}
-.legend svg{flex:none}
 .panel{padding:14px 16px}
 .ctrl{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.ctrl button{font:inherit;font-weight:700;padding:12px 14px;border-radius:10px;border:2px solid var(--acc);cursor:pointer;flex:1 1 140px;background:var(--card);color:var(--acc)}
+.ctrl button,.seg button{font:inherit;font-weight:700;padding:11px 12px;border-radius:10px;border:2px solid var(--acc);cursor:pointer;flex:1 1 120px;background:var(--card);color:var(--acc)}
 .ctrl button.main{background:var(--acc);color:#fff}
 .ctrl button.main.on{background:var(--cur);border-color:var(--cur)}
-.ctrl button[aria-pressed="true"]:not(.main){background:var(--acc);color:#fff}
-.sl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center;font-size:.95rem;margin-bottom:12px}
-.sl label{font-weight:700}
-input[type=range]{width:100%;accent-color:var(--acc)}
-button:focus-visible,input:focus-visible{outline:3px solid #F2B400;outline-offset:2px}
-.inset{border:1px dashed var(--line);border-radius:10px;padding:6px;margin-bottom:6px}
-.inset svg{display:block;width:100%;height:auto}
-.cap{margin:2px 4px 0;font-size:.85rem;color:var(--muted)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
+.seg button{flex:1 1 70px;padding:8px 8px;font-size:.92rem;border-width:2px}
+.seg button[aria-pressed="true"],.ctrl button[aria-pressed="true"]:not(.main){background:var(--acc);color:#fff}
+.lab{font-weight:700;font-size:.95rem;margin:2px 0 2px}
+.sl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;font-size:.95rem;margin-bottom:12px}
+.sl label{font-weight:700} .sl output{font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums}
+.sl input{grid-column:1/3}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #F2B400;outline-offset:2px}
+.read{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+.read div{border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+.read small{display:block;color:var(--muted);font-size:.8rem}
+.read b{font-size:1.25rem;font-variant-numeric:tabular-nums}
+.state{border-radius:10px;padding:8px 12px;font-weight:700;margin-bottom:10px;background:var(--grid)}
+.state.ok{background:rgba(63,143,42,.16);color:var(--ok)} .state.bad{background:rgba(217,54,46,.15);color:var(--warn)} .state.mid{background:rgba(242,180,0,.2)}
 .boxes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
 @media (max-width:620px){.boxes{grid-template-columns:1fr}}
 .box{border-radius:12px;padding:14px 16px;font-size:1rem;line-height:1.45;margin:0;background:var(--card);border:1px solid var(--line)}
 .box h2{font-size:1.05rem;margin:0 0 6px;color:var(--acc)}
 .box.blue{background:rgba(46,117,182,.10);border-left:6px solid var(--field)}
-.box ul{margin:0;padding-left:18px}.box li{margin-bottom:6px}
+.box.green{background:rgba(63,143,42,.10);border-left:6px solid var(--force)}
+.box ul,.box ol{margin:0;padding-left:20px}.box li{margin-bottom:6px}
 .box p{margin:0 0 8px}
-.fl{fill:none;stroke:var(--field);stroke-width:2;stroke-linecap:round}
-.fl.run{stroke-dasharray:9 9;animation:run .9s linear infinite}
-@keyframes run{to{stroke-dashoffset:-18}}
-.arr{fill:var(--field)}
-@media (prefers-reduced-motion:reduce){.fl.run{animation:none}}
+.box li.on{background:rgba(242,180,0,.25);border-radius:6px}
+.hint{font-size:.88rem;color:var(--muted);margin:6px 4px 0}
+svg text{font-family:"Atkinson Hyperlegible",Verdana,Arial,sans-serif}
+.hit{cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.inset{border:1px dashed var(--line);border-radius:10px;padding:6px;margin-bottom:6px}
+.inset svg{display:block;width:100%;height:auto}
+.cap{margin:2px 4px 0;font-size:.85rem;color:var(--muted)}
 
-.back{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:7px 14px;border-radius:999px;border:2px solid var(--acc);color:var(--acc);background:var(--card);font-weight:700;font-size:.95rem;text-decoration:none}
-.back:hover,.back:focus-visible{background:var(--acc);color:#fff;outline:none}
-/* --- barra de arriba: volver, dónde estás y modo claro/oscuro (como en los Temas 5 y 6) --- */
-.tbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-.tbar .back{margin:0}
-.crumbs{font-size:.88rem;color:var(--muted);flex:1 1 auto}
-.crumbs a{color:var(--muted)} .crumbs b{color:var(--ink)}
-.theme{font:inherit;font-size:.9rem;font-weight:700;padding:7px 12px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 /* --- tira del tema, «Para qué sirve» y botón Siguiente (como las del Tema 6 de Automatismos) --- */
 .tnav{--tok:#2E8B3E;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 14px}
 .tnav a{text-decoration:none;color:var(--ink);border:2px solid var(--line);border-radius:10px;font-weight:700;background:var(--card);min-height:44px;display:flex;align-items:center;justify-content:center;padding:0 12px}
@@ -105,98 +110,218 @@ button:focus-visible,input:focus-visible{outline:3px solid #F2B400;outline-offse
 .topbar .crumbs b{color:var(--ink)}
 .themebtn{flex:none;width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--ink);font-size:1.15rem;cursor:pointer;line-height:1;padding:0}
 @media (max-width:620px){.topbar .crumbs{display:none}}
+
+.side,.izq{display:flex;flex-direction:column;gap:14px;min-width:0}
+.izq .panel h2{font-size:1.05rem;margin:0 0 8px;color:var(--acc)}
+.side .panel h2{font-size:1.05rem;margin:0 0 8px;color:var(--acc)}
+.side .ctrl:last-child,.side .seg:last-child{margin-bottom:0}
+.ctrl button .small{font-size:.82rem;font-weight:400;display:block;opacity:.8}
+.estado{font-weight:700;margin:0;font-variant-numeric:tabular-nums}
+.lista{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr;gap:6px;font-size:.93rem}
+.lista i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-2px;border:1px solid #0003}
+.nota{font-size:.86rem;color:var(--muted);margin:8px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:inherit;font-size:.9rem;font-weight:700;padding:7px 10px;min-height:40px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--card)}
+.stage{position:relative}
+.foot{color:var(--muted);font-size:.9rem;margin:14px 2px 0}
+kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;font-family:inherit;font-size:.85em}
+.box.b4{border-left:6px solid var(--field);background:rgba(46,117,182,.10)}
+@media (max-width:860px){.izq{display:contents}.izq>.stage{order:1}.grid>.side{order:2}.izq>.panel{order:3}}
+.boxes.tres{grid-template-columns:1fr 1fr 1fr}
+@media (max-width:980px){.boxes.tres{grid-template-columns:1fr}}
+
+
+
+.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+
+.iso[data-theme="light"] [data-mat="hierro"]{--anatomy-paper:hsl(214 12% 61%);--anatomy-face:hsl(214 12% 67%);--anatomy-top:hsl(214 12% 73%);--anatomy-lit-top:hsl(214 12% 73%);--anatomy-lit-shade:hsl(214 12% 61%);--anatomy-shade-0:hsl(214 12% 48%);--anatomy-shade-1:hsl(214 12% 55%);--anatomy-shade-2:hsl(214 12% 61%);--anatomy-shade-3:hsl(214 12% 67%);--anatomy-hi:hsl(214 9.600000000000001% 18%);--anatomy-mid:hsl(214 9.600000000000001% 30%);--anatomy-lo:hsl(214 9.600000000000001% 42%);--anatomy-faint:hsl(214 9.600000000000001% 52%)}
+.iso[data-theme="light"] [data-mat="aparato"]{--anatomy-paper:hsl(210 10% 83%);--anatomy-face:hsl(210 10% 89%);--anatomy-top:hsl(210 10% 95%);--anatomy-lit-top:hsl(210 10% 95%);--anatomy-lit-shade:hsl(210 10% 83%);--anatomy-shade-0:hsl(210 10% 70%);--anatomy-shade-1:hsl(210 10% 77%);--anatomy-shade-2:hsl(210 10% 83%);--anatomy-shade-3:hsl(210 10% 89%);--anatomy-hi:hsl(210 8% 40%);--anatomy-mid:hsl(210 8% 52%);--anatomy-lo:hsl(210 8% 64%);--anatomy-faint:hsl(210 8% 74%)}
+.iso:not([data-theme="light"]) [data-mat="hierro"]{--anatomy-paper:hsl(214 12% 37%);--anatomy-face:hsl(214 12% 42%);--anatomy-top:hsl(214 12% 47%);--anatomy-lit-top:hsl(214 12% 47%);--anatomy-lit-shade:hsl(214 12% 37%);--anatomy-shade-0:hsl(214 12% 27%);--anatomy-shade-1:hsl(214 12% 32%);--anatomy-shade-2:hsl(214 12% 37%);--anatomy-shade-3:hsl(214 12% 42%);--anatomy-hi:hsl(214 9.600000000000001% 84%);--anatomy-mid:hsl(214 9.600000000000001% 66%);--anatomy-lo:hsl(214 9.600000000000001% 55%);--anatomy-faint:hsl(214 9.600000000000001% 48%)}
+.iso:not([data-theme="light"]) [data-mat="aparato"]{--anatomy-paper:hsl(210 10% 48%);--anatomy-face:hsl(210 10% 53%);--anatomy-top:hsl(210 10% 58%);--anatomy-lit-top:hsl(210 10% 58%);--anatomy-lit-shade:hsl(210 10% 48%);--anatomy-shade-0:hsl(210 10% 38%);--anatomy-shade-1:hsl(210 10% 43%);--anatomy-shade-2:hsl(210 10% 48%);--anatomy-shade-3:hsl(210 10% 53%);--anatomy-hi:hsl(210 8% 95%);--anatomy-mid:hsl(210 8% 77%);--anatomy-lo:hsl(210 8% 66%);--anatomy-faint:hsl(210 8% 59%)}
+
+.iso{min-width:0}
+.iso-figure{margin:0}
+.iso-plate{padding:40px 14px 44px;box-shadow:none;border-radius:8px;background:radial-gradient(circle at 50% 35%,var(--card),var(--bg))}
+.iso-plate-corner{font-family:inherit;font-size:12px;letter-spacing:0;text-transform:none!important}
+.iso-plate-corner[data-corner="fig"],.iso-plate-corner[data-corner="readout"]{color:var(--ink);font-weight:700}
+.iso-plate-corner[data-corner="title"],.iso-plate-corner[data-corner="hint"]{color:var(--muted)}
+.iso-stage{outline-offset:4px;touch-action:none}
+.iso-stage svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.iso-face path.iso-line{stroke-width:.7px}
+svg text{font-family:"Atkinson Hyperlegible",Verdana,Arial,sans-serif}
+@media (max-width:560px){.iso-plate{padding:36px 6px 40px}.iso-plate-corner[data-corner="hint"]{bottom:0}.iso-plate-corner[data-corner="title"]{display:none}}
+
+.iso-stage{cursor:pointer}
+.cuP0,.cuS0{fill:none;stroke:#3a2a20;stroke-linecap:round;stroke-linejoin:round}
+.cuP{fill:none;stroke:#E07A5F;stroke-linecap:round;stroke-linejoin:round}
+.cuS{fill:none;stroke:#7FB069;stroke-linecap:round;stroke-linejoin:round}
+.corr{fill:none;stroke:#FFE28A;stroke-width:2.3px;stroke-linecap:round;stroke-dasharray:.1 11;animation:corre 1.4s linear infinite}
+@keyframes corre{to{stroke-dashoffset:-33}}
+.hiloP{fill:none;stroke:#D9362E;stroke-width:2.6px;stroke-linejoin:round}
+.hiloS{fill:none;stroke:var(--force);stroke-width:2.6px;stroke-linejoin:round}
+.flujo{fill:none;stroke:var(--field);stroke-width:3.5px;stroke-dasharray:12 9;stroke-linejoin:round;animation:run .7s linear infinite}
+.flujo.puntos{stroke:#fff;stroke-width:2.6px;stroke-dasharray:.1 21;stroke-linecap:round}
+@keyframes run{to{stroke-dashoffset:-21}}
+.tflujo{fill:#fff;font-weight:700}
+.simb{fill:none;stroke:var(--ink);stroke-width:2.6px}.simb.disc{stroke-dasharray:5 4}
+.bomb{fill:var(--card);stroke:var(--ink);stroke-width:2px}.bomb.luce{fill:#FFE680}
+.filamento{fill:none;stroke:var(--ink);stroke-width:1.6px}
+.pantalla{fill:#1d2b22;stroke:var(--ink);stroke-width:1.2px}
+.digitos{fill:#8CF08C;font-weight:700;font-family:monospace}
+.tfuerte{fill:var(--ink);font-weight:700}.tmuted{fill:var(--muted)}
+.tP{fill:#D9362E;font-weight:700}.tS{fill:var(--force);font-weight:700}
+.ttit{fill:var(--acc);font-weight:700}.taviso{fill:#D9362E;font-weight:700}
+.fP{stroke:#D9362E;stroke-linecap:round}.fPp{fill:#D9362E}.ifP{fill:#D9362E;font-weight:700}
+.fS{stroke:var(--force);stroke-linecap:round}.fSp{fill:var(--force)}.ifS{fill:var(--force);font-weight:700}
+.sl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center;font-size:.95rem;margin-bottom:12px}
+.sl label{font-weight:700}
 </style>
 </head>
 <body>
 <main>
   <header class="topbar"><div class="tb-left"><a class="tbback" href="index.html#animaciones" title="Volver al índice (tecla Esc)">← Volver al índice</a><nav class="crumbs" aria-label="Dónde estás"><span class="in"><a href="index.html">Máquinas Eléctricas</a><span class="sep">›</span><a href="index.html#animaciones">Animaciones</a><span class="sep">›</span><a href="index.html#animaciones">Tema 3</a><span class="sep">›</span><b>T3.12 Cómo funciona un transformador</b></span></nav></div><button id="themeBtn" class="themebtn" type="button" aria-label="Cambiar modo claro u oscuro">🌙</button></header>
-  <nav class="tnav" aria-label="Animaciones del Tema 3"><a class="tarr off" aria-hidden="true" tabindex="-1">‹ T3.12</a><span class="where">Tema 3 · 1 de 7</span><a class="tarr" href="homologos.html" aria-label="Siguiente: Terminales homólogos">T3.13 ›</a><div class="steps"><a href="trafo_funcionamiento.html" class="cur" aria-current="page" title="Cómo funciona un transformador">T3.12</a><a href="homologos.html" title="Terminales homólogos">T3.13</a><a href="tipos_trafo.html" title="Tipos de transformadores">T3.14</a><a href="ensayo_vacio.html" title="Ensayo de vacío">T3.15</a><a href="ensayo_cortocircuito.html" title="Ensayo de cortocircuito">T3.16</a><a href="ensayo_carga.html" title="Ensayo de carga">T3.17</a><a href="aislamiento.html" title="Pruebas de aislamiento">T3.18</a></div></nav>
+  <nav class="tnav" aria-label="Animaciones del Tema 3"><a class="tarr off" aria-hidden="true" tabindex="-1">‹</a><span class="where">Tema 3 · 1 de 7</span><a class="tarr" href="homologos.html" aria-label="Siguiente: Terminales homólogos">T3.13 ›</a><div class="steps"><a href="trafo_funcionamiento.html" class="cur" aria-current="page" title="Cómo funciona un transformador">T3.12</a><a href="homologos.html" title="Terminales homólogos">T3.13</a><a href="tipos_trafo.html" title="Tipos de transformadores">T3.14</a><a href="ensayo_vacio.html" title="Ensayo de vacío">T3.15</a><a href="ensayo_cortocircuito.html" title="Ensayo de cortocircuito">T3.16</a><a href="ensayo_carga.html" title="Ensayo de carga">T3.17</a><a href="aislamiento.html" title="Pruebas de aislamiento">T3.18</a></div></nav>
   <header class="top"><small>Máquinas Eléctricas 2MB · Tema 3 · Punto 3.12</small><h1>Cómo funciona un transformador</h1><p class="sub">Conecta el transformador, cambia las espiras del secundario y prueba después con corriente continua.</p></header>
-  
   <div class="grid">
-    <div class="left">
-      <div class="stage"><svg id="sv" viewBox="0 0 800 480" role="img" aria-label="Transformador con primario, secundario, núcleo y bombilla"><g id="gA"></g></svg><div class="legend"><span><svg width="26" height="10"><line x1="1" y1="5" x2="25" y2="5" stroke="#2E75B6" stroke-width="3" stroke-dasharray="6 5"/></svg> flujo en el núcleo</span>
-<span><svg width="26" height="10"><line x1="1" y1="5" x2="25" y2="5" stroke="#D9362E" stroke-width="3"/></svg> primario</span>
-<span><svg width="26" height="10"><line x1="1" y1="5" x2="25" y2="5" stroke="#3F8F2A" stroke-width="3"/></svg> secundario</span></div></div>
-      <div class="boxes b3"><div class="box" id="exp"></div>
-<div class="box pqs"><h2>Para qué sirve</h2><p>Para entender <b>cómo cambia la tensión un transformador</b> sin que el primario y el secundario se toquen: lo que pasa de uno a otro es flujo. Con más espiras en el secundario sale más tensión, y con menos, menos. Y solo funciona con corriente alterna, porque el flujo tiene que estar cambiando.</p></div>
-<div class="box blue"><h2>Cómo funciona</h2><ul>
+    <div class="izq">
+      <div class="stage"><div class="iso" data-theme="light"><figure class="iso-figure"><div class="iso-plate"><div class="iso-plate-corners" aria-hidden="true"><span class="iso-plate-corner" data-corner="fig">T3.12</span><span class="iso-plate-corner" data-corner="title">Cómo funciona un transformador</span><span class="iso-plate-corner" data-corner="hint">Toca el dibujo</span><span class="iso-plate-corner" data-corner="readout" data-readout></span></div><div class="iso-stage" tabindex="0" role="button" aria-pressed="false" aria-label="Transformador: pulsa Espacio o Intro para conectarlo o desconectarlo"><svg xmlns="http://www.w3.org/2000/svg" class="iso-svg" viewBox="0 0 680 460" role="img" aria-label="Un transformador: núcleo de hierro en forma de marco, el primario en la pata de la izquierda conectado a la fuente y el secundario en la de la derecha conectado a una bombilla y un voltímetro."><g id="gAtras"></g><g id="gNucleo"></g><g id="gFlujo"></g><g id="gDelante"></g><g id="gRot"></g></svg></div></div></figure></div></div>
+      <div class="panel"><h2>Los colores</h2><ul class="lista"><li><i style="background:hsl(214 12% 64%)"></i>Núcleo de chapas de hierro</li><li><i style="background:#E07A5F"></i>Primario (cables rojos, a la fuente)</li><li><i style="background:#7FB069"></i>Secundario (cables verdes, a la bombilla)</li><li><i style="background:#2E75B6"></i>Flujo en el núcleo</li><li><i style="background:#FFE28A"></i>Puntos claros: la corriente</li></ul></div>
+    </div>
+    <aside class="side">
+      <div class="panel">
+  <div class="ctrl"><button id="bOn" class="main" aria-pressed="false">Conectar<span class="small">tecla Espacio</span></button></div>
+  <div class="seg" role="group" aria-label="Tipo de corriente"><button data-f="ca" aria-pressed="true">Corriente alterna</button><button data-f="cc" aria-pressed="false">Corriente continua</button></div>
+  <div class="sl"><label for="rN1">Espiras del primario</label><input id="rN1" type="range" min="100" max="600" step="50" value="400">
+  <label for="rN2">Espiras del secundario</label><input id="rN2" type="range" min="50" max="800" step="50" value="200"></div>
+  <p class="lab">Cómo lo miras</p>
+  <div class="seg" id="sV" role="group" aria-label="Cómo lo miras"><button data-v="iso" aria-pressed="true">En perspectiva</button><button data-v="frente" aria-pressed="false">De frente</button></div>
+</div>
+<div class="panel"><div class="inset"><svg id="osc" viewBox="0 0 300 150" aria-hidden="true"></svg><p class="cap">Tensión del <b style="color:#D9362E">primario</b> y del <b style="color:var(--force)">secundario</b>.</p></div></div>
+    </aside>
+  </div>
+  <div class="boxes">
+    <div class="box"><h2>Qué está pasando</h2><div id="exp" aria-live="polite"></div></div>
+    <div class="box pqs"><h2>Para qué sirve</h2><p>Para entender <b>cómo cambia la tensión un transformador</b> sin que el primario y el secundario se toquen: lo que pasa de uno a otro es flujo. Con más espiras en el secundario sale más tensión, y con menos, menos. Y solo funciona con corriente alterna, porque el flujo tiene que estar cambiando.</p></div><div class="box blue"><h2>Cómo funciona</h2><ul>
 <li>La corriente alterna del <b>primario</b> crea en el núcleo un <b>flujo que cambia</b> sin parar (1ª ley).</li>
 <li>El núcleo de hierro lleva ese flujo hasta el <b>secundario</b>. Entre primario y secundario <b>no hay unión eléctrica</b>: lo que pasa es flujo.</li>
 <li>El flujo que cambia <b>induce una tensión</b> en el secundario (3ª ley).</li>
-<li>Si el secundario tiene <b>más espiras</b> que el primario, da <b>más tensión</b> (elevador). Si tiene <b>menos</b>, da menos (reductor).</li></ul></div></div>
-    </div>
-    <aside class="panel"><div class="ctrl"><button id="bOn" class="main">Conectar</button>
-<button data-f="ca" aria-pressed="true">Corriente alterna</button><button data-f="cc" aria-pressed="false">Corriente continua</button></div>
-<div class="sl"><label for="rN1">Espiras del primario</label><input id="rN1" type="range" min="100" max="600" step="50" value="400">
-<label for="rN2">Espiras del secundario</label><input id="rN2" type="range" min="50" max="800" step="50" value="200"></div>
-<div class="inset"><svg id="osc" viewBox="0 0 300 150" aria-hidden="true"></svg><p class="cap">Tensión del <b style="color:#D9362E">primario</b> y del <b style="color:var(--force)">secundario</b>.</p></div></aside>
+<li>Si el secundario tiene <b>más espiras</b> que el primario, da <b>más tensión</b> (elevador). Si tiene <b>menos</b>, da menos (reductor).</li></ul></div>
   </div>
+  <p class="foot">Cada bobina tiene el principio y el final saliendo hacia el mismo lado, como en un carrete de trafo: las flechas dicen por dónde entra la corriente y por dónde sale. Cada vuelta dibujada son unas 40 espiras. Toca el dibujo para conectar o desconectar. Teclado: <kbd>Espacio</kbd> conecta o desconecta, <kbd>Esc</kbd> vuelve al índice.</p>
   <a class="nextbig" href="homologos.html">Siguiente: T3.13 Terminales homólogos →</a>
 </main>
-<script>
-const NS='http://www.w3.org/2000/svg', $=id=>document.getElementById(id);
-const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e;};
-
-let on=false, f='ca', t=0, tOn=0, last=performance.now();
-const V1=230;
-function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;if(on)tOn+=dt;draw();requestAnimationFrame(frame);}
-function vals(){
-  const N1=+$('rN1').value,N2=+$('rN2').value;
-  if(!on)return {N1,N2,phi:0,v2:0,V2:0,dir:0};
-  if(f==='ca'){const s=Math.sin(t*3);return {N1,N2,phi:s,v2:s,V2:Math.round(V1*N2/N1),dir:Math.sign(s)};}
-  const e=Math.exp(-tOn*4); // continua: solo un pico al conectar
-  return {N1,N2,phi:1,v2:e,V2:Math.round(V1*N2/N1*e),dir:1};
-}
-function coil(x,y,h,n,col){let s='';const k=Math.max(4,Math.min(16,Math.round(n/40)));for(let i=0;i<k;i++){const yy=y+i*h/(k-1);s+=`<rect x="${x-6}" y="${yy-3}" width="${62}" height="6" rx="3" fill="${col}" stroke="var(--ink)" stroke-width=".6"/>`;}return s;}
-function draw(){
-  const v=vals();let s='';
-  const x0=260,y0=80,W=280,H=300,t2=56;
-  s+=`<path d="M${x0} ${y0}h${W}v${H}h${-W}z M${x0+t2} ${y0+t2}v${H-2*t2}h${W-2*t2}v${-(H-2*t2)}z" fill="#9aa5b1" fill-rule="evenodd" stroke="var(--ink)" stroke-width="1.5"/>`;
-  if(on&&Math.abs(v.phi)>0.02){
-    const op=f==='ca'?Math.abs(v.phi):1;
-    s+=`<path d="M${x0+t2/2} ${y0+H-t2/2}V${y0+t2/2}H${x0+W-t2/2}V${y0+H-t2/2}Z" fill="none" stroke="var(--field)" stroke-width="4" stroke-dasharray="12 9" opacity="${(0.25+0.75*op).toFixed(2)}" style="${f==='ca'?`animation:run .7s linear infinite ${v.dir>0?'':'reverse'}`:''}"/>`;
-    s+=`<text x="${x0+W/2}" y="${y0+t2/2+5}" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">flujo${f==='cc'?' (fijo)':''}</text>`;
-  }
-  s+=coil(x0,y0+t2+10,H-2*t2-20,v.N1,'#E07A5F')+coil(x0+W-t2,y0+t2+10,H-2*t2-20,v.N2,'#7FB069');
-  // fuente y cables del primario
-  s+=`<path d="M${x0-6} ${y0+t2+10}H150V${y0+t2+60} M150 ${y0+H-t2-60}V${y0+H-t2-10}H${x0-6}" fill="none" stroke="#D9362E" stroke-width="3"/>`;
-  s+=`<circle cx="150" cy="${y0+H/2}" r="44" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"/>`;
-  s+=f==='ca'?`<path d="M122 ${y0+H/2} q14 -26 28 0 t28 0" fill="none" stroke="var(--ink)" stroke-width="3"/>`:`<line x1="126" y1="${y0+H/2-6}" x2="174" y2="${y0+H/2-6}" stroke="var(--ink)" stroke-width="3"/><line x1="126" y1="${y0+H/2+6}" x2="174" y2="${y0+H/2+6}" stroke="var(--ink)" stroke-width="3" stroke-dasharray="7 5"/>`;
-  s+=`<text x="150" y="${y0+H/2+70}" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">${on?V1+' V':'0 V'} ${f==='ca'?'~':'='}</text>`;
-  s+=`<text x="${x0+28}" y="${y0+H+26}" text-anchor="middle" font-size="15" font-weight="700" fill="#D9362E">primario</text><text x="${x0+W-28}" y="${y0+H+26}" text-anchor="middle" font-size="15" font-weight="700" fill="var(--force)">secundario</text>`;
-  s+=`<text x="${x0+28}" y="${y0+H+44}" text-anchor="middle" font-size="13" fill="var(--muted)">${v.N1} espiras</text><text x="${x0+W-28}" y="${y0+H+44}" text-anchor="middle" font-size="13" fill="var(--muted)">${v.N2} espiras</text>`;
-  // secundario y bombilla
-  const bx=660,by=y0+H/2, br=on?Math.min(1.3,Math.abs(v.V2)/230):0;
-  s+=`<path d="M${x0+W+56} ${y0+t2+10}H${bx}V${by-26} M${bx} ${by+26}V${y0+H-t2-10}H${x0+W+56}" fill="none" stroke="var(--force)" stroke-width="3"/>`;
-  s+=`<circle cx="${bx}" cy="${by}" r="${30+br*40}" fill="#FFD84D" opacity="${(br*0.55).toFixed(2)}"/><circle cx="${bx}" cy="${by}" r="24" fill="${br>0.05?'#FFE680':'var(--card)'}" stroke="var(--ink)" stroke-width="2.5"/><path d="M${bx-9} ${by+5}l6 -11 6 11 6 -11" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
-  // voltímetro
-  s+=`<rect x="${bx+40}" y="${by-22}" width="96" height="44" rx="8" fill="#1d2b22" stroke="var(--ink)" stroke-width="2"/><text x="${bx+88}" y="${by+9}" text-anchor="middle" font-size="22" font-weight="700" fill="#8CF08C" font-family="monospace">${v.V2} V</text>`;
-  s+=`<text x="${bx+88}" y="${by+42}" text-anchor="middle" font-size="13" fill="var(--muted)">voltímetro</text>`;
-  if(on&&f==='ca')s+=`<text x="${x0+W/2}" y="40" text-anchor="middle" font-size="20" font-weight="700" fill="var(--acc)">${v.N2>v.N1?'Elevador: sube la tensión':v.N2<v.N1?'Reductor: baja la tensión':'Misma tensión'}</text>`;
-  if(br>1.05)s+=`<text x="${bx}" y="${by-64}" text-anchor="middle" font-size="14" font-weight="700" fill="#D9362E">¡demasiada tensión para la bombilla!</text>`;
-  $('gA').innerHTML=s;
-  // osciloscopio
-  let o='<line x1="0" y1="75" x2="300" y2="75" stroke="var(--line)"/>';
-  if(on){const N=v.N2/v.N1;const p1=[],p2=[];for(let i=0;i<=150;i++){const tt=t-(150-i)*0.02;let a,b;
-      if(f==='ca'){a=Math.sin(tt*3);b=a*N;}else{const to=tOn-(150-i)*0.02;a=to>0?1:0;b=to>0?Math.exp(-to*4)*N:0;}
-      p1.push(`${i*2},${(75-a*30).toFixed(1)}`);p2.push(`${i*2},${(75-Math.max(-2.2,Math.min(2.2,b))*30).toFixed(1)}`);}
-    o+=`<polyline points="${p1.join(' ')}" fill="none" stroke="#D9362E" stroke-width="2.5"/><polyline points="${p2.join(' ')}" fill="none" stroke="var(--force)" stroke-width="2.5"/>`;}
-  $('osc').innerHTML=o;
-}
-function texts(){
-  let t;
-  if(!on)t='El transformador tiene dos bobinas en el mismo núcleo de hierro. Pulsa <b>Conectar</b>.';
-  else if(f==='ca')t='La corriente alterna del primario crea un flujo que <b>cambia de sentido sin parar</b>. Ese flujo atraviesa el secundario y le <b>induce una tensión</b>: la bombilla luce. Cambia las espiras del secundario y mira el voltímetro: <b>más espiras, más tensión</b>.';
-  else t='Con <b>corriente continua</b> el flujo se queda <b>fijo</b>: no cambia, así que <b>no induce tensión</b> en el secundario (solo un pequeño pico al conectar) y la bombilla no luce. Además, el primario se calienta mucho. <b>El transformador solo funciona con corriente alterna.</b>';
-  $('exp').innerHTML='<h2>Qué pasa</h2><p>'+t+'</p>';
-  $('bOn').textContent=on?'Desconectar':'Conectar';$('bOn').classList.toggle('on',on);
-}
-$('bOn').onclick=()=>{on=!on;tOn=0;texts();};
-document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{f=b.dataset.f;tOn=0;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));texts();});
-texts();requestAnimationFrame(frame);
-
-</script>
+<script>(function(){var b=document.getElementById('themeBtn'),r=document.documentElement;
+ function cur(){var t=r.getAttribute('data-theme');if(t==='light'||t==='dark')return t;return (window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}
+ function paint(){var d=cur()==='dark';b.textContent=d?'☀️':'🌙';b.setAttribute('aria-label',d?'Cambiar a modo claro':'Cambiar a modo oscuro');b.title=b.getAttribute('aria-label');document.dispatchEvent(new CustomEvent('tema',{detail:cur()}));}
+ b.onclick=function(){var t=cur()==='dark'?'light':'dark';r.setAttribute('data-theme',t);try{localStorage.setItem('maq-tema',t);}catch(e){}paint();};
+ if(window.matchMedia)matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paint);
+ window.temaActual=cur;paint();})();</script>
 <script>(function(){ // tira del tema: esta animación queda como «vista» y las ya abiertas llevan ✓; Esc y Retroceso vuelven al índice
   try {
     var me = location.pathname.split('/').pop(); if (me && !/\.html$/.test(me)) me += '.html';
@@ -206,11 +331,226 @@ texts();requestAnimationFrame(frame);
     });
   } catch(e) {}
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' || e.key === 'Backspace') { var t = e.target.tagName; if (t !== 'INPUT' && t !== 'TEXTAREA' && t !== 'SELECT') { e.preventDefault(); location.href = 'index.html#animaciones'; } } });
-})();
-(function(){const b=document.getElementById('themeBtn'),r=document.documentElement;
- const cur=()=>{const t=r.getAttribute('data-theme');if(t==='light'||t==='dark')return t;return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';};
- const paint=()=>{const d=cur()==='dark';b.textContent=d?'☀️':'🌙';b.setAttribute('aria-label',d?'Cambiar a modo claro':'Cambiar a modo oscuro');b.title=b.getAttribute('aria-label');};
- b.onclick=()=>{const t=cur()==='dark'?'light':'dark';r.setAttribute('data-theme',t);try{localStorage.setItem('maq-tema',t);}catch(e){}paint();};paint();})();
+})();</script>
+<script type="module">
+const RAD = Math.PI / 180;
+const pdot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+function camara(az, el) {
+  const a = az * RAD, e = el * RAD, sa = Math.sin(a), ca = Math.cos(a), se = Math.sin(e), ce = Math.cos(e);
+  return { az, el, R: [ca, sa, 0], U: [-sa * se, ca * se, ce], V: [sa * ce, -ca * ce, se], K: 1, O: [0, 0] };
+}
+const pr = (C, p) => [C.O[0] + C.K * pdot(p, C.R), C.O[1] - C.K * pdot(p, C.U)];
+const hondo = (C, p) => pdot(p, C.V); // cuanto más grande, más cerca de quien mira
+// escala y origen para que todos los puntos quepan en W × H
+function ajusta(C, pts, W, H, pad, K) {
+  C.K = 1; C.O = [0, 0];
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  for (const p of pts) { const q = pr(C, p); x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); }
+  C.K = K || Math.min((W - 2 * pad) / (x1 - x0), (H - 2 * pad) / (y1 - y0));
+  C.O = [W / 2 - ((x0 + x1) / 2) * C.K, H / 2 - ((y0 + y1) / 2) * C.K];
+  return C;
+}
+const f1 = (v) => (Math.round(v * 10) / 10).toString();
+const camino = (C, pts, cerrado) => pts.length ? "M" + pts.map((p) => { const q = pr(C, p); return f1(q[0]) + " " + f1(q[1]); }).join("L") + (cerrado ? "Z" : "") : "";
+const LUZ = (() => { const l = [-0.5, -0.62, 0.6], n = Math.hypot(...l); return l.map((v) => v / n); })();
+// una cara plana: se pinta si mira hacia quien mira; las de arriba con el tono «top» y las demás con su sombra
+function cara(C, pts, n) {
+  if (pdot(n, C.V) <= 1e-4) return "";
+  const d = camino(C, pts, true);
+  const cls = n[2] > 0.9 ? 'iso-top' : 'iso-shade" data-shade="' + Math.min(3, Math.max(0, Math.floor(((pdot(n, LUZ) + 1) / 2) * 4)));
+  return '<path class="' + cls + '" d="' + d + '"/><path class="iso-line" data-tone="hi" d="' + d + '"/>';
+}
+// una caja alineada con los ejes, con su material
+function caja(C, x0, x1, y0, y1, z0, z1, mat, extra) {
+  const P = (x, y, z) => [x, y, z];
+  const c = [
+    [[P(x0, y0, z1), P(x1, y0, z1), P(x1, y1, z1), P(x0, y1, z1)], [0, 0, 1]],
+    [[P(x0, y0, z0), P(x1, y0, z0), P(x1, y0, z1), P(x0, y0, z1)], [0, -1, 0]],
+    [[P(x1, y0, z0), P(x1, y1, z0), P(x1, y1, z1), P(x1, y0, z1)], [1, 0, 0]],
+    [[P(x0, y1, z0), P(x0, y0, z0), P(x0, y0, z1), P(x0, y1, z1)], [-1, 0, 0]],
+    [[P(x1, y1, z0), P(x0, y1, z0), P(x0, y1, z1), P(x1, y1, z1)], [0, 1, 0]],
+  ];
+  return '<g class="iso-solid iso-face" data-mat="' + mat + '"' + (extra || "") + ">" + c.map(([p, n]) => cara(C, p, n)).join("") + "</g>";
+}
+// un prisma: unos contornos en el plano X-Z (el primero, el de fuera; los demás, huecos) estirados de y0 (delante) a y1.
+// Se pintan primero las paredes, de la más lejana a la más cercana, y al final la cara de delante.
+function prisma(C, contornos, y0, y1, mat) {
+  const area = (r) => r.reduce((s, p, i) => { const q = r[(i + 1) % r.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0) / 2;
+  const paredes = [];
+  contornos.forEach((r, k) => {
+    const sig = (area(r) > 0 ? 1 : -1) * (k === 0 ? 1 : -1);
+    for (let i = 0; i < r.length; i++) {
+      const a = r[i], b = r[(i + 1) % r.length], dx = b[0] - a[0], dz = b[1] - a[1], L = Math.hypot(dx, dz) || 1;
+      const n = [(sig * dz) / L, 0, (-sig * dx) / L];
+      const pts = [[a[0], y0, a[1]], [b[0], y0, b[1]], [b[0], y1, b[1]], [a[0], y1, a[1]]];
+      paredes.push({ h: hondo(C, [(a[0] + b[0]) / 2, (y0 + y1) / 2, (a[1] + b[1]) / 2]), s: cara(C, pts, n) });
+    }
+  });
+  paredes.sort((u, v) => u.h - v.h);
+  const delante = contornos.map((r) => camino(C, r.map(([x, z]) => [x, y0, z]), true)).join("");
+  return '<g class="iso-solid iso-face" data-mat="' + mat + '">' + paredes.map((p) => p.s).join("") +
+    '<path class="iso-shade" data-shade="3" fill-rule="evenodd" d="' + delante + '"/><path class="iso-line" data-tone="hi" d="' + delante + '"/></g>';
+}
+// texto pegado a una cara: u y v son las direcciones (unitarias) del renglón y de «hacia abajo» en el mundo
+function textoEn(C, p, u, v, txt, size, extra) {
+  const o = pr(C, p), a = pr(C, [p[0] + u[0], p[1] + u[1], p[2] + u[2]]), b = pr(C, [p[0] + v[0], p[1] + v[1], p[2] + v[2]]);
+  const m = [(a[0] - o[0]) / C.K, (a[1] - o[1]) / C.K, (b[0] - o[0]) / C.K, (b[1] - o[1]) / C.K, o[0], o[1]].map((x) => x.toFixed(4)).join(" ");
+  return '<text transform="matrix(' + m + ')" font-size="' + (size * C.K).toFixed(1) + '"' + (extra || "") + ">" + txt + "</text>";
+}
+
+const W0 = 680, H0 = 460;
+const $ = (id) => document.getElementById(id);
+const stage = document.querySelector(".iso-stage"), svg = stage.querySelector("svg"), cajaIso = document.querySelector(".iso"), readout = document.querySelector("[data-readout]");
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+
+// ---------- el modelo de la 2D, sin tocar
+let on=false, f='ca', t=0, tOn=0, last=0;
+const V1=230;
+function vals(){
+  const N1=+$('rN1').value,N2=+$('rN2').value;
+  if(!on)return {N1,N2,phi:0,v2:0,V2:0,dir:0};
+  if(f==='ca'){const s=Math.sin(t*3);return {N1,N2,phi:s,v2:s,V2:Math.round(V1*N2/N1),dir:Math.sign(s)};}
+  const e=Math.exp(-tOn*4);
+  return {N1,N2,phi:1,v2:e,V2:Math.round(V1*N2/N1*e),dir:1};
+}
+function osc(v){
+  let o='<line x1="0" y1="75" x2="300" y2="75" stroke="var(--line)"/>';
+  if(on){const N=v.N2/v.N1;const p1=[],p2=[];for(let i=0;i<=150;i++){const tt=t-(150-i)*0.02;let a,b;
+      if(f==='ca'){a=Math.sin(tt*3);b=a*N;}else{const to=tOn-(150-i)*0.02;a=to>0?1:0;b=to>0?Math.exp(-to*4)*N:0;}
+      p1.push(i*2+','+(75-a*30).toFixed(1));p2.push(i*2+','+(75-Math.max(-2.2,Math.min(2.2,b))*30).toFixed(1));}
+    o+='<polyline points="'+p1.join(' ')+'" fill="none" stroke="#D9362E" stroke-width="2.5"/><polyline points="'+p2.join(' ')+'" fill="none" stroke="var(--force)" stroke-width="2.5"/>';}
+  $('osc').innerHTML=o;
+}
+function texts(){
+  let s;
+  if(!on)s='El transformador tiene dos bobinas en el mismo núcleo de hierro. Pulsa <b>Conectar</b>.';
+  else if(f==='ca')s='La corriente alterna del primario crea un flujo que <b>cambia de sentido sin parar</b>. Ese flujo atraviesa el secundario y le <b>induce una tensión</b>: la bombilla luce. Cambia las espiras del secundario y mira el voltímetro: <b>más espiras, más tensión</b>.';
+  else s='Con <b>corriente continua</b> el flujo se queda <b>fijo</b>: no cambia, así que <b>no induce tensión</b> en el secundario (solo un pequeño pico al conectar) y la bombilla no luce. Además, el primario se calienta mucho. <b>El transformador solo funciona con corriente alterna.</b>';
+  $('exp').innerHTML='<p>'+s+'</p>';
+  $('bOn').innerHTML=(on?'Desconectar':'Conectar')+'<span class="small">tecla Espacio</span>';$('bOn').classList.toggle('on',on);$('bOn').setAttribute('aria-pressed',String(on));
+  stage.setAttribute('aria-pressed',String(on));
+}
+
+// ---------- el mundo (mm): X a la derecha, Y hacia el fondo, Z arriba
+const M = { ancho: 176, alto: 150, t: 34, holgura: 3, zb: 34, caja: { x0: 110, x1: 158, y0: -30, y1: 6, z0: -40, z1: 12 } };
+const VISTA = { iso: [32, 22], frente: [0, 0] };
+let tv = 0, tMeta = 0;
+const ESQ = [[-168, -30, 74], [168, 24, 74], [-168, -30, -88], [168, 24, -88]];
+const letra = () => Math.min(2.2, Math.max(1, 690 / (svg.getBoundingClientRect().width || 690)));
+function flecha3(C, p0, p1, cls, g) {
+  const a = pr(C, p0), z = pr(C, p1), dx = z[0] - a[0], dy = z[1] - a[1], L = Math.hypot(dx, dy);
+  if (L < 6) return '';
+  const ux = dx / L, uy = dy / L, cab = Math.min(13, L * 0.5), bx = z[0] - ux * cab, by = z[1] - uy * cab;
+  return '<line class="' + cls + '" x1="' + f1(a[0]) + '" y1="' + f1(a[1]) + '" x2="' + f1(bx + ux * 2) + '" y2="' + f1(by + uy * 2) + '" style="stroke-width:' + g + 'px"/><polygon class="' + cls + 'p" points="' + f1(z[0]) + ',' + f1(z[1]) + ' ' + f1(bx - uy * g * 1.7) + ',' + f1(by + ux * g * 1.7) + ' ' + f1(bx + uy * g * 1.7) + ',' + f1(by - ux * g * 1.7) + '"/>';
+}
+const rot = (C, p, txt, cls, anc, size, dy = 0) => { const q = pr(C, p); return '<text class="' + cls + '" x="' + f1(q[0]) + '" y="' + f1(q[1] + dy) + '" text-anchor="' + anc + '" style="font-size:' + size.toFixed(1) + 'px">' + txt + '</text>'; };
+
+// una bobina en una pata (de xl a xr): vueltas rectangulares alrededor de la pata. El principio sale por arriba, baja por fuera hasta la
+// primera vuelta (abajo) y las vueltas suben; el final sale arriba, por delante. Los dos salen hacia fuera (lado = −1 izquierda, +1 derecha)
+function bobina(C, xl, xr, n, lado, cls, corr, sentido) {
+  const c = M.holgura, yF = -M.t / 2 - c, yB = M.t / 2 + c, z0 = -M.zb, z1 = M.zb, paso = (z1 - z0) / (n - 1), gv = Math.min(4.6, paso * 0.8), xo = lado < 0 ? xl - c : xr + c, xi = lado < 0 ? xr + c : xl - c;
+  const tubo = (pts, g, cl) => { const d = camino(C, pts); return '<path class="' + cl + '0" style="stroke-width:' + ((g + 0.9) * C.K).toFixed(1) + '" d="' + d + '"/><path class="' + cl + '" style="stroke-width:' + (g * C.K).toFixed(1) + '" d="' + d + '"/>'; };
+  let atras = '', delante = '', pts = '';
+  // las vueltas: lo de delante (cara de delante y lado derecho) va delante de la pata; lo demás, detrás
+  for (let i = 0; i < n; i++) {
+    const z = z0 + i * paso, dela = [[xl - c, yF, z], [xr + c, yF, z], [xr + c, yB - 0.01, z]], tras = [[xr + c, yB, z], [xl - c, yB, z], [xl - c, yF, z]];
+    atras += tubo(tras, gv, cls); delante += tubo(dela, gv, cls);
+    if (corr) pts += '<path class="corr" d="' + camino(C, sentido > 0 ? dela : dela.slice().reverse()) + '"/>';
+  }
+  // el principio: por fuera de la bobina, de abajo arriba; el final, por delante; los dos salen hacia fuera a la misma altura
+  const zs = z1 + 5, zi = z1 + 17, xs = xo + lado * 24, ini = [[xs, 0, zi], [xo + lado * 2.5, 0, zi], [xo + lado * 2.5, 0, z0]], fin = [[xi, yF, z1], [xo, yF, z1], [xo, yF, zs], [xs, yF, zs]];
+  const ladoV = lado < 0 ? 'atras' : 'delante';
+  const hiloIni = tubo(ini, 2.2, cls), hiloFin = tubo(fin, 2.2, cls);
+  if (lado < 0) atras = hiloIni + atras; else delante += hiloIni;
+  delante += hiloFin + pts;
+  if (corr) { const a = '<path class="corr" d="' + camino(C, sentido > 0 ? ini : ini.slice().reverse()) + '"/><path class="corr" d="' + camino(C, sentido > 0 ? fin : fin.slice().reverse()) + '"/>'; delante += a; }
+  return { atras, delante, ini: ini[0], fin: fin[fin.length - 1], zs, zi };
+}
+
+function dibuja() {
+  const v = vals(), e = tv < 0.5 ? 2 * tv * tv : 1 - (-2 * tv + 2) ** 2 / 2, Lt = letra();
+  const C = ajusta(camara(VISTA.iso[0] * (1 - e), VISTA.iso[1] * (1 - e)), ESQ, W0, H0, 16);
+  const hx = M.ancho / 2, hz = M.alto / 2, t2 = M.t, yF = -t2 / 2, yB = t2 / 2;
+  // las bobinas: una vuelta cada 40 espiras (como en la 2D: de 4 a 16)
+  const n1 = Math.max(4, Math.min(16, Math.round(v.N1 / 40))), n2 = Math.max(4, Math.min(16, Math.round(v.N2 / 40)));
+  // la corriente: en el primario, entra por el principio cuando el flujo va «hacia arriba» por la pata de la izquierda (dir > 0);
+  // en el secundario, sale por su principio a la vez (los principios son los terminales homólogos)
+  const i1 = on && (f === 'cc' || Math.abs(v.phi) > 0.12), s1 = f === 'cc' ? 1 : v.dir;
+  const i2 = on && Math.abs(v.v2) > 0.12, s2 = f === 'cc' ? 1 : Math.sign(v.v2);
+  const B1 = bobina(C, -hx, -hx + t2, n1, -1, 'cuP', i1, s1), B2 = bobina(C, hx - t2, hx, n2, 1, 'cuS', i2, -s2);
+  $('gAtras').innerHTML = B1.atras + B2.atras;
+  // el núcleo (marco de chapas)
+  $('gNucleo').innerHTML = prisma(C, [[[-hx, -hz], [hx, -hz], [hx, hz], [-hx, hz]], [[-hx + t2, -hz + t2], [hx - t2, -hz + t2], [hx - t2, hz - t2], [-hx + t2, hz - t2]]], yF, yB, 'hierro');
+  // el flujo, en la cara de delante del núcleo (sube por la pata del primario cuando dir > 0)
+  let fl = '';
+  if (on && Math.abs(v.phi) > 0.02) {
+    const m = t2 / 2, op = f === 'ca' ? Math.abs(v.phi) : 1, ruta = [[-hx + m, yF - 0.4, -hz + m], [-hx + m, yF - 0.4, hz - m], [hx - m, yF - 0.4, hz - m], [hx - m, yF - 0.4, -hz + m]];
+    const d = camino(C, (f === 'cc' || v.dir > 0) ? ruta : ruta.slice().reverse(), true);
+    fl += '<path class="flujo" style="opacity:' + (0.3 + 0.7 * op).toFixed(2) + '" d="' + d + '"/>';
+    if (f === 'ca') fl += '<path class="flujo puntos" style="opacity:' + (0.3 + 0.7 * op).toFixed(2) + '" d="' + d + '"/>';
+    fl += rot(C, [0, yF, hz - m - 3], 'flujo' + (f === 'cc' ? ' (fijo)' : ''), 'tflujo', 'middle', 13 * Lt);
+  }
+  $('gFlujo').innerHTML = fl;
+  // la fuente (izquierda) y el portalámparas con la bombilla y el voltímetro (derecha)
+  const k = M.caja, zc = (k.z0 + k.z1) / 2;
+  let fu = caja(C, -k.x1, -k.x0, k.y0, k.y1, k.z0, k.z1, 'aparato');
+  if (f === 'ca') fu += '<path class="simb" d="' + camino(C, Array.from({ length: 25 }, (_, j) => [-k.x1 + 8 + j, k.y0 - 0.2, zc + 2 + 6 * Math.sin(j / 24 * 2 * Math.PI)])) + '"/>';
+  else fu += '<path class="simb" d="' + camino(C, [[-k.x1 + 9, k.y0 - 0.2, zc + 6], [-k.x0 - 9, k.y0 - 0.2, zc + 6]]) + '"/><path class="simb disc" d="' + camino(C, [[-k.x1 + 9, k.y0 - 0.2, zc - 1], [-k.x0 - 9, k.y0 - 0.2, zc - 1]]) + '"/>';
+  fu += rot(C, [-(k.x0 + k.x1) / 2, k.y0, k.z0 - 6], (on ? V1 + ' V' : '0 V') + ' ' + (f === 'ca' ? '~' : '='), 'tfuerte', 'middle', 14 * Lt, 6);
+  // cables del primario: de la bobina a la fuente
+  const cab = (B, x, cls, corr, sentido) => {
+    const a = [B.ini, [x, B.ini[1], B.zi], [x, B.ini[1], k.z1]], b = [B.fin, [x + (x < 0 ? 0 : 0), B.fin[1], B.zs], [x, B.fin[1], k.z1]];
+    let h = '<path class="' + cls + '" d="' + camino(C, a) + '"/><path class="' + cls + '" d="' + camino(C, b) + '"/>';
+    if (corr) h += '<path class="corr" d="' + camino(C, sentido > 0 ? a.slice().reverse() : a) + '"/><path class="corr" d="' + camino(C, sentido > 0 ? b : b.slice().reverse()) + '"/>';
+    return h;
+  };
+  fu += cab(B1, B1.ini[0], 'hiloP', i1, s1);
+  // el portalámparas, la bombilla y el voltímetro
+  fu += caja(C, k.x0, k.x1, k.y0, k.y1, k.z0, k.z1, 'aparato');
+  const br = on ? Math.min(1.3, Math.abs(v.V2) / 230) : 0, bq = pr(C, [k.x1 - 13, (k.y0 + k.y1) / 2, k.z1 + 11]), rb = 8 * C.K;
+  fu += cab(B2, B2.ini[0], 'hiloS', i2, -s2);
+  fu += '<g transform="translate(' + f1(bq[0]) + ' ' + f1(bq[1]) + ')"><circle r="' + (rb * (1.3 + br * 1.6)).toFixed(1) + '" fill="#FFD84D" opacity="' + (br * 0.55).toFixed(2) + '"/><circle r="' + rb.toFixed(1) + '" class="bomb' + (br > 0.05 ? ' luce' : '') + '"/><path class="filamento" d="M' + f1(-rb * .38) + ' ' + f1(rb * .2) + 'l' + f1(rb * .25) + ' ' + f1(-rb * .45) + ' ' + f1(rb * .25) + ' ' + f1(rb * .45) + ' ' + f1(rb * .25) + ' ' + f1(-rb * .45) + '"/></g>';
+  const vm = [[k.x0 + 4, k.y0 - 0.2, zc + 8], [k.x1 - 4, k.y0 - 0.2, zc + 8], [k.x1 - 4, k.y0 - 0.2, zc - 8], [k.x0 + 4, k.y0 - 0.2, zc - 8]];
+  fu += '<path class="pantalla" d="' + camino(C, vm, true) + '"/>' + textoEn(C, [(k.x0 + k.x1) / 2, k.y0 - 0.3, zc - 3.5], [1, 0, 0], [0, 0, -1], v.V2 + ' V', 10, ' class="digitos" text-anchor="middle"');
+  fu += rot(C, [(k.x0 + k.x1) / 2, k.y0, k.z0 - 6], 'voltímetro', 'tmuted', 'middle', 13 * Math.min(Lt, 1.6), 6);
+  // las flechas de la corriente y «entra» / «sale», junto a los cables de cada bobina
+  const marca = (B, sentido, cls, lado) => {
+    // sentido > 0: entra por el principio (el cable de arriba) y sale por el final (el de abajo, por delante)
+    const pi = B.ini, pf = B.fin, xa = pi[0] - lado * 9, h = 6.5, an = lado < 0 ? 'end' : 'start', xt = pi[0] + lado * 3;
+    let s = flecha3(C, [xa + lado * (sentido > 0 ? h : -h), pi[1], B.zi + 4.5], [xa - lado * (sentido > 0 ? h : -h), pi[1], B.zi + 4.5], cls, 3.2);
+    s += flecha3(C, [xa - lado * (sentido > 0 ? h : -h), pf[1], B.zs - 4.5], [xa + lado * (sentido > 0 ? h : -h), pf[1], B.zs - 4.5], cls, 3.2);
+    s += rot(C, [xt, pi[1], B.zi + 4], sentido > 0 ? 'entra' : 'sale', 'i' + cls, an, 12.5 * Math.min(Lt, 1.6), 4) + rot(C, [xt, pf[1], B.zs - 5], sentido > 0 ? 'sale' : 'entra', 'i' + cls, an, 12.5 * Math.min(Lt, 1.6), 4);
+    return s;
+  };
+  if (i1) fu += marca(B1, s1, 'fP', -1);
+  if (i2) fu += marca(B2, -s2, 'fS', 1);
+  $('gDelante').innerHTML = B1.delante + B2.delante + fu;
+  // rótulos
+  let r = rot(C, [-hx + t2 / 2, yF, -hz - 9], 'primario', 'tP', 'middle', 15 * Lt, 4) + rot(C, [-hx + t2 / 2, yF, -hz - 9], v.N1 + ' espiras', 'tmuted', 'middle', 12.5 * Lt, 4 + 17 * Lt);
+  r += rot(C, [hx - t2 / 2, yF, -hz - 9], 'secundario', 'tS', 'middle', 15 * Lt, 4) + rot(C, [hx - t2 / 2, yF, -hz - 9], v.N2 + ' espiras', 'tmuted', 'middle', 12.5 * Lt, 4 + 17 * Lt);
+  if (on && f === 'ca') r += '<text class="ttit" x="' + (W0 / 2) + '" y="30" text-anchor="middle" style="font-size:' + (19 * Math.min(Lt, 1.5)).toFixed(1) + 'px">' + (v.N2 > v.N1 ? 'Elevador: sube la tensión' : v.N2 < v.N1 ? 'Reductor: baja la tensión' : 'Misma tensión') + '</text>';
+  if (br > 1.05) r += '<text class="taviso" x="' + (W0 / 2) + '" y="' + (30 + 24 * Math.min(Lt, 1.5)).toFixed(0) + '" text-anchor="middle" style="font-size:' + (14 * Math.min(Lt, 1.5)).toFixed(1) + 'px">¡demasiada tensión para la bombilla!</text>';
+  $('gRot').innerHTML = r;
+  readout.textContent = on ? (f === 'ca' ? 'Secundario: ' + v.V2 + ' V' : 'Continua: no sale tensión') : 'Desconectado';
+  osc(v);
+}
+function frame(now) {
+  const dt = last ? Math.min(.05, (now - last) / 1000) : 1 / 60; last = now; t += dt * (still.matches ? 0.4 : 1); if (on) tOn += dt;
+  if (tv !== tMeta) tv = still.matches ? tMeta : tMeta > tv ? Math.min(tMeta, tv + dt / 0.9) : Math.max(tMeta, tv - dt / 0.9);
+  dibuja(); requestAnimationFrame(frame);
+}
+const conecta = () => { on = !on; tOn = 0; texts(); };
+$('bOn').onclick = conecta;
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{f=b.dataset.f;tOn=0;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));texts();});
+document.querySelectorAll('#sV button').forEach((x) => x.addEventListener('click', () => { tMeta = x.dataset.v === 'frente' ? 1 : 0; document.querySelectorAll('#sV button').forEach((y) => y.setAttribute('aria-pressed', String(y === x))); }));
+stage.addEventListener('click', conecta);
+stage.addEventListener('keydown', (ev) => { if (ev.key === ' ' || ev.key === 'Enter') { ev.preventDefault(); conecta(); } });
+document.addEventListener('keydown', (ev) => { const x = ev.target; if (ev.key === ' ' && x.tagName !== 'BUTTON' && x.tagName !== 'INPUT' && x !== stage) { ev.preventDefault(); conecta(); } });
+const pinta = () => cajaIso.setAttribute('data-theme', window.temaActual() === 'dark' ? 'dark' : 'light');
+document.addEventListener('tema', pinta);
+pinta();
+window.__iso = { conecta, get on() { return on; }, cc: () => document.querySelector('[data-f="cc"]').click(), frente: (v) => document.querySelector('#sV [data-v="' + (v ? 'frente' : 'iso') + '"]').click(), pon: (id, x) => { $(id).value = x; } };
+texts(); requestAnimationFrame(frame);
 </script>
 </body>
 </html>
