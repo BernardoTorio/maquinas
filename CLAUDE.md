@@ -1,6 +1,6 @@
 # Máquinas Eléctricas · 2MB — I.E.S. Trinidad Arroyo (Palencia)
 
-Web de clase para alumnos de FP de grado medio (16-17 años): apuntes y prácticas en PDF, animaciones HTML interactivas y tests. Se publica con **GitHub Pages** desde `main`, carpeta raíz: **https://bernardotorio.github.io/maquinas/** (repositorio `BernardoTorio/maquinas`, carpeta local `C:\dev\maquinas`).
+Web de clase para alumnos de FP de grado medio (16-17 años): apuntes y prácticas en PDF, animaciones HTML interactivas y tests. Se publica con **GitHub Pages** desde `main`, carpeta raíz: **https://bernardotorio.github.io/maquinas/** (repositorio `BernardoTorio/maquinas`, carpeta local `C:\dev\instituto\maquinas`).
 
 Es de la misma familia que la web de Automatismos (`BernardoTorio/automatismos`): **las webs se mueven igual**, para que los alumnos no tengan que aprender tres maneras. Para cambiar algo de aspecto o de navegación, primero se mira cómo está hecho allí (su `CLAUDE.md`, su `index.html` y su `test_diciembre.html`) y se copia y se adapta.
 
@@ -136,17 +136,26 @@ Las **isométricas** (kit de Anatomy) y la **3D** (three.js) salen de generadore
 - `averias_motor.html`: motor de 5,5 kW, Δ 400 V 11 A / Y 690 V 6,4 A, red de 400 V (va en triángulo), bobinas de 1,8 Ω, aislamiento bueno «> 999 MΩ» (como en `aislamiento.html`). Las 8 averías: falta una fase (fusible fundido), derivación a masa (salta el diferencial), sobrecarga, térmico mal regulado (ruleta a 8 A), espiras en cortocircuito (1,4 Ω), dos fases cambiadas, estrella en vez de triángulo y rodamientos gastados. Para medir en Ω o con el megóhmetro hay que quitar antes la tensión (consignar) y las chapas y los cables. Con la fase que falta y el contactor cerrado, ese borne marca unos 200 V con las otras (le llega por las bobinas); con el contactor abierto, 0 V.
 - En el Word del tema, el 5.1, el 5.3 y el 5.9 llevan su recuadro «MÍRALO EN MARCHA» con QR. Los apuntes del Tema 5 (12 páginas) incluyen el **5.10 Ampliación: los motores del coche eléctrico** (sin animación ni QR), y el recuadro del 5.3 dice «Abre el motor en 3D, gíralo y toca cada pieza…».
 
+## Valores fijos (se repiten en las páginas: respetarlos en las nuevas)
+Entre paréntesis, en cuántos `.html` de la raíz aparecen (hay 41; 38 sin contar las tres `dev_*_uniones`, que solo redirigen).
+- **Paleta** (`:root`, 38): `--bg #EEF1F4`, `--ink #1a1a1a`, `--muted #56606b`, `--line #cfd6de`, `--card #fff`, `--acc #1F4E79`; oscuro `--bg #15191e`, `--card #1f252c`, `--ink #eef1f4`, `--muted #a9b3bd`, `--line #36404b`, `--acc #8EC1F0` (los mismos que Automatismos, con `--card` en vez de `--panel`). Portada: `--fase #D0191C`, `--neutro #1F5FBF` y los verdes `#5E8C1A`, `#6A9A1F`, `#9CCB4A`, como en Automatismos.
+- **Colores de lo que se dibuja** (30-33): corriente `--cur #D9362E` (rojo), campo `--field #2E75B6` (azul), fuerza `--force #3F8F2A` (verde) —los de la mano izquierda—, cobre `--cu #C87533`, visto `--tok #2E8B3E`. Fases (18): `--ph1 #D9362E` (U), `--ph2 #2E75B6` (V), `--ph3 #3F8F2A` (W). Bien / mal (18-19): `--ok #3F8F2A`, `--warn #C00000` (oscuro `#7BC45A`, `#FF7B72`). Hierro (19): `--steel #9aa5b1`, `--steel2 #c3cbd3`.
+- **Letra** (37): `"Atkinson Hyperlegible",Verdana,Arial,sans-serif`.
+- **Cortes de ancho**: página de 1180 px (34) y 860 px (36); móvil a 620 px (34, donde se esconden las migas); 560 px para los dibujos estrechos (11).
+- **Cajones**: el que cambia se llama «Qué pasa» en las hechas a mano (14) y «Qué está pasando» en las generadas (8); `id="exp"` (29); `.boxes` (10).
+- **Tests** (los 4): cada pregunta `{n, tema, t, dif, tipo, q, ok, d, j, img, cap, o}` —`o`, el orden de las respuestas en papel (en Automatismos y Domótica es `ans`)—; `test_intermedio_2` lleva además `pl`. `dif` `M` o `D`; `tipo` `CON`, `APL`, `QPS`, `UNI`. Title de volver: «Volver al índice (Esc)». Textos fijos, `IMGS`, funciones `show`/`paint`/`answer`/`result` y corte de 1240 px, como en Automatismos.
+
 ## Comprobaciones automáticas
 - **Antes de publicar**, `comprobar_web.py` (proyecto «Materiales para instituto», `claude/herramientas/`; skill «comprobar-web-de-clase») abre todas las páginas con Chrome en escritorio y en 400 px, en claro y en oscuro. **Errores**: fallos de JavaScript, enlaces rotos (también los que crea la portada), páginas que se salen por la derecha, la tira mal, un archivo que ya no está. **Avisos**: falta el botón de volver, la miga, el modo claro/oscuro o Esc. Con `--antes-git origin/main` dice qué páginas se ven distintas de las publicadas: tienen que ser solo las tocadas.
 - **Al subir**, `.github/workflows/enlaces.yml` (lychee) revisa los enlaces de los `.html` de la raíz; un enlace a un archivo que no existe deja ✗ roja en el commit y manda un correo (la web se publica igual). Un PDF enlazado que aún no está subido va en `.lycheeignore` (una línea) hasta que se suba.
 - **Cada noche**, el repositorio privado `BernardoTorio/comprobaciones` comprueba las tres webs y abre una incidencia si hay errores o páginas que han cambiado de aspecto.
 
-## Los Word originales: `C:\dev\originales`
-Los PDF salen de un Word, que no se sube a GitHub pero **no se pierde**: está en `C:\dev\originales` (PC del profesor, fuera de git), común a las tres webs: `automatismos\ domotica\ maquinas\` › `temas\ practicas\ ejercicios\ tests\ examenes\ programacion\ otros\`, con la última versión arriba y todas en `versiones\nombre__AAAA-MM-DD_HHMM.docx`; además `_sin_clasificar\`, `_registro\` (índice, log, `pdf_sin_word.txt`), `reglas.csv` y `LEEME.txt`.
+## Los Word originales: `C:\dev\instituto\originales`
+Los PDF salen de un Word, que no se sube a GitHub pero **no se pierde**: está en `C:\dev\instituto\originales` (PC del profesor, fuera de git), común a las tres webs: `automatismos\ domotica\ maquinas\` › `temas\ practicas\ ejercicios\ tests\ examenes\ programacion\ otros\`, con la última versión arriba y todas en `versiones\nombre__AAAA-MM-DD_HHMM.docx`; además `_sin_clasificar\`, `_registro\` (índice, log, `pdf_sin_word.txt`), `reglas.csv` y `LEEME.txt`. Reglas de nombres, en `C:\dev\instituto\originales\CLAUDE.md`.
 - **El Word se llama igual que su PDF** (`temas\T1_T3_Electromagnetismo_Transformadores_Maquinas.docx` → `temas/T1_T3_Electromagnetismo_Transformadores_Maquinas.pdf`) y lleva la asignatura en el nombre (`…_Automatismos`, `2MT-…`, `…_Maquinas_2MB`); si no, una línea en `reglas.csv`.
 - **Para cambiar un PDF publicado se parte de su Word** (la última o una de `versiones\`). Nunca se rehace desde el PDF sin mirar antes ahí; si no está (`_registro\pdf_sin_word.txt`), se avisa al profesor.
 - **Todo Word nuevo o cambiado se guarda en su sitio** en cuanto está hecho; antes de escribir encima de la última, si no está ya en `versiones\` con su fecha, se copia allí. Sin acceso a la carpeta, se pide; si no se puede, se deja en esta carpeta o en «Claude outputs».
-- La tarea de Windows «Archivo de Word de clase» (23:00 o al encender) guarda en `versiones\` los Word nuevos o cambiados de las tres webs, de «Claude outputs» y de Descargas, y pone arriba la última; no mueve ni borra nada. Para que pase ya: `C:\dev\originales\archivar_ahora.bat`.
+- La tarea de Windows «Archivo de Word de clase» (23:00 o al encender) guarda en `versiones\` los Word nuevos o cambiados de las tres webs, de «Claude outputs» y de Descargas, y pone arriba la última; no mueve ni borra nada. Para que pase ya: `C:\dev\instituto\originales\archivar_ahora.bat`.
 
 ## Cómo se publica
 1. Doble clic en `subir.bat`: descomprime el `maquinas*.zip` más reciente si lo hay (aquí o en Descargas), ordena los PDF en `temas/` y `practicas/`, hace `git pull --rebase --autostash origin main` (para traer lo publicado desde otro sitio; si da un conflicto, el .bat se para y hay que resolverlo a mano), `git add -A`, commit con fecha y `push`, y abre la web. Recargar con **Ctrl+F5** si se ve la versión vieja.
@@ -159,7 +168,7 @@ Los PDF salen de un Word, que no se sube a GitHub pero **no se pierde**: está e
 **«cierre web»** (al acabar una sesión en la que se ha tocado algo):
 1. `git status`: nada sin subir; ni `.zip`, ni `.docx`, ni copias sueltas (`*-1.html`, PDF que no enlaza nadie). Si hay alguna, se pregunta qué hacer.
 2. ¿Decisión nueva del profesor, archivo, animación o test nuevo, o regla que cambia? Se escribe **en su sección**, en presente, **sustituyendo** lo que contradiga, sin fechas. Si va contra la norma o contra lo de siempre, «(lo pidió el profesor)», para que nadie lo «corrija». Si afecta a las tres webs, en las tres.
-3. Word nuevos o cambiados, guardados en `C:\dev\originales`.
+3. Word nuevos o cambiados, guardados en `C:\dev\instituto\originales`.
 4. `comprobar_web.py` sin errores; `AGENTS.md` sigue siendo solo el puntero.
 5. Si `CLAUDE.md` pasa de **64 KB** (`wc -c CLAUDE.md`), se avisa: toca «compacta los md».
 6. Commit (`CLAUDE.md: …` si solo cambian reglas) y push.
