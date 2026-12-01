@@ -1,2 +1,4 @@
 *.zip
 *.docx
+.claude/settings.local.json
+CLAUDE.local.md
