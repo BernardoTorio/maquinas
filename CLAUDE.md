@@ -65,7 +65,8 @@ Vale para **todo test que se pida**, en la web, en papel o en un examen, y es ig
 - **De los repasos ya hechos, como mucho 20 de cada 50** (el 40 %). Las demás se crean **nuevas pero parecidas**: otra situación, otro punto de medida u otros datos. Cambiar solo los nombres de los aparatos no es una pregunta nueva.
 - **La letra buena va repartida**: no hace falta el mismo número de cada una, pero no se puede repetir siempre la misma.
 - **La buena no es siempre la más larga**: como mucho en el 30 % de las preguntas. Tampoco siempre la más corta.
-- Las tres cosas **se cuentan con un programa** antes de entregar el test.
+- **En los exámenes, cada respuesta incorrecta resta 0,5 respuestas correctas**; en blanco no resta. El examen tiene que decirlo.
+- Las tres primeras **se cuentan con un programa** antes de entregar el test.
 
 ## Animaciones
 Las de los Temas 1, 3, 4 y 5 y las de la Práctica 1 se enseñan; las del Tema 6 están hechas pero **sin enlazar** (`SIN_ANIM`) hasta que se dé ese tema.
