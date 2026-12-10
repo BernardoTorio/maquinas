@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>T4.18 Montar el estator (animación isométrica)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<script>(function(){try{var t=localStorage.getItem('maq-tema');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<style>
+:root{--bg:#EEF1F4;--ink:#1a1a1a;--muted:#56606b;--card:#fff;--line:#cfd6de;--acc:#1F4E79;--field:#2E75B6;--cu:#C87533;--cur:#D9362E;--gray:#8a939c;--force:#3F8F2A;--ph1:#D9362E;--ph2:#2E75B6;--ph3:#3F8F2A;--steel:#9aa5b1;--steel2:#c3cbd3;--warn:#C00000;--ok:#3F8F2A;--grid:#e3e8ee;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15191e;--ink:#eef1f4;--muted:#a9b3bd;--card:#1f252c;--line:#36404b;--acc:#8EC1F0;--field:#6FAEE8;--force:#7BC45A;--ph1:#F06A5F;--ph2:#6FAEE8;--ph3:#7BC45A;--steel:#5d6874;--steel2:#3e4852;--warn:#FF7B72;--ok:#7BC45A;--grid:#2a323b}}
+:root[data-theme="dark"]{--bg:#15191e;--ink:#eef1f4;--muted:#a9b3bd;--card:#1f252c;--line:#36404b;--acc:#8EC1F0;--field:#6FAEE8;--force:#7BC45A;--ph1:#F06A5F;--ph2:#6FAEE8;--ph3:#7BC45A;--steel:#5d6874;--steel2:#3e4852;--warn:#FF7B72;--ok:#7BC45A;--grid:#2a323b}
+*,*::before,*::after{box-sizing:inherit}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",Verdana,Arial,sans-serif;font-size:18px;line-height:1.45}
+main{max-width:1180px;margin:0 auto;padding:16px 16px 36px}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid var(--acc);color:var(--acc);background:var(--card);font-weight:700;font-size:.95rem;text-decoration:none}
+.back:hover,.back:focus-visible{background:var(--acc);color:#fff;outline:none}
+.crumbs{font-size:.88rem;color:var(--muted);flex:1 1 auto}
+.crumbs a{color:var(--muted)} .crumbs b{color:var(--ink)}
+.theme{font:inherit;font-size:.9rem;font-weight:700;padding:7px 12px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.top{border-bottom:4px solid var(--acc);padding-bottom:8px;margin-bottom:16px}
+.top small{color:var(--muted);font-weight:700}
+h1{margin:2px 0 4px;font-size:clamp(1.5rem,3.6vw,2.2rem);line-height:1.15;color:var(--acc)}
+.sub{margin:0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.stage,.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+.stage svg{display:block;width:100%;height:auto;touch-action:manipulation;user-select:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.88rem;color:var(--muted);padding:6px 6px 2px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.panel{padding:14px 16px}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.ctrl button,.seg button{font:inherit;font-weight:700;padding:11px 12px;border-radius:10px;border:2px solid var(--acc);cursor:pointer;flex:1 1 120px;background:var(--card);color:var(--acc)}
+.ctrl button.main{background:var(--acc);color:#fff}
+.ctrl button.main.on{background:var(--cur);border-color:var(--cur)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
+.seg button{flex:1 1 70px;padding:8px 8px;font-size:.92rem;border-width:2px}
+.seg button[aria-pressed="true"],.ctrl button[aria-pressed="true"]:not(.main){background:var(--acc);color:#fff}
+.lab{font-weight:700;font-size:.95rem;margin:2px 0 2px}
+.sl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;font-size:.95rem;margin-bottom:12px}
+.sl label{font-weight:700} .sl output{font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums}
+.sl input{grid-column:1/3}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #F2B400;outline-offset:2px}
+.read{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+.read div{border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+.read small{display:block;color:var(--muted);font-size:.8rem}
+.read b{font-size:1.25rem;font-variant-numeric:tabular-nums}
+.state{border-radius:10px;padding:8px 12px;font-weight:700;margin-bottom:10px;background:var(--grid)}
+.state.ok{background:rgba(63,143,42,.16);color:var(--ok)} .state.bad{background:rgba(217,54,46,.15);color:var(--warn)} .state.mid{background:rgba(242,180,0,.2)}
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+@media (max-width:620px){.boxes{grid-template-columns:1fr}}
+.box{border-radius:12px;padding:14px 16px;font-size:1rem;line-height:1.45;margin:0;background:var(--card);border:1px solid var(--line)}
+.box h2{font-size:1.05rem;margin:0 0 6px;color:var(--acc)}
+.box.blue{background:rgba(46,117,182,.10);border-left:6px solid var(--field)}
+.box.green{background:rgba(63,143,42,.10);border-left:6px solid var(--force)}
+.box ul,.box ol{margin:0;padding-left:20px}.box li{margin-bottom:6px}
+.box p{margin:0 0 8px}
+.box li.on{background:rgba(242,180,0,.25);border-radius:6px}
+.hint{font-size:.88rem;color:var(--muted);margin:6px 4px 0}
+svg text{font-family:"Atkinson Hyperlegible",Verdana,Arial,sans-serif}
+.hit{cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.inset{border:1px dashed var(--line);border-radius:10px;padding:6px;margin-bottom:6px}
+.inset svg{display:block;width:100%;height:auto}
+.cap{margin:2px 4px 0;font-size:.85rem;color:var(--muted)}
+
+/* --- tira del tema, «Para qué sirve» y botón Siguiente (como las del Tema 6 de Automatismos) --- */
+.tnav{--tok:#2E8B3E;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 14px}
+.tnav a{text-decoration:none;color:var(--ink);border:2px solid var(--line);border-radius:10px;font-weight:700;background:var(--card);min-height:44px;display:flex;align-items:center;justify-content:center;padding:0 12px}
+.tnav a:hover{border-color:var(--acc)}
+.tnav .where{flex:1;text-align:center;font-weight:700;color:var(--muted);font-size:.95rem}
+.tnav .steps{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px}
+.tnav .steps a{flex:1 1 auto;min-width:44px;padding:0 4px;font-size:.95rem;white-space:nowrap}
+.tnav .steps a.cur{background:#1F4E79;border-color:#1F4E79;color:#fff}
+.tnav a.off{visibility:hidden}
+.tnav .steps a.seen::after{content:"✓";margin-left:3px;font-size:.78em;color:var(--tok)}
+.tnav .steps a.cur.seen::after{color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tnav{--tok:#6fd98a}}
+:root[data-theme="dark"] .tnav{--tok:#6fd98a}
+.nextbig{display:flex;align-items:center;justify-content:center;margin:18px 0 0;padding:16px;border-radius:12px;background:#1F4E79;color:#fff;font-weight:700;font-size:1.1rem;text-decoration:none;text-align:center}
+.nextbig:hover{background:#163a5c}
+.box.pqs{border-left:6px solid var(--acc)}
+.box.pqs p{margin:0}
+.boxes>.pqs.full{grid-column:1 / -1}
+@media (min-width:621px){
+  .boxes.b3{grid-template-rows:auto 1fr}
+  .boxes.b3>:first-child{grid-column:1;grid-row:1}
+  .boxes.b3>.pqs{grid-column:1;grid-row:2}
+  .boxes.b3>.pqs+*{grid-column:2;grid-row:1 / span 2}
+}
+@media (max-width:620px){.crumbs{display:none}.theme,.themebtn{margin-left:auto}
+  .tnav>a{padding:0 9px}.tnav .where{font-size:.86rem}
+  .tnav .steps a.seen{position:relative}.tnav .steps a.seen::after{position:absolute;top:1px;right:3px;margin:0;font-size:.62em}}
+/* --- fin de la tira del tema --- */
+/* --- barra de arriba: volver, dónde estás y modo claro/oscuro (como en Automatismos) --- */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:4px 0 10px;border-bottom:1px solid var(--line)}
+.tb-left{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.tbback{flex:none;display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 12px;border-radius:10px;border:2px solid var(--line);color:var(--ink);text-decoration:none;font-size:1rem;font-weight:700;background:transparent;white-space:nowrap}
+.tbback:hover,.themebtn:hover{border-color:#1F4E79}
+.topbar .crumbs{min-width:0;flex:1;overflow:hidden;white-space:nowrap;text-overflow:clip;direction:rtl;text-align:left;font-size:.92rem;color:var(--muted)}
+.topbar .crumbs span.in{direction:ltr;unicode-bidi:bidi-override}
+.topbar .crumbs a{color:var(--muted);text-decoration:none;border-bottom:1px dotted var(--muted)}
+.topbar .crumbs .sep{margin:0 6px;opacity:.7}
+.topbar .crumbs b{color:var(--ink)}
+.themebtn{flex:none;width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--ink);font-size:1.15rem;cursor:pointer;line-height:1;padding:0}
+@media (max-width:620px){.topbar .crumbs{display:none}}
+
+.side,.izq{display:flex;flex-direction:column;gap:14px;min-width:0}
+.izq .panel h2{font-size:1.05rem;margin:0 0 8px;color:var(--acc)}
+.side .panel h2{font-size:1.05rem;margin:0 0 8px;color:var(--acc)}
+.side .ctrl:last-child,.side .seg:last-child{margin-bottom:0}
+.ctrl button .small{font-size:.82rem;font-weight:400;display:block;opacity:.8}
+.estado{font-weight:700;margin:0;font-variant-numeric:tabular-nums}
+.lista{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr;gap:6px;font-size:.93rem}
+.lista i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-2px;border:1px solid #0003}
+.nota{font-size:.86rem;color:var(--muted);margin:8px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:inherit;font-size:.9rem;font-weight:700;padding:7px 10px;min-height:40px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--card)}
+.stage{position:relative}
+.foot{color:var(--muted);font-size:.9rem;margin:14px 2px 0}
+kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;font-family:inherit;font-size:.85em}
+.box.b4{border-left:6px solid var(--field);background:rgba(46,117,182,.10)}
+@media (max-width:860px){.izq{display:contents}.izq>.stage{order:1}.grid>.side{order:2}.izq>.panel{order:3}}
+.boxes.tres{grid-template-columns:1fr 1fr 1fr}
+@media (max-width:980px){.boxes.tres{grid-template-columns:1fr}}
+
+
+
+.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+
+.iso[data-theme="light"] [data-mat="hierro"]{--anatomy-paper:hsl(214 12% 61%);--anatomy-face:hsl(214 12% 67%);--anatomy-top:hsl(214 12% 73%);--anatomy-lit-top:hsl(214 12% 73%);--anatomy-lit-shade:hsl(214 12% 61%);--anatomy-shade-0:hsl(214 12% 48%);--anatomy-shade-1:hsl(214 12% 55%);--anatomy-shade-2:hsl(214 12% 61%);--anatomy-shade-3:hsl(214 12% 67%);--anatomy-hi:hsl(214 9.600000000000001% 18%);--anatomy-mid:hsl(214 9.600000000000001% 30%);--anatomy-lo:hsl(214 9.600000000000001% 42%);--anatomy-faint:hsl(214 9.600000000000001% 52%)}
+.iso[data-theme="light"] [data-mat="caja"]{--anatomy-paper:hsl(210 10% 77%);--anatomy-face:hsl(210 10% 83%);--anatomy-top:hsl(210 10% 89%);--anatomy-lit-top:hsl(210 10% 89%);--anatomy-lit-shade:hsl(210 10% 77%);--anatomy-shade-0:hsl(210 10% 64%);--anatomy-shade-1:hsl(210 10% 71%);--anatomy-shade-2:hsl(210 10% 77%);--anatomy-shade-3:hsl(210 10% 83%);--anatomy-hi:hsl(210 8% 34%);--anatomy-mid:hsl(210 8% 46%);--anatomy-lo:hsl(210 8% 58%);--anatomy-faint:hsl(210 8% 68%)}
+.iso:not([data-theme="light"]) [data-mat="hierro"]{--anatomy-paper:hsl(214 12% 37%);--anatomy-face:hsl(214 12% 42%);--anatomy-top:hsl(214 12% 47%);--anatomy-lit-top:hsl(214 12% 47%);--anatomy-lit-shade:hsl(214 12% 37%);--anatomy-shade-0:hsl(214 12% 27%);--anatomy-shade-1:hsl(214 12% 32%);--anatomy-shade-2:hsl(214 12% 37%);--anatomy-shade-3:hsl(214 12% 42%);--anatomy-hi:hsl(214 9.600000000000001% 84%);--anatomy-mid:hsl(214 9.600000000000001% 66%);--anatomy-lo:hsl(214 9.600000000000001% 55%);--anatomy-faint:hsl(214 9.600000000000001% 48%)}
+.iso:not([data-theme="light"]) [data-mat="caja"]{--anatomy-paper:hsl(210 10% 45%);--anatomy-face:hsl(210 10% 50%);--anatomy-top:hsl(210 10% 55%);--anatomy-lit-top:hsl(210 10% 55%);--anatomy-lit-shade:hsl(210 10% 45%);--anatomy-shade-0:hsl(210 10% 35%);--anatomy-shade-1:hsl(210 10% 40%);--anatomy-shade-2:hsl(210 10% 45%);--anatomy-shade-3:hsl(210 10% 50%);--anatomy-hi:hsl(210 8% 92%);--anatomy-mid:hsl(210 8% 74%);--anatomy-lo:hsl(210 8% 63%);--anatomy-faint:hsl(210 8% 56%)}
+
+.iso{min-width:0}
+.iso-figure{margin:0}
+.iso-plate{padding:40px 14px 44px;box-shadow:none;border-radius:8px;background:radial-gradient(circle at 50% 35%,var(--card),var(--bg))}
+.iso-plate-corner{font-family:inherit;font-size:12px;letter-spacing:0;text-transform:none!important}
+.iso-plate-corner[data-corner="fig"],.iso-plate-corner[data-corner="readout"]{color:var(--ink);font-weight:700}
+.iso-plate-corner[data-corner="title"],.iso-plate-corner[data-corner="hint"]{color:var(--muted)}
+.iso-stage{outline-offset:4px;touch-action:none}
+.iso-stage svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.iso-face path.iso-line{stroke-width:.7px}
+svg text{font-family:"Atkinson Hyperlegible",Verdana,Arial,sans-serif}
+@media (max-width:560px){.iso-plate{padding:36px 6px 40px}.iso-plate-corner[data-corner="hint"]{bottom:0}.iso-plate-corner[data-corner="title"]{display:none}}
+
+:root{--papel:#E8C860;--cuna:#B98A16;--lapiz:#3a3f45;--carrocero:#F1E3B8}
+[data-theme="dark"]{--papel:#D9B94E;--cuna:#F3DB94;--lapiz:#e6e9ec;--carrocero:#E9D9A6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--papel:#D9B94E;--cuna:#F3DB94;--lapiz:#e6e9ec;--carrocero:#E9D9A6}}
+.iso-stage{cursor:pointer}
+.tb0{fill:none;stroke:#2a1d14;stroke-linecap:round;stroke-linejoin:round}
+.tb{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.halo{fill:none;stroke:#F2B400;opacity:.4;stroke-linecap:round;stroke-linejoin:round}
+.seccion{stroke:#2a1d14;stroke-width:.6px}
+.papel{fill:none;stroke:var(--papel);stroke-linejoin:round}
+.cuna{stroke:var(--cuna);stroke-linecap:butt}
+.lapiz{fill:var(--lapiz);font-weight:700;font-style:italic}
+.separa{fill:var(--papel);opacity:.5;stroke:var(--cuna);stroke-width:.8px}
+.cordon{fill:none;stroke:#f4efe2;stroke-dasharray:3 2}
+.cordel{fill:none;stroke:#E08A1E;stroke-dasharray:6 4;stroke-linecap:round}
+.tcordel{fill:#E08A1E;font-weight:700}
+.tpuen{fill:var(--ink);font-weight:700;paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.tran{fill:var(--ink);font-weight:700;paint-order:stroke;stroke:#F2B400;stroke-width:5px;stroke-opacity:.55}
+.tmuted{fill:var(--muted)}
+.macarron{fill:none;stroke:#e9ecef;opacity:.55;stroke-linecap:round;stroke-linejoin:round}
+.borne{fill:#c9a13b;stroke:#5a4410;stroke-width:1px}
+.cinta{fill:var(--carrocero);stroke:#9a8650;stroke-width:1px}
+.tcinta{fill:#1a1a1a;font-weight:700}
+.r-chapa{fill:hsl(214 12% 64%)}.r-hueco{fill:var(--card)}
+.r-papel{fill:none;stroke:var(--papel);stroke-width:5px}
+.r-hilo{fill:none;stroke-width:3px;stroke-linecap:round}
+.r-bob{fill:none;stroke-width:7px;opacity:.9}.r-bob.ya{opacity:.35}.r-bob.nu{stroke-width:9px}
+.r-txt{fill:var(--ink);font-weight:700;font-size:15px}.r-peq{fill:var(--muted);font-size:12px}.r-ok{fill:var(--ok,#3F8F2A);font-weight:700;font-size:16px}
+.r-caja{fill:hsl(210 10% 80%);stroke:var(--line)}.r-borne{fill:#c9a13b;stroke:#5a4410}
+.pasos{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px;counter-reset:p}
+.pasos button{font:inherit;font-size:.9rem;width:100%;text-align:left;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;counter-increment:p}
+.pasos button::before{content:counter(p) ". ";font-weight:700;color:var(--muted)}
+.pasos button.hecho{color:var(--muted)}
+.pasos button[aria-current="step"]{border:2px solid var(--acc);font-weight:700;background:rgba(46,117,182,.10)}
+.ctrl button:disabled{opacity:.4;cursor:default}
+.box.taller{border-left:6px solid #E08A1E;background:rgba(224,138,30,.10)}
+#pTit{margin:0 0 8px;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+  <header class="topbar"><div class="tb-left"><a class="tbback" href="index.html#animaciones" title="Volver al índice (tecla Esc)">← Volver al índice</a><nav class="crumbs" aria-label="Dónde estás"><span class="in"><a href="index.html">Máquinas Eléctricas</a><span class="sep">›</span><a href="index.html#animaciones">Animaciones</a><span class="sep">›</span><a href="index.html#animaciones">Tema 4</a><span class="sep">›</span><b>T4.18 Montar el estator (isométrica)</b></span></nav></div><button id="themeBtn" class="themebtn" type="button" aria-label="Cambiar modo claro u oscuro">🌙</button></header>
+
+  <header class="top"><small>Máquinas Eléctricas 2MB · Tema 4 · Punto 4.18 · Práctica 2</small><h1>Montar el estator: las bobinas en las ranuras</h1><p class="sub">El devanado de 24 ranuras y 4 polos, del tirón y sin soldar: cada fase en un solo hilo, con los puentes medidos antes.</p></header>
+  <div class="grid">
+    <div class="izq">
+      <div class="stage"><div class="iso" data-theme="light"><figure class="iso-figure"><div class="iso-plate"><div class="iso-plate-corners" aria-hidden="true"><span class="iso-plate-corner" data-corner="fig">T4.18</span><span class="iso-plate-corner" data-corner="title">Montar el estator: 24 ranuras sin soldar</span><span class="iso-plate-corner" data-corner="hint">Toca el dibujo: paso siguiente</span><span class="iso-plate-corner" data-corner="readout" data-readout></span></div><div class="iso-stage" tabindex="0" role="button" aria-label="Estator: pulsa Espacio o Intro para ir al paso siguiente"><svg xmlns="http://www.w3.org/2000/svg" class="iso-svg" viewBox="0 0 680 600" role="img" aria-label="El estator de 24 ranuras en perspectiva. Paso a paso se numeran las ranuras, se ponen los papeles, se meten las bobinas de cada fase con sus puentes y se llevan las salidas a la caja de bornes."><g id="gAtras"></g><g id="gNucleo"></g><g id="gCara"></g><g id="gCab"></g><g id="gPuen"></g><g id="gCaja"></g><g id="gRot"></g></svg></div></div></figure></div></div>
+      <div class="panel"><h2>Los colores</h2><ul class="lista"><li><i style="background:hsl(214 12% 64%)"></i>Chapa del estator</li><li><i style="background:#E8C860"></i>Papel aislante, cuñas y separadores</li><li><i style="background:#D9362E"></i>Fase U</li><li><i style="background:#2E75B6"></i>Fase V</li><li><i style="background:#3F8F2A"></i>Fase W</li><li><i style="background:#F1E3B8"></i>Cinta de carrocero</li></ul><p class="nota">Delante, las cabezas de las bobinas: U pegada a la chapa, V en medio y W arriba. Por fuera de ellas, encima de la chapa, los puentes de cada fase.</p></div>
+    </div>
+    <aside class="side">
+      <div class="panel">
+  <p id="pTit">Paso 1 de 12</p>
+  <div class="ctrl"><button id="bAnt" type="button">‹ Paso anterior</button><button id="bSig" class="main" type="button">Paso siguiente<span class="small">tecla Espacio</span></button></div>
+  <p class="lab">Cómo lo miras</p>
+  <div class="seg" id="sV" role="group" aria-label="Cómo lo miras"><button type="button" data-v="iso" aria-pressed="true">En perspectiva</button><button type="button" data-v="frente" aria-pressed="false">De frente</button></div>
+  <ol class="pasos" id="lPasos"><li><button type="button">El estator, vacío</button></li><li><button type="button">Numeramos las ranuras</button></li><li><button type="button">Papel en todas las ranuras</button></li><li><button type="button">Medimos los puentes</button></li><li><button type="button">La fase U entera en el molde</button></li><li><button type="button">Grupo 1: ranuras 1 y 6</button></li><li><button type="button">Grupo 2, dado la vuelta</button></li><li><button type="button">Grupos 3 y 4</button></li><li><button type="button">La fase V</button></li><li><button type="button">La fase W</button></li><li><button type="button">Salidas y cinta de carrocero</button></li><li><button type="button">Atamos y comprobamos</button></li></ol>
+</div>
+<div class="panel"><div class="inset"><svg id="ins" viewBox="0 0 300 150" aria-hidden="true"></svg><p class="cap" id="insCap"></p></div></div>
+    </aside>
+  </div>
+  <div class="boxes">
+    <div class="box"><h2>Qué está pasando</h2><div id="exp" aria-live="polite"></div></div>
+    <div class="box pqs"><h2>Para qué sirve</h2><p>Para pasar <b>del esquema de la plantilla al estator de verdad</b>: en qué orden se pone cada cosa, por qué ranuras entra cada grupo y por dónde van los <b>puentes</b> de una fase hecha del tirón, sin soldar. Si los puentes no se miden antes, al meter la bobina siguiente el hilo no llega o sobra.</p></div><div class="box taller"><h2>En el taller</h2><div id="taller"></div></div>
+  </div>
+  <p class="foot">Es el mismo devanado que el ejemplo de 24 ranuras de «T4.18 Del esquema al estator», visto en perspectiva. Cada bobina son 50 vueltas: en el dibujo, un solo hilo grueso. Toca el dibujo para ir al paso siguiente. Teclado: <kbd>Espacio</kbd> paso siguiente, <kbd>Esc</kbd> vuelve al índice.</p>
+  <a class="nextbig" href="index.html#animaciones">Volver a las animaciones →</a>
+</main>
+<script>(function(){var b=document.getElementById('themeBtn'),r=document.documentElement;
+ function cur(){var t=r.getAttribute('data-theme');if(t==='light'||t==='dark')return t;return (window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}
+ function paint(){var d=cur()==='dark';b.textContent=d?'☀️':'🌙';b.setAttribute('aria-label',d?'Cambiar a modo claro':'Cambiar a modo oscuro');b.title=b.getAttribute('aria-label');document.dispatchEvent(new CustomEvent('tema',{detail:cur()}));}
+ b.onclick=function(){var t=cur()==='dark'?'light':'dark';r.setAttribute('data-theme',t);try{localStorage.setItem('maq-tema',t);}catch(e){}paint();};
+ if(window.matchMedia)matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paint);
+ window.temaActual=cur;paint();})();</script>
+<script>(function(){ // tira del tema: esta animación queda como «vista» y las ya abiertas llevan ✓; Esc y Retroceso vuelven al índice
+  try {
+    var me = location.pathname.split('/').pop(); if (me && !/\.html$/.test(me)) me += '.html';
+    if (me) localStorage.setItem('maq-visto:' + me, '1');
+    document.querySelectorAll('.tnav .steps a').forEach(function(a){
+      if (localStorage.getItem('maq-visto:' + a.getAttribute('href'))) { a.classList.add('seen'); a.title = (a.title ? a.title + ' · ' : '') + 'ya la has visto'; }
+    });
+  } catch(e) {}
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' || e.key === 'Backspace') { var t = e.target.tagName; if (t !== 'INPUT' && t !== 'TEXTAREA' && t !== 'SELECT') { e.preventDefault(); location.href = 'index.html#animaciones'; } } });
+})();</script>
+<script type="module">
+const RAD = Math.PI / 180;
+const pdot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+function camara(az, el) {
+  const a = az * RAD, e = el * RAD, sa = Math.sin(a), ca = Math.cos(a), se = Math.sin(e), ce = Math.cos(e);
+  return { az, el, R: [ca, sa, 0], U: [-sa * se, ca * se, ce], V: [sa * ce, -ca * ce, se], K: 1, O: [0, 0] };
+}
+const pr = (C, p) => [C.O[0] + C.K * pdot(p, C.R), C.O[1] - C.K * pdot(p, C.U)];
+const hondo = (C, p) => pdot(p, C.V); // cuanto más grande, más cerca de quien mira
+// escala y origen para que todos los puntos quepan en W × H
+function ajusta(C, pts, W, H, pad, K) {
+  C.K = 1; C.O = [0, 0];
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  for (const p of pts) { const q = pr(C, p); x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); }
+  C.K = K || Math.min((W - 2 * pad) / (x1 - x0), (H - 2 * pad) / (y1 - y0));
+  C.O = [W / 2 - ((x0 + x1) / 2) * C.K, H / 2 - ((y0 + y1) / 2) * C.K];
+  return C;
+}
+const f1 = (v) => (Math.round(v * 10) / 10).toString();
+const camino = (C, pts, cerrado) => pts.length ? "M" + pts.map((p) => { const q = pr(C, p); return f1(q[0]) + " " + f1(q[1]); }).join("L") + (cerrado ? "Z" : "") : "";
+const LUZ = (() => { const l = [-0.5, -0.62, 0.6], n = Math.hypot(...l); return l.map((v) => v / n); })();
+// una cara plana: se pinta si mira hacia quien mira; las de arriba con el tono «top» y las demás con su sombra
+function cara(C, pts, n) {
+  if (pdot(n, C.V) <= 1e-4) return "";
+  const d = camino(C, pts, true);
+  const cls = n[2] > 0.9 ? 'iso-top' : 'iso-shade" data-shade="' + Math.min(3, Math.max(0, Math.floor(((pdot(n, LUZ) + 1) / 2) * 4)));
+  return '<path class="' + cls + '" d="' + d + '"/><path class="iso-line" data-tone="hi" d="' + d + '"/>';
+}
+// una caja alineada con los ejes, con su material
+function caja(C, x0, x1, y0, y1, z0, z1, mat, extra) {
+  const P = (x, y, z) => [x, y, z];
+  const c = [
+    [[P(x0, y0, z1), P(x1, y0, z1), P(x1, y1, z1), P(x0, y1, z1)], [0, 0, 1]],
+    [[P(x0, y0, z0), P(x1, y0, z0), P(x1, y0, z1), P(x0, y0, z1)], [0, -1, 0]],
+    [[P(x1, y0, z0), P(x1, y1, z0), P(x1, y1, z1), P(x1, y0, z1)], [1, 0, 0]],
+    [[P(x0, y1, z0), P(x0, y0, z0), P(x0, y0, z1), P(x0, y1, z1)], [-1, 0, 0]],
+    [[P(x1, y1, z0), P(x0, y1, z0), P(x0, y1, z1), P(x1, y1, z1)], [0, 1, 0]],
+  ];
+  return '<g class="iso-solid iso-face" data-mat="' + mat + '"' + (extra || "") + ">" + c.map(([p, n]) => cara(C, p, n)).join("") + "</g>";
+}
+// un prisma: unos contornos en el plano X-Z (el primero, el de fuera; los demás, huecos) estirados de y0 (delante) a y1.
+// Se pintan primero las paredes, de la más lejana a la más cercana, y al final la cara de delante.
+function prisma(C, contornos, y0, y1, mat) {
+  const area = (r) => r.reduce((s, p, i) => { const q = r[(i + 1) % r.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0) / 2;
+  const paredes = [];
+  contornos.forEach((r, k) => {
+    const sig = (area(r) > 0 ? 1 : -1) * (k === 0 ? 1 : -1);
+    for (let i = 0; i < r.length; i++) {
+      const a = r[i], b = r[(i + 1) % r.length], dx = b[0] - a[0], dz = b[1] - a[1], L = Math.hypot(dx, dz) || 1;
+      const n = [(sig * dz) / L, 0, (-sig * dx) / L];
+      const pts = [[a[0], y0, a[1]], [b[0], y0, b[1]], [b[0], y1, b[1]], [a[0], y1, a[1]]];
+      paredes.push({ h: hondo(C, [(a[0] + b[0]) / 2, (y0 + y1) / 2, (a[1] + b[1]) / 2]), s: cara(C, pts, n) });
+    }
+  });
+  paredes.sort((u, v) => u.h - v.h);
+  const delante = contornos.map((r) => camino(C, r.map(([x, z]) => [x, y0, z]), true)).join("");
+  return '<g class="iso-solid iso-face" data-mat="' + mat + '">' + paredes.map((p) => p.s).join("") +
+    '<path class="iso-shade" data-shade="3" fill-rule="evenodd" d="' + delante + '"/><path class="iso-line" data-tone="hi" d="' + delante + '"/></g>';
+}
+// texto pegado a una cara: u y v son las direcciones (unitarias) del renglón y de «hacia abajo» en el mundo
+function textoEn(C, p, u, v, txt, size, extra) {
+  const o = pr(C, p), a = pr(C, [p[0] + u[0], p[1] + u[1], p[2] + u[2]]), b = pr(C, [p[0] + v[0], p[1] + v[1], p[2] + v[2]]);
+  const m = [(a[0] - o[0]) / C.K, (a[1] - o[1]) / C.K, (b[0] - o[0]) / C.K, (b[1] - o[1]) / C.K, o[0], o[1]].map((x) => x.toFixed(4)).join(" ");
+  return '<text transform="matrix(' + m + ')" font-size="' + (size * C.K).toFixed(1) + '"' + (extra || "") + ">" + txt + "</text>";
+}
+
+const W0 = 680, H0 = 600;
+const $ = (id) => document.getElementById(id);
+const stage = document.querySelector(".iso-stage"), svg = stage.querySelector("svg"), cajaIso = document.querySelector(".iso"), readout = document.querySelector("[data-readout]");
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+
+// ---------- el devanado (como en la 2D): imbricado de una capa, 24 ranuras, 4 polos, unión por polos
+const K = 24, POLOS = 4, FASES = ['U', 'V', 'W'], COL = { U: '#D9362E', V: '#2E75B6', W: '#3F8F2A' };
+const Yp = K / POLOS, Yk = Yp % 2 ? Yp : Yp - 1, Y120 = K / (3 * POLOS / 2);
+const rr = (n) => ((n - 1) % K + K) % K + 1;
+const BOB = {}, PUEN = {}, SAL = {};
+FASES.forEach((f, i) => {
+  for (let g = 0; g < POLOS; g++) { const a = 1 + i * Y120 + g * Yp; BOB[f + (g + 1)] = { f, g: g + 1, a, b: a + Yk }; }
+  // unión por polos: 1F con 2F, 2P con 3P, 3F con 4F (los números sin dar la vuelta: a + 5 puede pasar de 24)
+  for (let g = 0; g < POLOS - 1; g++) {
+    const B1 = BOB[f + (g + 1)], B2 = BOB[f + (g + 2)], e = g % 2 ? 'P' : 'F';
+    PUEN[f + 'u' + (g + 1)] = { f, j: g, de: e === 'F' ? B1.b : B1.a, a: e === 'F' ? B2.b : B2.a, txt: 'del ' + (g + 1) + e + ' al ' + (g + 2) + e };
+  }
+  SAL[f + '1'] = { f, k: BOB[f + '1'].a }; SAL[f + '2'] = { f, k: BOB[f + POLOS].a };
+});
+const nivel = (f) => FASES.indexOf(f);
+
+// ---------- los pasos (textos de dev_montaje.html, ejemplo de 24 ranuras)
+const PASOS = [
+ { t: 'El estator, vacío', st: {},
+   h: 'Este es el estator de <b>24 ranuras</b>, visto en perspectiva: un paquete de chapas con las ranuras por dentro. Vamos a montar el devanado de tu plantilla: <b>imbricado de una capa de 24 ranuras y 4 polos</b>. Cada fase tiene <b>4 grupos</b> de una bobina, y los 4 grupos de una fase se hacen <b>del tirón, en serie, con el mismo hilo</b>: sin soldar nada.',
+   taller: 'Ten la plantilla dibujada delante todo el rato. Antes de empezar, limpia las ranuras: ni restos de barniz ni rebabas de la chapa.' },
+ { t: 'Numeramos las ranuras', st: { num: 1 },
+   h: 'Con un <b>lápiz</b>, escribe en la chapa el número de la <b>ranura 1</b>, cerca de la caja de bornes, y después uno de cada 3 (aquí, 1, 4, 7, 10… hasta el 22). Las demás se cuentan desde ellos, en el mismo sentido que en la plantilla.',
+   taller: 'Con 24 ranuras es muy fácil saltarse una al contar: por eso se apuntan varios números, no solo el 1. Con lápiz y no con rotulador: no mancha el hilo.' },
+ { t: 'Papel en todas las ranuras', st: { papel: 1 },
+   h: 'Mete un <b>papel aislante</b> en <b>cada una de las 24 ranuras</b> antes de empezar, pegado a las paredes y sobresaliendo igual por los dos lados del paquete.',
+   taller: 'La pestaña doblada de los extremos hace de tope: el papel no se corre al meter el hilo. En el recuadro de la derecha ves una ranura cortada.' },
+ { t: 'Medimos los puentes', st: { cordel: 1 }, ran: [6, 12],
+   h: 'Antes de hacer las bobinas hay que saber <b>cuánto hilo dejar entre un grupo y el siguiente</b>. Se mide en el estator: con un <b>cordel</b>, sigue el camino del puente como en el esquema. El primero de U va del final del grupo 1 (<b>ranura 6</b>) al final del grupo 2 (<b>ranura 12</b>), por fuera de las cabezas. Mide de una ranura a la otra y suma un poco para las curvas.',
+   taller: 'Aquí los tres puentes de cada fase saltan lo mismo (6 ranuras, de un polo al siguiente): basta con medir uno, pero compruébalos todos. Apunta la medida.' },
+ { t: 'La fase U entera en el molde', st: { molde: 1 },
+   h: 'En el molde se hacen las <b>4 bobinas de U seguidas, sin cortar el hilo</b>, de <b>50 vueltas</b> cada una. Entre una bobina y la siguiente se deja suelto el trozo que mediste (el puente). Al principio, un trozo largo para llegar a la caja (U1); al final, otro (U2). Toda la fase queda en <b>un solo hilo</b>: mírala en el recuadro de la derecha.',
+   taller: 'Mide el puente con la cinta métrica antes de empezar cada bobina. Si sobra mucho hace bulto; si falta, no llega y habría que soldar.' },
+ { t: 'Grupo 1: ranuras 1 y 6', st: { bob: ['U1'] }, ran: [1, 6],
+   h: 'Mete el grupo 1 en las ranuras <b>1 y 6</b>, de pocos en pocos, y ciérralas con sus <b>cuñas</b> (también de papel aislante). El principio (<b>U1</b>) sale de la ranura 1. Las otras tres bobinas quedan colgando del puente: sujétalas para que no tiren del hilo.',
+   taller: 'Sin forzar: si un hilo no entra, colócalo con una espátula de plástico. Dobla el papel sobre el hilo antes de meter la cuña.' },
+ { t: 'Grupo 2, dado la vuelta', st: { bob: ['U2'], pu: ['Uu1'] }, ran: [7, 12],
+   h: 'El grupo 2 va en las ranuras <b>7 y 12</b>. Es <b>unión por polos</b> (del 1F al 2F): la bobina se mete <b>dada la vuelta</b>, para que la corriente la recorra al revés. Así el puente va de la <b>ranura 6 a la 12</b>, por fuera de las cabezas. Comprueba que llega justo: ni tirante ni con un bucle grande.',
+   taller: 'Si el puente queda corto, no estires el hilo: saca la bobina y mira si la has girado bien. Por eso se mide antes.' },
+ { t: 'Grupos 3 y 4', st: { bob: ['U3', 'U4'], pu: ['Uu2', 'Uu3'] }, ran: [13, 18, 19, 24],
+   h: 'El grupo 3 va <b>derecho</b> en las ranuras 13 y 18 (puente del 2P al 3P: de la <b>7 a la 13</b>). El grupo 4, <b>dado la vuelta</b> otra vez, en la 19 y la 24 (puente del 3F al 4F: de la <b>18 a la 24</b>). Mira cómo el puente de la 7 a la 13 <b>cruza por fuera</b> del de la 6 a la 12. El último extremo, en la ranura 19, es <b>U2</b>. La fase U está entera y sin una sola soldadura.',
+   taller: 'Ahora pon el separador de fases sobre las cabezas de U, antes de empezar con V.' },
+ { t: 'La fase V', st: { sep: 1, bob: ['V1', 'V2', 'V3', 'V4'], pu: ['Vu1', 'Vu2', 'Vu3'] }, ran: [9],
+   h: 'Sobre las cabezas de U va el <b>separador de fases</b> (papel). La fase V se hace igual: sus 4 bobinas seguidas en el molde, con los mismos puentes, y se mete empezando en la <b>ranura 9</b> (V1). Grupos en 9-14, 15-20, 21-2 y 3-8; el 2 y el 4, dados la vuelta. Sus cabezas van <b>por encima</b> de las de U, y sus puentes, por fuera de los de U.',
+   taller: 'Mide otra vez los puentes de V en el estator antes de bobinar: el camino es distinto aunque el salto sea igual.' },
+ { t: 'La fase W', st: { sep: 2, bob: ['W1', 'W2', 'W3', 'W4'], pu: ['Wu1', 'Wu2', 'Wu3'] }, ran: [17],
+   h: 'Otro <b>separador</b> sobre V y, por último, la fase W, empezando en la <b>ranura 17</b> (W1): grupos en 17-22, 23-4, 5-10 y 11-16. Sus cabezas quedan arriba del todo, y sus puentes, los más de fuera. Las <b>24 ranuras</b> están llenas y cerradas.',
+   taller: 'Los puentes de W cruzan por encima de la ranura 1: sujétalos con cuidado para que no rocen la chapa.' },
+ { t: 'Salidas y cinta de carrocero', st: { caja: 1 },
+   h: 'Solo quedan <b>dos extremos por fase</b>: U1 y U2, V1 y V2, W1 y W2. Llegan a la <b>caja de bornes</b> (borne = tornillo) con el mismo hilo, metido en <b>macarrón</b>. Se quita el esmalte de la punta y se pone un terminal, también sin soldar. Arriba U1 V1 W1; abajo W2 U2 V2.',
+   taller: 'Etiqueta cada extremo con un trozo de <b>cinta de carrocero</b>: U1, U2, V1, V2, W1 y W2. Escríbelo antes de llevarlo a la caja: dentro del motor, todos los hilos parecen iguales.' },
+ { t: 'Atamos y comprobamos', st: { cordon: 1 },
+   h: 'Se <b>atan las cabezas y los puentes</b> con cordón y se les da forma sin tapar el hueco del rotor. Con el polímetro: cada fase con continuidad (U1-U2, V1-V2, W1-W2) y <b>sin paso</b> entre fases ni a la chapa. Por último, el barniz.',
+   taller: 'Si el polímetro no pita entre U1 y U2, el hilo se ha roto dentro: sin soldaduras, la avería solo puede estar en el hilo.' },
+];
+// el estado de cada paso, acumulado
+let acu = { bob: [], pu: [], sep: 0 };
+PASOS.forEach((p) => {
+  const s = p.st;
+  acu = Object.assign({}, acu, { cordel: 0, molde: 0, nb: s.bob || [], np: s.pu || [] }, s, { bob: acu.bob.concat(s.bob || []), pu: acu.pu.concat(s.pu || []) });
+  if (s.bob) acu.cunas = 1;
+  p.E = acu;
+});
+
+// ---------- el mundo (mm): X a la derecha, Y hacia el fondo (el eje del estator), Z arriba. La cara de delante, en y = 0.
+const RE = 124, RI = 55, LP = 70, RFON = 76;     // radio de fuera, del hueco, largo del paquete, fondo de ranura
+const phi = (n) => (n - 1) * 2 * Math.PI / K;      // la ranura 1 arriba y los números en el sentido del reloj, vistos de frente
+const P = (r, f, y, w = 0) => [r * Math.sin(f) + w * Math.cos(f), y, r * Math.cos(f) - w * Math.sin(f)];
+const PR = (n, r, y, w) => P(r, phi(n), y, w);
+const VISTA = { iso: [-26, 24], frente: [0, 0] };
+let tv = 0, tMeta = 0, paso = 0, an = 1, last = 0, vivo = false;
+const ESQ = [[-RE, -30, -RE], [RE, -30, RE], [-RE, LP + 20, RE + 30], [RE, LP + 20, -RE], [-RE, -30, RE + 30], [RE, -30, RE + 30], [-RE - 22, -30, 0], [RE + 22, -30, 0]];
+const letra = () => Math.min(2.2, Math.max(1, 690 / (svg.getBoundingClientRect().width || 690)));
+
+// el contorno del hueco con las 24 ranuras (boca estrecha, ranura ancha hasta el fondo)
+function contornoHueco() {
+  const c = [], dw = (2 * Math.PI) / K;
+  for (let n = 1; n <= K; n++) {
+    const f = phi(n);
+    for (const [r, w] of [[RI, -1.8], [RI + 2.5, -3.4], [RFON, -3.4], [RFON, 3.4], [RI + 2.5, 3.4], [RI, 1.8]]) { const p = P(r, f, 0, w); c.push([p[0], p[2]]); }
+    for (let j = 1; j <= 3; j++) { const p = P(RI, f + dw * j / 4, 0); c.push([p[0], p[2]]); }
+  }
+  return c;
+}
+const HUECO = contornoHueco(), FUERA = Array.from({ length: 96 }, (_, i) => { const f = i * 2 * Math.PI / 96; return [RE * Math.sin(f), RE * Math.cos(f)]; });
+const ranura = (n, y, ri, rf, w) => [PR(n, ri, y, -w), PR(n, rf, y, -w), PR(n, rf, y, w), PR(n, ri, y, w)];
+
+// un hilo grueso (tubo): borde oscuro y color
+const tubo = (C, pts, g, col, extra) => { const d = camino(C, pts); return '<path class="tb0" style="stroke-width:' + ((g + 1) * C.K).toFixed(1) + '" d="' + d + '"/><path class="tb" style="stroke:' + col + ';stroke-width:' + (g * C.K).toFixed(1) + '"' + (extra || '') + ' d="' + d + '"/>'; };
+const halo = (C, pts, g) => '<path class="halo" style="stroke-width:' + ((g + 5) * C.K).toFixed(1) + '" d="' + camino(C, pts) + '"/>';
+// la cabeza de una bobina, de la ranura a a la b, delante (lado −1) o detrás (lado +1); cada fase en su piso
+function cabeza(B, lado, dy) {
+  const lv = nivel(B.f), hy = 7 + lv * 6, rb = 66 + lv * 5, y0 = lado < 0 ? 0 : LP, pts = [];
+  const fa = phi(B.a), fb = phi(B.b);
+  pts.push(P(66, fa, y0 + lado * 0.5 + dy));
+  for (let i = 0; i <= 16; i++) {
+    const t = i / 16, s = Math.pow(Math.sin(Math.PI * t), 0.5);
+    pts.push(P(66 + (rb - 66) * s, fa + (fb - fa) * t, y0 + lado * (2 + (hy - 2) * s) + dy));
+  }
+  pts.push(P(66, fb, y0 + lado * 0.5 + dy));
+  return pts;
+}
+// un puente: de la ranura de a la ranura a, por fuera de las cabezas, encima de la chapa; cada uno a su radio
+const rPuente = (u) => 82 + (nivel(u.f) * 3 + u.j) * 4;
+function puente(u, dy) {
+  const r = rPuente(u), y = -1.2 - nivel(u.f) * 0.4 + dy, fa = phi(u.de), fb = phi(u.a), pts = [P(66, fa, -2 + dy), P(RFON + 1, fa, y)];
+  for (let i = 0; i <= 18; i++) pts.push(P(r, fa + (fb - fa) * i / 18, y));
+  pts.push(P(RFON + 1, fb, y), P(66, fb, -2 + dy));
+  return pts;
+}
+// la salida de un extremo hasta su borne en la caja (arriba del estator)
+const CJ = { x0: -30, x1: 30, y0: 8, y1: 52, z0: RE - 6, z1: RE + 14 };
+const BORNES = { U1: [-18, 20], V1: [0, 20], W1: [18, 20], W2: [-18, 40], U2: [0, 40], V2: [18, 40] };
+function salida(nom) {
+  const s = SAL[nom], f = phi(s.k), fs = f > Math.PI ? f - 2 * Math.PI : f, r = RE + 3 + nivel(s.f) * 2.2 + (nom[1] === '2' ? 1.1 : 0), y = -3 - nivel(s.f), pts = [P(66, f, -2), P(RFON + 1, f, y), P(r, f, y)];
+  const n = Math.max(2, Math.ceil(Math.abs(fs) / 0.12));
+  for (let i = 1; i <= n; i++) pts.push(P(r, fs * (1 - i / n), y));
+  const b = BORNES[nom];
+  pts.push([b[0], y, r + 6], [b[0], b[1] - 9, CJ.z1 + 6], [b[0], b[1], CJ.z1 + 1.5]);
+  return pts;
+}
+
+function dibuja() {
+  const E = PASOS[paso].E, e = tv < 0.5 ? 2 * tv * tv : 1 - (-2 * tv + 2) ** 2 / 2, Lt = letra();
+  const C = ajusta(camara(VISTA.iso[0] * (1 - e), VISTA.iso[1] * (1 - e)), ESQ, W0, H0, 14);
+  const ea = an < 1 ? 1 - Math.pow(1 - an, 3) : 1, dyN = -36 * (1 - ea), opN = (0.25 + 0.75 * ea).toFixed(2);
+  const nueva = (id) => E.nb.includes(id) || E.np.includes(id);
+  const rot = (p, txt, cls, size, dy) => { const q = pr(C, p); return '<text class="' + cls + '" x="' + f1(q[0]) + '" y="' + f1(q[1] + (dy || 0)) + '" text-anchor="middle" style="font-size:' + size.toFixed(1) + 'px">' + txt + '</text>'; };
+  // detrás: las cabezas del otro lado (se ven por el hueco)
+  let atr = '';
+  E.bob.slice().sort((a, b) => nivel(BOB[a].f) - nivel(BOB[b].f)).forEach((id) => { const B = BOB[id]; atr += '<g' + (nueva(id) ? ' style="opacity:' + opN + '"' : '') + '>' + tubo(C, cabeza(B, 1, 0), 4.2, COL[B.f]) + '</g>'; });
+  $('gAtras').innerHTML = atr;
+  $('gNucleo').innerHTML = prisma(C, [FUERA, HUECO], 0, LP, 'hierro');
+  // la cara de delante: números a lápiz, papeles, hilo en las ranuras y cuñas
+  let cara = '';
+  const enRanura = {};
+  E.bob.forEach((id) => { const B = BOB[id]; enRanura[rr(B.a)] = B.f; enRanura[rr(B.b)] = B.f; });
+  for (let n = 1; n <= K; n++) {
+    if (enRanura[n]) cara += '<path class="seccion" style="fill:' + COL[enRanura[n]] + '" d="' + camino(C, ranura(n, -0.3, RI + 3.2, RFON - 0.8, 2.6), true) + '"/>';
+    if (E.papel) cara += '<path class="papel" style="stroke-width:' + (1.3 * C.K).toFixed(1) + '" d="' + camino(C, [PR(n, RI + 2.4, -1.5, -3.3), PR(n, RFON - 0.1, -1.5, -3.3), PR(n, RFON - 0.1, -1.5, 3.3), PR(n, RI + 2.4, -1.5, 3.3)]) + '"/>';
+    if (enRanura[n] && E.cunas) cara += '<path class="cuna" style="stroke-width:' + (1.9 * C.K).toFixed(1) + '" d="' + camino(C, [PR(n, RI + 2.6, -1.8, -3.2), PR(n, RI + 2.6, -1.8, 3.2)]) + '"/>';
+  }
+  if (E.num) for (let n = 1; n <= K; n += 3) cara += textoEn(C, PR(n, 80.5, -0.2, 3.2), [1, 0, 0], [0, 0, -1], String(n), 8, ' class="lapiz" text-anchor="middle"');
+  $('gCara').innerHTML = cara;
+  // delante: las cabezas, por pisos, con el separador entre piso y piso
+  let cab = '';
+  for (let lv = 0; lv < 3; lv++) {
+    E.bob.filter((id) => nivel(BOB[id].f) === lv).forEach((id) => { const B = BOB[id], nv = nueva(id), pts = cabeza(B, -1, nv ? dyN : 0); cab += '<g' + (nv ? ' style="opacity:' + opN + '"' : '') + '>' + (nv ? halo(C, pts, 4.4) : '') + tubo(C, pts, 4.4, COL[B.f]) + '</g>'; });
+    if (E.sep > lv) {
+      const y = -(7 + lv * 6) - 2.6, ring = (r) => Array.from({ length: 73 }, (_, i) => P(r, i * 2 * Math.PI / 72, y));
+      cab += '<path class="separa" fill-rule="evenodd" d="' + camino(C, ring(RFON + 3), true) + camino(C, ring(RI + 5).reverse(), true) + '"/>';
+    }
+  }
+  if (E.cordon) for (const r of [64, 70]) cab += '<path class="cordon" style="stroke-width:' + (1.2 * C.K).toFixed(1) + '" d="' + camino(C, Array.from({ length: 97 }, (_, i) => P(r + 3 * Math.sin(i * 1.5), i * 2 * Math.PI / 96, -21)), true) + '"/>';
+  $('gCab').innerHTML = cab;
+  // los puentes, por fuera de las cabezas, y el cordel del paso de medir
+  let pu = '';
+  E.pu.forEach((id) => { const u = PUEN[id], nv = nueva(id), pts = puente(u, nv ? dyN * 0.4 : 0); pu += '<g' + (nv ? ' style="opacity:' + opN + '"' : '') + '>' + (nv ? halo(C, pts, 2.2) : '') + tubo(C, pts, 2.2, COL[u.f]) + '</g>'; });
+  if (E.cordel) { const pts = puente(PUEN.Uu1, 0); pu += '<path class="cordel" style="stroke-width:' + (1.6 * C.K).toFixed(1) + '" d="' + camino(C, pts) + '"/>' + rot(P(rPuente(PUEN.Uu1) + 9, (phi(6) + phi(12)) / 2, -1), 'cordel', 'tcordel', 14 * Lt, 4); }
+  // rótulos de los puentes nuevos: «del 1F al 2F»
+  E.np.forEach((id) => { const u = PUEN[id]; pu += rot(P(rPuente(u) + 7.5, (phi(u.de) + phi(u.a)) / 2, -2), u.txt, 'tpuen', 12.5 * Math.min(Lt, 1.6), 4); });
+  $('gPuen').innerHTML = pu;
+  // la caja de bornes con las salidas y la cinta de carrocero
+  let cj = '';
+  if (E.caja) {
+    let sal = '';
+    Object.keys(SAL).forEach((nom) => { const pts = salida(nom); sal += '<path class="macarron" style="stroke-width:' + (4.6 * C.K).toFixed(1) + '" d="' + camino(C, pts.slice(1)) + '"/>' + tubo(C, pts, 1.8, COL[SAL[nom].f]); });
+    cj += caja(C, CJ.x0, CJ.x1, CJ.y0, CJ.y1, CJ.z0, CJ.z1, 'caja') + sal;
+    Object.keys(BORNES).forEach((nom) => { const b = BORNES[nom]; cj += '<path class="borne" d="' + camino(C, Array.from({ length: 13 }, (_, i) => [b[0] + 3.2 * Math.cos(i * Math.PI / 6), b[1] + 3.2 * Math.sin(i * Math.PI / 6), CJ.z1 + 0.2]), true) + '"/>'; });
+    Object.keys(SAL).forEach((nom) => { const s0 = SAL[nom], q = pr(C, P(RE + 13, phi(s0.k), -3)), s = (11 * Math.min(Lt, 1.6)); cj += '<g transform="translate(' + f1(q[0]) + ' ' + f1(q[1]) + ')"><rect class="cinta" x="' + f1(-s * 1.25) + '" y="' + f1(-s * 0.72) + '" width="' + f1(s * 2.5) + '" height="' + f1(s * 1.44) + '" rx="2"/><text class="tcinta" y="' + f1(s * 0.36) + '" text-anchor="middle" style="font-size:' + s.toFixed(1) + 'px">' + nom + '</text></g>'; });
+  }
+  $('gCaja').innerHTML = cj;
+  // los números de las ranuras de este paso, en el hueco
+  let r = '';
+  (PASOS[paso].ran || []).forEach((n) => { r += rot(PR(n, 44, -1), String(n), 'tran', 15 * Math.min(Lt, 1.6), 5); });
+  if (paso === 0) r += rot([0, -2, -RE - 10], '24 ranuras · el eje va hacia el fondo', 'tmuted', 13 * Math.min(Lt, 1.6), 4);
+  $('gRot').innerHTML = r;
+}
+
+// ---------- el recuadro de la derecha: la ranura cortada, la fase en un solo hilo o la caja de bornes
+function recuadro() {
+  const E = PASOS[paso].E;
+  let s = '', cap = '';
+  if (paso <= 3) {
+    // la ranura cortada (boca abajo)
+    s += '<rect x="60" y="8" width="180" height="134" rx="4" class="r-chapa"/><path class="r-hueco" d="M126 142 V132 H118 V28 Q118 20 126 20 H174 Q182 20 182 28 V132 H174 V142 Z"/>';
+    if (E.papel || paso >= 2) s += '<path class="r-papel" d="M121 126 V30 Q121 23 128 23 H172 Q179 23 179 30 V126"/>';
+    cap = E.papel ? 'Una ranura cortada: el <b>papel</b> la forra por dentro como una U.' : 'Una ranura cortada: la <b>boca</b> mira hacia el hueco del rotor.';
+  } else if (paso <= 9) {
+    // la fase en un solo hilo: las 4 bobinas seguidas, con los puentes (la de la fase que se está poniendo)
+    const f = paso <= 7 ? 'U' : paso === 8 ? 'V' : 'W', col = COL[f];
+    const puestas = E.bob.filter((id) => id[0] === f && !E.nb.includes(id)), ahora = E.nb.filter((id) => id[0] === f);
+    s += '<path class="r-hilo" style="stroke:' + col + '" d="M8 30 H22 M58 30 C62 52 70 52 76 30 M112 30 C116 52 124 52 130 30 M166 30 C170 52 178 52 184 30 M220 30 H292"/>';
+    for (let g = 1; g <= 4; g++) {
+      const x = 22 + (g - 1) * 54, id = f + g, ya = puestas.includes(id), nu = ahora.includes(id);
+      s += '<rect x="' + x + '" y="62" width="36" height="66" rx="10" class="r-bob' + (ya ? ' ya' : '') + (nu ? ' nu' : '') + '" style="stroke:' + col + '"/>';
+      s += '<path class="r-hilo" style="stroke:' + col + '" d="M' + (x + 4) + ' 30 V64 M' + (x + 32) + ' 30 V64"/>';
+      s += '<text x="' + (x + 18) + '" y="100" text-anchor="middle" class="r-txt">' + g + '</text>';
+      if (g % 2 === 0) s += '<text x="' + (x + 18) + '" y="145" text-anchor="middle" class="r-peq">vuelta</text>';
+      if (ya) s += '<text x="' + (x + 18) + '" y="120" text-anchor="middle" class="r-ok">✓</text>';
+    }
+    s += '<text x="10" y="22" class="r-txt" style="fill:' + col + '">' + f + '1</text><text x="290" y="22" text-anchor="end" class="r-txt" style="fill:' + col + '">' + f + '2</text>';
+    cap = 'La fase ' + f + ' en <b>un solo hilo</b>: 4 bobinas de 50 vueltas y los <b>puentes</b> entre ellas. La 2 y la 4 se meten dadas la vuelta.';
+  } else {
+    // la caja de bornes de frente: arriba U1 V1 W1, abajo W2 U2 V2
+    s += '<rect x="40" y="14" width="220" height="124" rx="8" class="r-caja"/>';
+    [['U1', 0, 0], ['V1', 1, 0], ['W1', 2, 0], ['W2', 0, 1], ['U2', 1, 1], ['V2', 2, 1]].forEach(([n, i, j]) => {
+      const x = 90 + i * 60, y = 50 + j * 52, col = COL[n[0]];
+      s += '<circle cx="' + x + '" cy="' + y + '" r="9" class="r-borne"/><rect x="' + (x - 17) + '" y="' + (y + 12) + '" width="34" height="17" rx="2" class="cinta"/><text x="' + x + '" y="' + (y + 25) + '" text-anchor="middle" class="tcinta" style="font-size:13px">' + n + '</text><path d="M' + x + ' ' + (y - 9) + ' v-8" style="stroke:' + col + ';stroke-width:3"/>';
+    });
+    cap = 'La caja de bornes: arriba <b>U1 V1 W1</b> y abajo <b>W2 U2 V2</b>, cada extremo con su <b>cinta de carrocero</b>.';
+  }
+  if (paso >= 5 && paso <= 3) s += '';
+  $('ins').innerHTML = s;
+  $('insCap').innerHTML = cap;
+}
+
+function texts() {
+  const p = PASOS[paso];
+  $('exp').innerHTML = '<p><b>Paso ' + (paso + 1) + '. ' + p.t + '.</b> ' + p.h + '</p>';
+  $('taller').innerHTML = '<p>' + p.taller + '</p>';
+  $('pTit').textContent = 'Paso ' + (paso + 1) + ' de ' + PASOS.length;
+  $('bAnt').disabled = paso === 0;
+  $('bSig').innerHTML = (paso === PASOS.length - 1 ? 'Volver a empezar' : 'Paso siguiente') + '<span class="small">tecla Espacio</span>';
+  document.querySelectorAll('#lPasos button').forEach((b, i) => { b.setAttribute('aria-current', i === paso ? 'step' : 'false'); b.classList.toggle('hecho', i < paso); });
+  readout.textContent = 'Paso ' + (paso + 1) + ' de ' + PASOS.length;
+  recuadro();
+}
+function ir(n) {
+  const antes = paso;
+  paso = (n + PASOS.length) % PASOS.length;
+  an = (paso === antes + 1 && !still.matches) ? 0 : 1;
+  texts(); arranca();
+}
+function frame(now) {
+  const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60; last = now;
+  if (an < 1) an = Math.min(1, an + dt / 0.9);
+  if (tv !== tMeta) tv = still.matches ? tMeta : tMeta > tv ? Math.min(tMeta, tv + dt / 0.9) : Math.max(tMeta, tv - dt / 0.9);
+  dibuja();
+  if (an < 1 || tv !== tMeta) requestAnimationFrame(frame); else { vivo = false; last = 0; }
+}
+// solo se mueve cuando se pasa de paso o se cambia la vista: al abrirse, quieta
+function arranca() { if (!vivo) { vivo = true; requestAnimationFrame(frame); } }
+const sigue = () => ir(paso + 1);
+$('bSig').onclick = sigue;
+$('bAnt').onclick = () => ir(paso - 1);
+document.querySelectorAll('#lPasos button').forEach((b, i) => { b.onclick = () => ir(i); });
+document.querySelectorAll('#sV button').forEach((x) => x.addEventListener('click', () => { tMeta = x.dataset.v === 'frente' ? 1 : 0; document.querySelectorAll('#sV button').forEach((y) => y.setAttribute('aria-pressed', String(y === x))); arranca(); }));
+stage.addEventListener('click', sigue);
+stage.addEventListener('keydown', (ev) => { if (ev.key === ' ' || ev.key === 'Enter') { ev.preventDefault(); sigue(); } });
+document.addEventListener('keydown', (ev) => { const x = ev.target; if (ev.key === ' ' && x.tagName !== 'BUTTON' && x.tagName !== 'INPUT' && x !== stage) { ev.preventDefault(); sigue(); } });
+const pinta = () => { cajaIso.setAttribute('data-theme', window.temaActual() === 'dark' ? 'dark' : 'light'); };
+document.addEventListener('tema', pinta);
+window.addEventListener('resize', () => { arranca(); });
+pinta();
+window.__iso = { ir, get paso() { return paso; }, frente: (v) => document.querySelector('#sV [data-v="' + (v ? 'frente' : 'iso') + '"]').click() };
+texts(); dibuja();
+</script>
+</body>
+</html>
