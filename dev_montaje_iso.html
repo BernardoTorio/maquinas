@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>T4.18 Montar el estator (animación isométrica)</title>
+<title>T4.18 3D Montar el estator en perspectiva</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
@@ -97,6 +97,10 @@ svg text{font-family:"Atkinson Hyperlegible",Verdana,Arial,sans-serif}
 @media (max-width:620px){.crumbs{display:none}.theme,.themebtn{margin-left:auto}
   .tnav>a{padding:0 9px}.tnav .where{font-size:.86rem}
   .tnav .steps a.seen{position:relative}.tnav .steps a.seen::after{position:absolute;top:1px;right:3px;margin:0;font-size:.62em}}
+.tnav .steps a.connom{flex:1 1 0;flex-direction:column;gap:1px;padding:6px 8px;white-space:normal;text-align:center;line-height:1.15;position:relative}
+.tnav .steps a.connom .nom{font-weight:400;font-size:.86rem}
+.tnav .steps a.connom.seen::after{position:absolute;top:3px;right:6px;margin:0}
+@media (max-width:620px){.tnav .steps a.connom{flex:1 1 40%}}
 /* --- fin de la tira del tema --- */
 /* --- barra de arriba: volver, dónde estás y modo claro/oscuro (como en Automatismos) --- */
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:4px 0 10px;border-bottom:1px solid var(--line)}
@@ -283,7 +287,7 @@ svg text{font-family:"Atkinson Hyperlegible",Verdana,Arial,sans-serif}
 .r-papel{fill:none;stroke:var(--papel);stroke-width:5px}
 .r-hilo{fill:none;stroke-width:3px;stroke-linecap:round}
 .r-bob{fill:none;stroke-width:7px;opacity:.9}.r-bob.ya{opacity:.35}.r-bob.nu{stroke-width:9px}
-.r-txt{fill:var(--ink);font-weight:700;font-size:15px}.r-peq{fill:var(--muted);font-size:12px}.r-ok{fill:var(--ok,#3F8F2A);font-weight:700;font-size:16px}
+.r-txt{fill:var(--ink);font-weight:700;font-size:19px}.r-ran{fill:var(--ink);font-weight:700;font-size:18px;paint-order:stroke;stroke:var(--card);stroke-width:3px}.r-peq{fill:var(--muted);font-size:15px}.r-ok{fill:var(--ok,#3F8F2A);font-weight:700;font-size:18px}
 .r-caja{fill:hsl(210 10% 80%);stroke:var(--line)}.r-borne{fill:#c9a13b;stroke:#5a4410}
 .pasos{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px;counter-reset:p}
 .pasos button{font:inherit;font-size:.9rem;width:100%;text-align:left;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;counter-increment:p}
@@ -293,17 +297,18 @@ svg text{font-family:"Atkinson Hyperlegible",Verdana,Arial,sans-serif}
 .ctrl button:disabled{opacity:.4;cursor:default}
 .box.taller{border-left:6px solid #E08A1E;background:rgba(224,138,30,.10)}
 #pTit{margin:0 0 8px;font-weight:700}
+@media (max-width:860px){.izq>.panel.grupos{order:1}}
 </style>
 </head>
 <body>
 <main>
-  <header class="topbar"><div class="tb-left"><a class="tbback" href="index.html#animaciones" title="Volver al índice (tecla Esc)">← Volver al índice</a><nav class="crumbs" aria-label="Dónde estás"><span class="in"><a href="index.html">Máquinas Eléctricas</a><span class="sep">›</span><a href="index.html#animaciones">Animaciones</a><span class="sep">›</span><a href="index.html#animaciones">Tema 4</a><span class="sep">›</span><b>T4.18 Montar el estator (isométrica)</b></span></nav></div><button id="themeBtn" class="themebtn" type="button" aria-label="Cambiar modo claro u oscuro">🌙</button></header>
-
+  <header class="topbar"><div class="tb-left"><a class="tbback" href="index.html#animaciones" title="Volver al índice (tecla Esc)">← Volver al índice</a><nav class="crumbs" aria-label="Dónde estás"><span class="in"><a href="index.html">Máquinas Eléctricas</a><span class="sep">›</span><a href="index.html#animaciones">Animaciones</a><span class="sep">›</span><a href="index.html#animaciones">Tema 4</a><span class="sep">›</span><b>T4.18 3D Montar el estator en perspectiva</b></span></nav></div><button id="themeBtn" class="themebtn" type="button" aria-label="Cambiar modo claro u oscuro">🌙</button></header>
+  <nav class="tnav" aria-label="Animaciones del Tema 4"><a class="tarr" href="dev_montaje.html" aria-label="Anterior: Del esquema al estator">‹ T4.18 2D</a><span class="where">Tema 4 · 6 de 6</span><a class="tarr" href="index.html#animaciones" aria-label="Volver a las animaciones">Fin ›</a><div class="steps"><a href="dev_calculos.html" class="connom" title="Las cuentas del devanado"><span>T4.4 a 4.17</span><span class="nom">Las cuentas del devanado</span></a><a href="dev_imb1_bobinas.html" class="connom" title="Devanados imbricados de simple capa"><span>T4.11 y 4.12</span><span class="nom">Devanados imbricados de simple capa</span></a><a href="dev_imb2_bobinas.html" class="connom" title="Devanados imbricados de doble capa"><span>T4.13</span><span class="nom">Devanados imbricados de doble capa</span></a><a href="dev_conc_grupos.html" class="connom" title="Devanados concéntricos"><span>T4.14 a 4.16</span><span class="nom">Devanados concéntricos</span></a><a href="dev_montaje.html" class="connom" title="Del esquema al estator"><span>T4.18 2D</span><span class="nom">Del esquema al estator</span></a><a href="dev_montaje_iso.html" class="connom cur" aria-current="page" title="Montar el estator en perspectiva"><span>T4.18 3D</span><span class="nom">Montar el estator en perspectiva</span></a></div></nav>
   <header class="top"><small>Máquinas Eléctricas 2MB · Tema 4 · Punto 4.18 · Práctica 2</small><h1>Montar el estator: las bobinas en las ranuras</h1><p class="sub">El devanado de 24 ranuras y 4 polos, del tirón y sin soldar: cada fase en un solo hilo, con los puentes medidos antes.</p></header>
   <div class="grid">
     <div class="izq">
-      <div class="stage"><div class="iso" data-theme="light"><figure class="iso-figure"><div class="iso-plate"><div class="iso-plate-corners" aria-hidden="true"><span class="iso-plate-corner" data-corner="fig">T4.18</span><span class="iso-plate-corner" data-corner="title">Montar el estator: 24 ranuras sin soldar</span><span class="iso-plate-corner" data-corner="hint">Toca el dibujo: paso siguiente</span><span class="iso-plate-corner" data-corner="readout" data-readout></span></div><div class="iso-stage" tabindex="0" role="button" aria-label="Estator: pulsa Espacio o Intro para ir al paso siguiente"><svg xmlns="http://www.w3.org/2000/svg" class="iso-svg" viewBox="0 0 680 600" role="img" aria-label="El estator de 24 ranuras en perspectiva. Paso a paso se numeran las ranuras, se ponen los papeles, se meten las bobinas de cada fase con sus puentes y se llevan las salidas a la caja de bornes."><g id="gAtras"></g><g id="gNucleo"></g><g id="gCara"></g><g id="gCab"></g><g id="gPuen"></g><g id="gCaja"></g><g id="gRot"></g></svg></div></div></figure></div></div>
-      <div class="panel"><h2>Los colores</h2><ul class="lista"><li><i style="background:hsl(214 12% 64%)"></i>Chapa del estator</li><li><i style="background:#E8C860"></i>Papel aislante, cuñas y separadores</li><li><i style="background:#D9362E"></i>Fase U</li><li><i style="background:#2E75B6"></i>Fase V</li><li><i style="background:#3F8F2A"></i>Fase W</li><li><i style="background:#F1E3B8"></i>Cinta de carrocero</li></ul><p class="nota">Delante, las cabezas de las bobinas: U pegada a la chapa, V en medio y W arriba. Por fuera de ellas, encima de la chapa, los puentes de cada fase.</p></div>
+      <div class="stage"><div class="iso" data-theme="light"><figure class="iso-figure"><div class="iso-plate"><div class="iso-plate-corners" aria-hidden="true"><span class="iso-plate-corner" data-corner="fig">T4.18 3D</span><span class="iso-plate-corner" data-corner="title">Montar el estator: 24 ranuras sin soldar</span><span class="iso-plate-corner" data-corner="hint">Toca el dibujo: paso siguiente</span><span class="iso-plate-corner" data-corner="readout" data-readout></span></div><div class="iso-stage" tabindex="0" role="button" aria-label="Estator: pulsa Espacio o Intro para ir al paso siguiente"><svg xmlns="http://www.w3.org/2000/svg" class="iso-svg" viewBox="0 0 680 600" role="img" aria-label="El estator de 24 ranuras en perspectiva. Paso a paso se numeran las ranuras, se ponen los papeles, se meten las bobinas de cada fase con sus puentes y se llevan las salidas a la caja de bornes."><g id="gAtras"></g><g id="gNucleo"></g><g id="gCara"></g><g id="gCab"></g><g id="gPuen"></g><g id="gCaja"></g><g id="gRot"></g></svg></div></div></figure></div></div>
+      <div class="panel grupos"><div class="inset"><svg id="ins" viewBox="0 0 560 176" aria-hidden="true"></svg><p class="cap" id="insCap"></p></div></div>
     </div>
     <aside class="side">
       <div class="panel">
@@ -313,7 +318,7 @@ svg text{font-family:"Atkinson Hyperlegible",Verdana,Arial,sans-serif}
   <div class="seg" id="sV" role="group" aria-label="Cómo lo miras"><button type="button" data-v="iso" aria-pressed="true">En perspectiva</button><button type="button" data-v="frente" aria-pressed="false">De frente</button></div>
   <ol class="pasos" id="lPasos"><li><button type="button">El estator, vacío</button></li><li><button type="button">Numeramos las ranuras</button></li><li><button type="button">Papel en todas las ranuras</button></li><li><button type="button">Medimos los puentes</button></li><li><button type="button">La fase U entera en el molde</button></li><li><button type="button">Grupo 1: ranuras 1 y 6</button></li><li><button type="button">Grupo 2, dado la vuelta</button></li><li><button type="button">Grupos 3 y 4</button></li><li><button type="button">La fase V</button></li><li><button type="button">La fase W</button></li><li><button type="button">Salidas y cinta de carrocero</button></li><li><button type="button">Atamos y comprobamos</button></li></ol>
 </div>
-<div class="panel"><div class="inset"><svg id="ins" viewBox="0 0 300 150" aria-hidden="true"></svg><p class="cap" id="insCap"></p></div></div>
+      <div class="panel"><h2>Los colores</h2><ul class="lista"><li><i style="background:hsl(214 12% 64%)"></i>Chapa del estator</li><li><i style="background:#E8C860"></i>Papel aislante, cuñas y separadores</li><li><i style="background:#D9362E"></i>Fase U</li><li><i style="background:#2E75B6"></i>Fase V</li><li><i style="background:#3F8F2A"></i>Fase W</li><li><i style="background:#F1E3B8"></i>Cinta de carrocero</li></ul><p class="nota">Delante, las cabezas de las bobinas: U pegada a la chapa, V en medio y W arriba. Por fuera de ellas, encima de la chapa, los puentes de cada fase.</p></div>
     </aside>
   </div>
   <div class="boxes">
@@ -321,7 +326,7 @@ svg text{font-family:"Atkinson Hyperlegible",Verdana,Arial,sans-serif}
     <div class="box pqs"><h2>Para qué sirve</h2><p>Para pasar <b>del esquema de la plantilla al estator de verdad</b>: en qué orden se pone cada cosa, por qué ranuras entra cada grupo y por dónde van los <b>puentes</b> de una fase hecha del tirón, sin soldar. Si los puentes no se miden antes, al meter la bobina siguiente el hilo no llega o sobra.</p></div><div class="box taller"><h2>En el taller</h2><div id="taller"></div></div>
   </div>
   <p class="foot">Es el mismo devanado que el ejemplo de 24 ranuras de «T4.18 Del esquema al estator», visto en perspectiva. Cada bobina son 50 vueltas: en el dibujo, un solo hilo grueso. Toca el dibujo para ir al paso siguiente. Teclado: <kbd>Espacio</kbd> paso siguiente, <kbd>Esc</kbd> vuelve al índice.</p>
-  <a class="nextbig" href="index.html#animaciones">Volver a las animaciones →</a>
+  <a class="nextbig" href="index.html#animaciones">Has llegado al final del Tema 4 · Volver a las animaciones →</a>
 </main>
 <script>(function(){var b=document.getElementById('themeBtn'),r=document.documentElement;
  function cur(){var t=r.getAttribute('data-theme');if(t==='light'||t==='dark')return t;return (window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}
@@ -595,35 +600,45 @@ function recuadro() {
   let s = '', cap = '';
   if (paso <= 3) {
     // la ranura cortada (boca abajo)
-    s += '<rect x="60" y="8" width="180" height="134" rx="4" class="r-chapa"/><path class="r-hueco" d="M126 142 V132 H118 V28 Q118 20 126 20 H174 Q182 20 182 28 V132 H174 V142 Z"/>';
+    s += '<g transform="translate(130 12)"><rect x="60" y="8" width="180" height="134" rx="4" class="r-chapa"/><path class="r-hueco" d="M126 142 V132 H118 V28 Q118 20 126 20 H174 Q182 20 182 28 V132 H174 V142 Z"/>';
     if (E.papel || paso >= 2) s += '<path class="r-papel" d="M121 126 V30 Q121 23 128 23 H172 Q179 23 179 30 V126"/>';
+    s += '</g>';
     cap = E.papel ? 'Una ranura cortada: el <b>papel</b> la forra por dentro como una U.' : 'Una ranura cortada: la <b>boca</b> mira hacia el hueco del rotor.';
   } else if (paso <= 9) {
     // la fase en un solo hilo: las 4 bobinas seguidas, con los puentes (la de la fase que se está poniendo)
     const f = paso <= 7 ? 'U' : paso === 8 ? 'V' : 'W', col = COL[f];
     const puestas = E.bob.filter((id) => id[0] === f && !E.nb.includes(id)), ahora = E.nb.filter((id) => id[0] === f);
-    s += '<path class="r-hilo" style="stroke:' + col + '" d="M8 30 H22 M58 30 C62 52 70 52 76 30 M112 30 C116 52 124 52 130 30 M166 30 C170 52 178 52 184 30 M220 30 H292"/>';
+    // cada bobina con el número de ranura de cada lado: la 1 y la 3 derechas (P a la izquierda), la 2 y la 4 dadas la vuelta (F a la izquierda)
+    const X = (g) => 30 + (g - 1) * 130, WB = 80;
+    // dibujadas como entran en el estator: las cabezas arriba y los extremos (U1, U2 y los puentes) hacia abajo
+    const YH = 140;
+    let hilo = 'M4 ' + YH + ' H' + (X(1) + 8);
+    for (let g = 1; g < 4; g++) hilo += ' M' + (X(g) + WB - 8) + ' ' + YH + ' C' + (X(g) + WB + 4) + ' 170 ' + (X(g + 1) - 4) + ' 170 ' + (X(g + 1) + 8) + ' ' + YH;
+    hilo += ' M' + (X(4) + WB - 8) + ' ' + YH + ' H556';
+    s += '<path class="r-hilo" style="stroke:' + col + '" d="' + hilo + '"/>';
     for (let g = 1; g <= 4; g++) {
-      const x = 22 + (g - 1) * 54, id = f + g, ya = puestas.includes(id), nu = ahora.includes(id);
-      s += '<rect x="' + x + '" y="62" width="36" height="66" rx="10" class="r-bob' + (ya ? ' ya' : '') + (nu ? ' nu' : '') + '" style="stroke:' + col + '"/>';
-      s += '<path class="r-hilo" style="stroke:' + col + '" d="M' + (x + 4) + ' 30 V64 M' + (x + 32) + ' 30 V64"/>';
-      s += '<text x="' + (x + 18) + '" y="100" text-anchor="middle" class="r-txt">' + g + '</text>';
-      if (g % 2 === 0) s += '<text x="' + (x + 18) + '" y="145" text-anchor="middle" class="r-peq">vuelta</text>';
-      if (ya) s += '<text x="' + (x + 18) + '" y="120" text-anchor="middle" class="r-ok">✓</text>';
+      const x = X(g), id = f + g, B = BOB[id], ya = puestas.includes(id), nu = ahora.includes(id);
+      const izq = g % 2 ? rr(B.a) : rr(B.b), der = g % 2 ? rr(B.b) : rr(B.a);
+      s += '<rect x="' + x + '" y="8" width="' + WB + '" height="78" rx="12" class="r-bob' + (ya ? ' ya' : '') + (nu ? ' nu' : '') + '" style="stroke:' + col + '"/>';
+      s += '<path class="r-hilo" style="stroke:' + col + '" d="M' + (x + 8) + ' 84 V' + YH + ' M' + (x + WB - 8) + ' 84 V' + YH + '"/>';
+      s += '<text x="' + (x + 2) + '" y="120" text-anchor="end" class="r-ran">' + izq + '</text><text x="' + (x + WB - 2) + '" y="120" class="r-ran">' + der + '</text>';
+      s += '<text x="' + (x + WB / 2) + '" y="56" text-anchor="middle" class="r-txt">' + g + '</text>';
+      if (g % 2 === 0) s += '<text x="' + (x + WB / 2) + '" y="76" text-anchor="middle" class="r-peq">vuelta</text>';
+      if (ya) s += '<text x="' + (x + WB / 2) + '" y="34" text-anchor="middle" class="r-ok">✓</text>';
     }
-    s += '<text x="10" y="22" class="r-txt" style="fill:' + col + '">' + f + '1</text><text x="290" y="22" text-anchor="end" class="r-txt" style="fill:' + col + '">' + f + '2</text>';
-    cap = 'La fase ' + f + ' en <b>un solo hilo</b>: 4 bobinas de 50 vueltas y los <b>puentes</b> entre ellas. La 2 y la 4 se meten dadas la vuelta.';
+    s += '<text x="6" y="166" class="r-txt" style="fill:' + col + '">' + f + '1</text><text x="554" y="166" text-anchor="end" class="r-txt" style="fill:' + col + '">' + f + '2</text>';
+    cap = 'La fase ' + f + ' en <b>un solo hilo</b>: 4 bobinas de 50 vueltas y los <b>puentes</b> entre ellas. Junto a cada lado, la <b>ranura</b> donde se mete; los extremos, hacia abajo, como entran en el estator. La 2 y la 4, dadas la vuelta.';
   } else {
     // la caja de bornes de frente: arriba U1 V1 W1, abajo W2 U2 V2
-    s += '<rect x="40" y="14" width="220" height="124" rx="8" class="r-caja"/>';
+    s += '<g transform="translate(130 12)"><rect x="40" y="14" width="220" height="124" rx="8" class="r-caja"/>';
     [['U1', 0, 0], ['V1', 1, 0], ['W1', 2, 0], ['W2', 0, 1], ['U2', 1, 1], ['V2', 2, 1]].forEach(([n, i, j]) => {
       const x = 90 + i * 60, y = 50 + j * 52, col = COL[n[0]];
       s += '<circle cx="' + x + '" cy="' + y + '" r="9" class="r-borne"/><rect x="' + (x - 17) + '" y="' + (y + 12) + '" width="34" height="17" rx="2" class="cinta"/><text x="' + x + '" y="' + (y + 25) + '" text-anchor="middle" class="tcinta" style="font-size:13px">' + n + '</text><path d="M' + x + ' ' + (y - 9) + ' v-8" style="stroke:' + col + ';stroke-width:3"/>';
     });
+    s += '</g>';
     cap = 'La caja de bornes: arriba <b>U1 V1 W1</b> y abajo <b>W2 U2 V2</b>, cada extremo con su <b>cinta de carrocero</b>.';
   }
-  if (paso >= 5 && paso <= 3) s += '';
-  $('ins').innerHTML = s;
+    $('ins').innerHTML = s;
   $('insCap').innerHTML = cap;
 }
 
