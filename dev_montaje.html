@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Del esquema al estator: colocar las bobinas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<script>(function(){try{var t=localStorage.getItem('maq-tema');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<style>
+:root{--bg:#EEF1F4;--ink:#1a1a1a;--muted:#56606b;--card:#fff;--line:#cfd6de;--acc:#1F4E79;--field:#2E75B6;--cu:#C87533;--cur:#D9362E;--gray:#8a939c;--force:#3F8F2A;--ph1:#D9362E;--ph2:#2E75B6;--ph3:#3F8F2A;--steel:#9aa5b1;--steel2:#c3cbd3;--warn:#C00000;--ok:#3F8F2A;--grid:#e3e8ee;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15191e;--ink:#eef1f4;--muted:#a9b3bd;--card:#1f252c;--line:#36404b;--acc:#8EC1F0;--field:#6FAEE8;--force:#7BC45A;--ph1:#F06A5F;--ph2:#6FAEE8;--ph3:#7BC45A;--steel:#5d6874;--steel2:#3e4852;--warn:#FF7B72;--ok:#7BC45A;--grid:#2a323b}}
+:root[data-theme="dark"]{--bg:#15191e;--ink:#eef1f4;--muted:#a9b3bd;--card:#1f252c;--line:#36404b;--acc:#8EC1F0;--field:#6FAEE8;--force:#7BC45A;--ph1:#F06A5F;--ph2:#6FAEE8;--ph3:#7BC45A;--steel:#5d6874;--steel2:#3e4852;--warn:#FF7B72;--ok:#7BC45A;--grid:#2a323b}
+*,*::before,*::after{box-sizing:inherit}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",Verdana,Arial,sans-serif;font-size:18px;line-height:1.45}
+main{max-width:1180px;margin:0 auto;padding:16px 16px 36px}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid var(--acc);color:var(--acc);background:var(--card);font-weight:700;font-size:.95rem;text-decoration:none}
+.back:hover,.back:focus-visible{background:var(--acc);color:#fff;outline:none}
+.crumbs{font-size:.88rem;color:var(--muted);flex:1 1 auto}
+.crumbs a{color:var(--muted)} .crumbs b{color:var(--ink)}
+.theme{font:inherit;font-size:.9rem;font-weight:700;padding:7px 12px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.top{border-bottom:4px solid var(--acc);padding-bottom:8px;margin-bottom:16px}
+.top small{color:var(--muted);font-weight:700}
+h1{margin:2px 0 4px;font-size:clamp(1.5rem,3.6vw,2.2rem);line-height:1.15;color:var(--acc)}
+.sub{margin:0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.stage,.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+.stage svg{display:block;width:100%;height:auto;touch-action:manipulation;user-select:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.88rem;color:var(--muted);padding:6px 6px 2px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.panel{padding:14px 16px}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.ctrl button,.seg button{font:inherit;font-weight:700;padding:11px 12px;border-radius:10px;border:2px solid var(--acc);cursor:pointer;flex:1 1 120px;background:var(--card);color:var(--acc)}
+.ctrl button.main{background:var(--acc);color:#fff}
+.ctrl button.main.on{background:var(--cur);border-color:var(--cur)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
+.seg button{flex:1 1 70px;padding:8px 8px;font-size:.92rem;border-width:2px}
+.seg button[aria-pressed="true"],.ctrl button[aria-pressed="true"]:not(.main){background:var(--acc);color:#fff}
+.lab{font-weight:700;font-size:.95rem;margin:2px 0 2px}
+.sl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;font-size:.95rem;margin-bottom:12px}
+.sl label{font-weight:700} .sl output{font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums}
+.sl input{grid-column:1/3}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #F2B400;outline-offset:2px}
+.read{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+.read div{border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+.read small{display:block;color:var(--muted);font-size:.8rem}
+.read b{font-size:1.25rem;font-variant-numeric:tabular-nums}
+.state{border-radius:10px;padding:8px 12px;font-weight:700;margin-bottom:10px;background:var(--grid)}
+.state.ok{background:rgba(63,143,42,.16);color:var(--ok)} .state.bad{background:rgba(217,54,46,.15);color:var(--warn)} .state.mid{background:rgba(242,180,0,.2)}
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+@media (max-width:620px){.boxes{grid-template-columns:1fr}}
+.box{border-radius:12px;padding:14px 16px;font-size:1rem;line-height:1.45;margin:0;background:var(--card);border:1px solid var(--line)}
+.box h2{font-size:1.05rem;margin:0 0 6px;color:var(--acc)}
+.box.blue{background:rgba(46,117,182,.10);border-left:6px solid var(--field)}
+.box.green{background:rgba(63,143,42,.10);border-left:6px solid var(--force)}
+.box ul,.box ol{margin:0;padding-left:20px}.box li{margin-bottom:6px}
+.box p{margin:0 0 8px}
+.box li.on{background:rgba(242,180,0,.25);border-radius:6px}
+.hint{font-size:.88rem;color:var(--muted);margin:6px 4px 0}
+svg text{font-family:"Atkinson Hyperlegible",Verdana,Arial,sans-serif}
+.hit{cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* --- devanados --- */
+:root{--mark:rgba(242,180,0,.18);--slot:#c3cbd3;--muted2:#9aa5b1;--cota:#8A6500;--polN:rgba(217,54,46,.13);--polS:rgba(46,117,182,.13)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--mark:rgba(242,180,0,.16);--slot:#4a5560;--muted2:#5d6874;--cota:#F2C14E;--polN:rgba(240,106,95,.2);--polS:rgba(111,174,232,.2)}}
+:root[data-theme="dark"]{--mark:rgba(242,180,0,.16);--slot:#4a5560;--muted2:#5d6874;--cota:#F2C14E;--polN:rgba(240,106,95,.2);--polS:rgba(111,174,232,.2)}
+.toolbar{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:12px}
+.toolbar .fila{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap}
+.toolbar .fila+.fila{margin-top:8px}
+.toolbar .lab{min-width:84px;margin:0}
+.toolbar .seg{margin:0;flex:1 1 auto}
+.toolbar .seg button{flex:0 1 auto;padding:8px 14px}
+.toolbar .seg .salto{flex-basis:100%;height:0}
+.toolbar .seg button[aria-pressed="true"]{background:#1F4E79;border-color:#1F4E79;color:#fff}
+.toolbar .hint{margin:8px 0 0}
+.chk{display:flex;gap:8px;align-items:center;font-weight:700;font-size:.95rem;margin-top:8px}
+.chk input{width:22px;height:22px;accent-color:var(--acc)}
+.stage .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:8px}
+.stage svg{display:block;width:100%;height:auto}
+#desliza{margin:0 4px 6px}
+.pasos{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+.pasos>button{font:inherit;font-weight:700;padding:11px 14px;border-radius:10px;border:2px solid var(--acc);cursor:pointer;background:var(--card);color:var(--acc);min-height:48px}
+.pasos>button.main{background:#1F4E79;border-color:#1F4E79;color:#fff}
+.pasos>button:disabled{opacity:.45;cursor:default}
+.pasos .donde{flex:1;text-align:center;font-weight:700;color:var(--muted)}
+.lpasos{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.lpasos button{font:inherit;font-size:.9rem;padding:6px 11px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:38px}
+.lpasos button b{margin-right:3px}
+.lpasos button.hecho{border-color:var(--ok)}
+.lpasos button[aria-current="step"]{background:#1F4E79;border-color:#1F4E79;color:#fff}
+.lpasos button:disabled{opacity:.4;cursor:default}
+table.cuentas{width:100%;border-collapse:collapse;font-size:.95rem}
+.cuentas th{text-align:left;font-weight:700;padding:6px 8px 6px 0;vertical-align:top}
+.cuentas th small{display:block;font-weight:400;color:var(--muted);font-size:.85rem}
+.cuentas td{padding:6px 0;text-align:right;white-space:nowrap;vertical-align:top}
+.cuentas tr+tr{border-top:1px solid var(--line)}
+.cuentas tr.mal{color:var(--warn)} .cuentas tr.mal th small{color:var(--warn)}
+table.tpr{border-collapse:collapse;margin-top:4px}
+.tpr th,.tpr td{border:1px solid var(--line);padding:4px 16px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums;min-width:52px}
+.veredicto{font-weight:700;border-radius:8px;padding:6px 10px;margin:8px 0 0!important}
+.veredicto.bien{background:rgba(63,143,42,.16);color:var(--ok)} .veredicto.mal{background:rgba(217,54,46,.15);color:var(--warn)}
+@keyframes brilla{0%,100%{opacity:1}50%{opacity:.25}}
+.nuevo{animation:brilla 1s ease-in-out 3}
+@media (max-width:620px){.toolbar .lab{min-width:0;flex-basis:100%}.pasos .donde{flex-basis:100%;order:-1}.pasos>button{flex:1 1 40%}}
+
+/* --- tira del tema, «Para qué sirve» y botón Siguiente (como las del Tema 6 de Automatismos) --- */
+.tnav{--tok:#2E8B3E;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 14px}
+.tnav a{text-decoration:none;color:var(--ink);border:2px solid var(--line);border-radius:10px;font-weight:700;background:var(--card);min-height:44px;display:flex;align-items:center;justify-content:center;padding:0 12px}
+.tnav a:hover{border-color:var(--acc)}
+.tnav .where{flex:1;text-align:center;font-weight:700;color:var(--muted);font-size:.95rem}
+.tnav .steps{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px}
+.tnav .steps a{flex:1 1 auto;min-width:44px;padding:0 4px;font-size:.95rem;white-space:nowrap}
+.tnav .steps a.cur{background:#1F4E79;border-color:#1F4E79;color:#fff}
+.tnav a.off{visibility:hidden}
+.tnav .steps a.seen::after{content:"✓";margin-left:3px;font-size:.78em;color:var(--tok)}
+.tnav .steps a.cur.seen::after{color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tnav{--tok:#6fd98a}}
+:root[data-theme="dark"] .tnav{--tok:#6fd98a}
+.nextbig{display:flex;align-items:center;justify-content:center;margin:18px 0 0;padding:16px;border-radius:12px;background:#1F4E79;color:#fff;font-weight:700;font-size:1.1rem;text-decoration:none;text-align:center}
+.nextbig:hover{background:#163a5c}
+.box.pqs{border-left:6px solid var(--acc)}
+.box.pqs p{margin:0}
+.boxes>.pqs.full{grid-column:1 / -1}
+@media (min-width:621px){
+  .boxes.b3{grid-template-rows:auto 1fr}
+  .boxes.b3>:first-child{grid-column:1;grid-row:1}
+  .boxes.b3>.pqs{grid-column:1;grid-row:2}
+  .boxes.b3>.pqs+*{grid-column:2;grid-row:1 / span 2}
+}
+@media (max-width:620px){.crumbs{display:none}.theme,.themebtn{margin-left:auto}
+  .tnav>a{padding:0 9px}.tnav .where{font-size:.86rem}
+  .tnav .steps a.seen{position:relative}.tnav .steps a.seen::after{position:absolute;top:1px;right:3px;margin:0;font-size:.62em}}
+.tnav .steps a.connom{flex:1 1 0;flex-direction:column;gap:1px;padding:6px 8px;white-space:normal;text-align:center;line-height:1.15;position:relative}
+.tnav .steps a.connom .nom{font-weight:400;font-size:.86rem}
+.tnav .steps a.connom.seen::after{position:absolute;top:3px;right:6px;margin:0}
+@media (max-width:620px){.tnav .steps a.connom{flex:1 1 40%}}
+/* --- fin de la tira del tema --- */
+/* --- barra de arriba: volver, dónde estás y modo claro/oscuro (como en Automatismos) --- */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:4px 0 10px;border-bottom:1px solid var(--line)}
+.tb-left{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.tbback{flex:none;display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 12px;border-radius:10px;border:2px solid var(--line);color:var(--ink);text-decoration:none;font-size:1rem;font-weight:700;background:transparent;white-space:nowrap}
+.tbback:hover,.themebtn:hover{border-color:#1F4E79}
+.topbar .crumbs{min-width:0;flex:1;overflow:hidden;white-space:nowrap;text-overflow:clip;direction:rtl;text-align:left;font-size:.92rem;color:var(--muted)}
+.topbar .crumbs span.in{direction:ltr;unicode-bidi:bidi-override}
+.topbar .crumbs a{color:var(--muted);text-decoration:none;border-bottom:1px dotted var(--muted)}
+.topbar .crumbs .sep{margin:0 6px;opacity:.7}
+.topbar .crumbs b{color:var(--ink)}
+.themebtn{flex:none;width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--ink);font-size:1.15rem;cursor:pointer;line-height:1;padding:0}
+@media (max-width:620px){.topbar .crumbs{display:none}}
+/* --- montaje del estator --- */
+:root{--papel:#D9A520;--cuna:#A8743A;--cunab:#6E4A22;--esm:#7A4A1E;--mac:#4F7C9A;--cordon:#6B6B6B;--marca:#F2B400;--lapiz:#4a4f55;--plant:rgba(46,117,182,.06)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--papel:#E8C15A;--cuna:#C9965C;--cunab:#E2C095;--esm:#3a2410;--mac:#7FB0CF;--cordon:#B9B9B9;--lapiz:#c9ced4;--plant:rgba(111,174,232,.07)}}
+:root[data-theme="dark"]{--papel:#E8C15A;--cuna:#C9965C;--cunab:#E2C095;--esm:#3a2410;--mac:#7FB0CF;--cordon:#B9B9B9;--lapiz:#c9ced4;--plant:rgba(111,174,232,.07)}
+.stage svg{max-height:84vh}
+.stage .scroll svg{min-width:640px}
+.toolbar .fila[hidden]{display:none}
+.pieza{cursor:pointer}
+.pieza:hover{filter:brightness(1.08)}
+.pieza:focus{outline:none}.pieza:focus-visible .marco,.pieza:focus-visible>rect:first-child{stroke:#F2B400;stroke-width:4}
+.marco{fill:none;stroke:#F2B400;stroke-width:4;stroke-dasharray:9 6;pointer-events:none}
+text.halo{paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.lpasos li.corte{flex-basis:100%;height:0}
+.otra{font:inherit;font-weight:700;padding:8px 14px;border-radius:10px;border:2px solid var(--acc);background:var(--card);color:var(--acc);cursor:pointer;margin:6px 4px 0}
+.box.taller{background:rgba(63,143,42,.10);border-left:6px solid var(--force)}
+.box.taller h2{color:var(--ok)}
+</style>
+</head>
+<body>
+<main>
+  <header class="topbar"><div class="tb-left"><a class="tbback" href="index.html#animaciones" title="Volver al índice (tecla Esc)">← Volver al índice</a><nav class="crumbs" aria-label="Dónde estás"><span class="in"><a href="index.html">Máquinas Eléctricas</a><span class="sep">›</span><a href="index.html#animaciones">Animaciones</a><span class="sep">›</span><a href="index.html#animaciones">Tema 4</a><span class="sep">›</span><b>T4.18 Del esquema al estator</b></span></nav></div><button id="themeBtn" class="themebtn" type="button" aria-label="Cambiar modo claro u oscuro">🌙</button></header>
+  <nav class="tnav" aria-label="Animaciones del Tema 4"><a class="tarr" href="dev_conc_grupos.html" aria-label="Anterior: Devanados concéntricos">‹ T4.14 a 4.16</a><span class="where">Tema 4 · 5 de 5</span><a class="tarr" href="index.html#animaciones" aria-label="Volver a las animaciones">Fin ›</a><div class="steps"><a href="dev_calculos.html" class="connom" title="Las cuentas del devanado"><span>T4.4 a 4.17</span><span class="nom">Las cuentas del devanado</span></a><a href="dev_imb1_bobinas.html" class="connom" title="Devanados imbricados de simple capa"><span>T4.11 y 4.12</span><span class="nom">Devanados imbricados de simple capa</span></a><a href="dev_imb2_bobinas.html" class="connom" title="Devanados imbricados de doble capa"><span>T4.13</span><span class="nom">Devanados imbricados de doble capa</span></a><a href="dev_conc_grupos.html" class="connom" title="Devanados concéntricos"><span>T4.14 a 4.16</span><span class="nom">Devanados concéntricos</span></a><a href="dev_montaje.html" class="connom cur" aria-current="page" title="Del esquema al estator"><span>T4.18</span><span class="nom">Del esquema al estator</span></a></div></nav>
+  <header class="top"><small>Máquinas Eléctricas 2MB · Tema 4 · Práctica 2 · Construcción del motor</small><h1>Del esquema al estator: colocar las bobinas</h1>
+  <p class="sub">Primero, el material que vas a usar (toca cada pieza). Después, paso a paso, cómo se pasa del esquema dibujado en la plantilla al estator con sus bobinas, en dos ejemplos: con soldaduras o sin ellas. Avanza con «Paso siguiente» o con las flechas ← →.</p></header>
+  <div class="toolbar"><div class="fila"><span class="lab">Parte</span><div class="seg" id="sParte"><button type="button" data-v="1" aria-pressed="true">1 · Lo que tenemos</button><button type="button" data-v="2" aria-pressed="false">2 · Del esquema al estator</button></div></div>
+  <div class="fila" id="filaEj" hidden><span class="lab">Ejemplo</span><div class="seg" id="sEj"><button type="button" data-v="12" aria-pressed="true">12 ranuras · 2 polos · con soldaduras</button><button type="button" data-v="24" aria-pressed="false">24 ranuras · 4 polos · sin soldaduras</button></div></div>
+  <p class="hint">Los dos son imbricados de una capa. Con 12 ranuras, los grupos se unen soldando; con 24, cada fase se hace del tirón, con un solo hilo y sin soldaduras.</p></div>
+  <div class="stage">
+    <p class="hint" id="desliza" hidden>↔ El dibujo no cabe entero: deslízalo hacia los lados.</p>
+    <div class="scroll"><svg id="sv" viewBox="0 0 1000 640" role="img" aria-label="Dibujo"></svg></div>
+    <button class="otra" id="otraVez" type="button" hidden>↻ Ver otra vez</button>
+    <div class="legend" id="ley"></div>
+    <div class="pasos" id="navPasos"><button class="ant" type="button">‹ Paso anterior</button><span class="donde"></span><button class="sig main" type="button">Paso siguiente ›</button><ol class="lpasos" aria-label="Los pasos"></ol></div>
+  </div>
+  <div class="boxes b3">
+    <div class="box" id="exp" aria-live="polite"></div>
+<div class="box pqs"><h2>Para qué sirve</h2><p>Para <b>pasar del esquema dibujado al motor de verdad</b>: qué material necesitas (papel aislante, cuñas, separadores…) y en qué orden se meten las bobinas en las ranuras, se cierran, se unen los grupos y se llevan los extremos a la caja de bornes.</p></div>
+    <div class="box taller" id="taller"></div>
+  </div>
+  <a class="nextbig" href="index.html#animaciones">Has llegado al final del Tema 4 · Volver a las animaciones →</a>
+</main>
+<script>
+(function(){const b=document.getElementById('themeBtn'),r=document.documentElement;
+ const cur=()=>{const t=r.getAttribute('data-theme');if(t==='light'||t==='dark')return t;return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';};
+ const paint=()=>{const d=cur()==='dark';b.textContent=d?'☀️':'🌙';b.setAttribute('aria-label',d?'Cambiar a modo claro':'Cambiar a modo oscuro');b.title=b.getAttribute('aria-label');};
+ b.onclick=()=>{const t=cur()==='dark'?'light':'dark';r.setAttribute('data-theme',t);try{localStorage.setItem('maq-tema',t);}catch(e){}paint();};paint();})();
+// ====================================================================================
+// Del esquema al estator: colocar las bobinas (Tema 4 · Práctica 2 · Máquinas Eléctricas 2MB)
+// Parte 1: el material (papel aislante, cuña, separador de fases, hilo, macarrón, cordón).
+// Parte 2: dos ejemplos de imbricado de una capa, a elegir:
+//   · 12 ranuras y 2 polos, con las uniones soldadas;
+//   · 24 ranuras y 4 polos, sin soldaduras: la fase entera se hace del tirón en el molde
+//     y los trozos de hilo entre grupo y grupo (los puentes) se miden antes en el estator.
+// La plantilla se «enrolla» hasta el estator visto de frente y se montan las bobinas paso a paso.
+// Mismo cálculo que el motor de las animaciones del Tema 4 (Yk, Y120, unión por polos).
+// Rótulos de los extremos: 1P 1F 2P 2F… (principio y final de cada grupo).
+// ====================================================================================
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const FASES = ['U', 'V', 'W'];
+const COL = {U: 'var(--ph1)', V: 'var(--ph2)', W: 'var(--ph3)'};
+const XL0 = 90, LTOT = 894;                // la plantilla ocupa siempre el mismo ancho
+const YB = 110, YM = 160;                  // plantilla: fondo de la ranura (YB) y boca (YM)
+const CX = 520, CY = 560, RB = 120;        // estator: centro y radio del hueco del rotor
+const RO = 208;                            // radio de fuera de la chapa
+
+// ------------------------------------------------------------------ el devanado (imbricado de una capa, unión por polos)
+function devanado(K, polos) {
+  const p = polos / 2, Yp = K / polos, Yk = Yp % 2 ? Yp : Yp - 1, Y120 = K / (3 * p);
+  const D = {K, polos, Yk, Y120, PASO: LTOT / K, BOB: [], EXT: {}, UN: [], SAL: {}};
+  D.XL = XL0 + D.PASO / 2 - 37.25; D.XC = D.XL + (K / 2 - .5) * D.PASO;
+  D.SIGF = 2 * Math.PI * RB / LTOT; D.BETAF = (K / 2 - .5) * 2 * Math.PI / K;
+  D.r = k => ((k - 1) % K + K) % K + 1;
+  FASES.forEach((f, i) => {
+    for (let g = 0; g < polos; g++) {
+      let a = 1 + i * Y120 + g * Yp; a = D.r(a);
+      const B = {f, g: g + 1, id: f + (g + 1), a, b: a + Yk};
+      D.BOB.push(B);
+      D.EXT[f + (g + 1) + 'P'] = {B, k: a, e: (g + 1) + 'P', largo: true};
+      D.EXT[f + (g + 1) + 'F'] = {B, k: B.b, e: (g + 1) + 'F', largo: false};
+    }
+    for (let g = 0; g < polos - 1; g++) {
+      const e = g % 2 ? 'P' : 'F';
+      D.UN.push({id: f + 'u' + (g + 1), f, j: g, de: f + (g + 1) + e, a: f + (g + 2) + e});
+    }
+    D.SAL[f + '1'] = f + '1P'; D.SAL[f + '2'] = f + polos + (polos % 2 ? 'F' : 'P');
+  });
+  D.nU = polos - 1;
+  return D;
+}
+let D;   // el ejemplo elegido
+const xk = k => D.XL + (k - 1) * D.PASO;
+const nivel = f => FASES.indexOf(f);       // U pegada a la chapa, V en medio, W arriba
+const yCab = f => 90 - 16 * nivel(f);
+
+// ------------------------------------------------------------------ paso de la plantilla al estator
+function rmap(y) { return y >= YB ? RB + (YM - y) * 0.96 : 168 + (YB - y) * 0.5; }
+function M(x, y, t) {
+  const s = x - D.XC, dP = YM - y, dC = rmap(y) - RB, d = dP + (dC - dP) * t;
+  const sig = 1 + (D.SIGF - 1) * t, be = D.BETAF * t;
+  let lx, ly;
+  if (t < 1e-4) { lx = sig * s; ly = -d; }
+  else {
+    const rho = sig * LTOT / (2 * Math.PI * t), ph = sig * s / rho;
+    lx = (rho + d) * Math.sin(ph); ly = rho - (rho + d) * Math.cos(ph);
+  }
+  const p0x = D.XC + (CX + RB * Math.sin(D.BETAF) - D.XC) * t, p0y = YM + (CY - RB * Math.cos(D.BETAF) - YM) * t;
+  return [p0x + lx * Math.cos(be) - ly * Math.sin(be), p0y + lx * Math.sin(be) + ly * Math.cos(be)];
+}
+const ang = k => (D.r(k) - 1) * 2 * Math.PI / D.K;
+const P = (a, r) => [CX + r * Math.sin(a), CY - r * Math.cos(a)];
+function densa(pts, paso = 6) {
+  const out = [pts[0]];
+  for (let i = 1; i < pts.length; i++) {
+    const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / paso));
+    for (let j = 1; j <= n; j++) out.push([x0 + (x1 - x0) * j / n, y0 + (y1 - y0) * j / n]);
+  }
+  return out;
+}
+const dPol = pts => 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L');
+const mapa = (pts, t) => densa(pts).map(([x, y]) => M(x, y, t));
+function arco(a1, a2, r) {   // arco del estator, de a1 a a2 (sentido de las agujas si a2 > a1)
+  const [x1, y1] = P(a1, r), [x2, y2] = P(a2, r), g = Math.abs(a2 - a1) > Math.PI ? 1 : 0, sw = a2 > a1 ? 1 : 0;
+  return `M${x1.toFixed(1)} ${y1.toFixed(1)}A${r} ${r} 0 ${g} ${sw} ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+}
+function bobPts(B) {
+  const xa = xk(B.a), xb = xk(B.b), yh = yCab(B.f), c = Math.min(12, D.PASO / 4);
+  return [[xa, YM], [xa, YB], [xa, yh + 10], [xa + c, yh], [xb - c, yh], [xb, yh + 10], [xb, YB], [xb, YM]];
+}
+function ranPts(k) { const x = xk(k), w = D.PASO * .15; return [[x - w, YM], [x - w, YB], [x + w, YB], [x + w, YM]]; }
+const PASOS1 = [
+ // ---------- parte 1: lo que tenemos
+ {t: 'El estator: chapa y ranuras', sel: 'chapa',
+  h: 'El estator es un <b>paquete de chapas</b> de hierro, muy finas y pegadas unas a otras. Por dentro tiene las <b>ranuras</b>, que es donde van metidas las bobinas. La <b>boca</b> de cada ranura mira hacia el centro, hacia el hueco del rotor. En el dibujo ves una ranura cortada (izquierda) y el paquete visto de lado (derecha).',
+  taller: 'Antes de empezar, limpia las ranuras: ni restos de barniz ni rebabas de la chapa. Una rebaba corta el esmalte del hilo y deja la bobina a masa.'},
+ {t: 'El papel aislante de ranura', sel: 'papel',
+  h: 'Es un papel especial, duro y fino, que <b>forra cada ranura por dentro</b>, como una U. Separa el hilo de la chapa: el esmalte del hilo es muy fino y, sin papel, los cantos de la chapa lo rayan y la bobina queda a masa. El papel <b>sobresale un poco</b> por los dos lados del paquete y se le dobla una <b>pestaña</b> para que no se mueva al meter el hilo.',
+  taller: 'Corta todos los papeles iguales antes de empezar: el largo del paquete más un poco por cada lado. Toca el dibujo para ver cada pieza.'},
+ {t: 'La cuña de cierre', sel: 'cuna',
+  h: 'Es una tira rígida (de papel grueso, fibra o plástico) que <b>cierra la ranura</b> por la boca, por encima del hilo. Se mete <b>empujándola desde un lado</b>, por debajo de los labios de la ranura. Sujeta los hilos dentro: sin cuña, con el giro y las vibraciones, el hilo se sale y roza con el rotor.',
+  taller: 'Antes de meter la cuña, dobla los dos bordes del papel sobre el hilo. Empuja la cuña con otra cuña o con una varilla de plástico, nunca con un destornillador: rayaría el hilo.'},
+ {t: 'El separador de fases', sel: 'sep',
+  h: 'Fuera de las ranuras, en las <b>cabezas</b> de las bobinas, se cruzan bobinas de fases distintas. Entre dos fases hay mucha tensión, así que entre las cabezas de una fase y las de otra se pone un <b>papel separador</b>.',
+  taller: 'El separador se pone después de colocar cada fase, antes de empezar la siguiente.'},
+ {t: 'El hilo esmaltado', sel: 'hilo',
+  h: 'Las bobinas se hacen con <b>hilo de cobre esmaltado</b>. El esmalte es un barniz muy fino que hace de aislante: por eso las espiras se tocan sin hacer cortocircuito. Para soldar una unión, primero hay que <b>quitar el esmalte</b> de la punta (raspando o con lija).',
+  taller: 'El hilo se mete en la ranura poco a poco, sin forzar. Si el esmalte se raya, esa bobina puede dar problemas.'},
+ {t: 'El macarrón y el cordón', sel: 'mac',
+  h: 'El <b>macarrón</b> es un tubo aislante: tapa las uniones soldadas y los cables que salen hacia la caja de bornes. El <b>cordón</b> sirve para atar las cabezas de las bobinas al final, para que queden firmes y no vibren.',
+  taller: 'Mete el trozo de macarrón en el hilo <b>antes</b> de soldar: después ya no entra.'},
+];
+
+function svgMaterial() {
+  let s = `<rect x="0" y="0" width="1000" height="640" fill="var(--card)"/>`;
+  // --- ranura cortada (izquierda), boca abajo
+  const cx = 300;
+  const ran = `M${cx - 100} 130 Q${cx - 100} 110 ${cx - 80} 110 L${cx + 80} 110 Q${cx + 100} 110 ${cx + 100} 130 L${cx + 100} 440 L${cx + 24} 452 L${cx + 24} 500 L${cx - 24} 500 L${cx - 24} 452 L${cx - 100} 440 Z`;
+  s += `<text x="${cx}" y="40" text-anchor="middle" font-size="20" font-weight="700" fill="var(--ink)">Una ranura, cortada</text>`;
+  s += `<g class="pieza" data-sel="chapa"><rect x="${cx - 160}" y="64" width="320" height="436" rx="4" fill="var(--steel2)" stroke="var(--steel)" stroke-width="2"/>`;
+  for (let y = 74; y < 500; y += 12) s += `<line x1="${cx - 160}" y1="${y}" x2="${cx + 160}" y2="${y}" stroke="var(--steel)" stroke-width=".6" opacity=".6"/>`;
+  s += `<path d="${ran}" fill="var(--card)" stroke="var(--steel)" stroke-width="2"/></g>`;
+  // papel: forro en U, con los bordes doblados sobre el hilo
+  s += `<g class="pieza" data-sel="papel"><path d="M${cx - 30} 418 L${cx - 92} 410 L${cx - 92} 132 Q${cx - 92} 118 ${cx - 78} 118 L${cx + 78} 118 Q${cx + 92} 118 ${cx + 92} 132 L${cx + 92} 410 L${cx + 30} 418" fill="none" stroke="var(--papel)" stroke-width="8" stroke-linejoin="round"/></g>`;
+  // hilos
+  s += `<g class="pieza" data-sel="hilo">`;
+  for (let f = 0; f < 10; f++) for (let c = 0; c < 6; c++) {
+    const x = cx - 70 + c * 28 + (f % 2 ? 14 : 0), y = 142 + f * 26;
+    if (x > cx + 74) continue;
+    s += `<circle cx="${x}" cy="${y}" r="12" fill="var(--cu)" stroke="var(--esm)" stroke-width="3"/>`;
+  }
+  s += `</g>`;
+  // cuña
+  s += `<g class="pieza" data-sel="cuna"><path d="M${cx - 96} 420 L${cx + 96} 420 L${cx + 96} 436 L${cx + 76} 446 L${cx - 76} 446 L${cx - 96} 436 Z" fill="var(--cuna)" stroke="var(--cunab)" stroke-width="2"/></g>`;
+  // rótulos de la ranura (a la izquierda)
+  const rot = (y, ty, t, x2) => `<line x1="128" y1="${ty}" x2="${x2}" y2="${y}" stroke="var(--muted)" stroke-width="1.5"/><text x="124" y="${ty + 6}" text-anchor="end" font-size="18" font-weight="700" fill="var(--ink)">${t}</text>`;
+  s += rot(84, 84, 'Chapa', 170) + rot(250, 200, 'Papel', cx - 92) + rot(300, 300, 'Hilo', cx - 58) + rot(436, 430, 'Cuña', cx - 90) + rot(490, 490, 'Boca', cx - 24);
+  s += `<path d="M${cx} 520 L${cx} 560" stroke="var(--acc)" stroke-width="3" marker-end="url(#fl)"/><text x="${cx}" y="590" text-anchor="middle" font-size="17" fill="var(--muted)">hacia el centro (el rotor)</text>`;
+  // --- el paquete visto de lado (derecha)
+  const x0 = 640, x1 = 880;
+  s += `<text x="760" y="40" text-anchor="middle" font-size="20" font-weight="700" fill="var(--ink)">Visto de lado</text>`;
+  s += `<g class="pieza" data-sel="chapa"><rect x="${x0}" y="96" width="${x1 - x0}" height="150" fill="var(--steel2)" stroke="var(--steel)" stroke-width="2"/>`;
+  for (let x = x0 + 8; x < x1; x += 8) s += `<line x1="${x}" y1="96" x2="${x}" y2="246" stroke="var(--steel)" stroke-width=".7" opacity=".7"/>`;
+  s += `<text x="760" y="270" text-anchor="middle" font-size="16" fill="var(--muted)">paquete de chapas</text></g>`;
+  // hilo que sale y hace las cabezas
+  s += `<g class="pieza" data-sel="hilo"><path d="M${x0 - 70} 132 Q${x0 - 92} 176 ${x0 - 70} 214 M${x1 + 70} 132 Q${x1 + 92} 176 ${x1 + 70} 214" fill="none" stroke="var(--cu)" stroke-width="16" stroke-linecap="round"/>`;
+  s += `<rect x="${x0 - 70}" y="146" width="${x1 - x0 + 140}" height="54" fill="var(--cu)" opacity=".9"/></g>`;
+  s += `<g class="pieza" data-sel="papel"><rect x="${x0 - 22}" y="140" width="${x1 - x0 + 44}" height="66" fill="none" stroke="var(--papel)" stroke-width="6"/>`;
+  s += `<path d="M${x0 - 22} 140 L${x0 - 34} 126 M${x0 - 22} 206 L${x0 - 34} 220 M${x1 + 22} 140 L${x1 + 34} 126 M${x1 + 22} 206 L${x1 + 34} 220" stroke="var(--papel)" stroke-width="6" stroke-linecap="round"/>`;
+  s += `<path d="M${x0 - 22} 76 L${x0} 76" stroke="var(--ink)" stroke-width="1.5" marker-start="url(#fl2)" marker-end="url(#fl)"/><line x1="${x0 - 22}" y1="70" x2="${x0 - 22}" y2="124" stroke="var(--muted)" stroke-dasharray="3 3"/><line x1="${x0}" y1="70" x2="${x0}" y2="96" stroke="var(--muted)" stroke-dasharray="3 3"/>`;
+  s += `<text x="${x0 - 30}" y="64" text-anchor="end" font-size="16" fill="var(--ink)">sobresale un poco</text>`;
+  s += `<text x="${x0 - 40}" y="246" text-anchor="end" font-size="16" fill="var(--ink)">pestaña</text></g>`;
+  s += `<g class="pieza" data-sel="cuna"><rect x="${x0 - 12}" y="200" width="${x1 - x0 + 24}" height="10" fill="var(--cuna)" stroke="var(--cunab)" stroke-width="1.5"/>`;
+  s += `<text x="${x1 + 40}" y="246" font-size="16" fill="var(--ink)">cuña</text></g>`;
+  // --- las demás piezas (abajo a la derecha)
+  const cel = (x, sel, dib, t1, t2) => `<g class="pieza" data-sel="${sel}"><rect x="${x - 56}" y="330" width="112" height="250" rx="12" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>${dib}<text x="${x}" y="540" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">${t1}</text><text x="${x}" y="562" text-anchor="middle" font-size="15" fill="var(--muted)">${t2}</text></g>`;
+  // separador de fases: hoja curvada
+  s += cel(562, 'sep', `<path d="M526 380 Q562 360 598 380 L598 480 Q562 460 526 480 Z" fill="var(--papel)" opacity=".85" stroke="var(--esm)" stroke-width="1.5"/>`, 'Separador', 'de fases');
+  // carrete de hilo esmaltado
+  let car = '';
+  for (let y = 382; y < 486; y += 7) car += `<line x1="650" y1="${y}" x2="714" y2="${y + 3}" stroke="var(--cu)" stroke-width="6"/>`;
+  car += `<rect x="640" y="372" width="10" height="120" rx="3" fill="var(--steel)"/><rect x="714" y="372" width="10" height="120" rx="3" fill="var(--steel)"/>`;
+  s += cel(682, 'hilo', car, 'Hilo', 'esmaltado');
+  // macarrón: tubo con un hilo dentro
+  s += cel(802, 'mac', `<path d="M767 470 L837 390" stroke="var(--cu)" stroke-width="5"/><path d="M777 452 L823 400" stroke="var(--mac)" stroke-width="20" stroke-linecap="round" opacity=".9"/>`, 'Macarrón', 'tubo aislante');
+  // cordón
+  s += cel(922, 'mac', `<path d="M890 470 C 872 430, 962 430, 925 400 C 902 380, 947 370, 957 395 M925 400 C 912 440, 972 470, 932 480" fill="none" stroke="var(--cordon)" stroke-width="4" stroke-linecap="round"/>`, 'Cordón', 'para atar');
+  s += `<text x="760" y="318" text-anchor="middle" font-size="16" fill="var(--muted)">Toca cada pieza para ver para qué sirve</text>`;
+  return s;
+}
+
+// ------------------------------------------------------------------ parte 2: los pasos de cada ejemplo
+// Cada paso lleva el estado del dibujo (st), que se va acumulando:
+//   est (sale el estator) · anima (se enrolla) · marca · papel · inset ('ranura', 'molde', 'cadena')
+//   puestas / nuevas (bobinas) · cunas · sep (pisos de separador) · un / unNuevas (uniones o puentes) · medir (puentes que se miden)
+//   caja · cordon · plantUn (uniones dibujadas en la plantilla)
+function pasosDe(lista) {
+  let st = {est: false, puestas: [], cunas: [], un: [], sep: 0, inset: null};
+  return lista.map(([t, h, taller, c]) => {
+    st = Object.assign({}, st, {nuevas: [], unNuevas: [], medir: [], anima: false, nuevo: ''}, c);
+    if (c.nuevas) { st.puestas = st.puestas.concat(c.nuevas); }
+    if (c.unNuevas) { st.un = st.un.concat(c.unNuevas); }
+    if (c.cunasMas) { st.cunas = st.cunas.concat(c.cunasMas); }
+    return {t, h, taller, st};
+  });
+}
+const fase = f => [1, 2, 3, 4].map(g => f + g).filter(id => D.BOB.some(B => B.id === id));
+const unF = f => D.UN.filter(u => u.f === f).map(u => u.id);
+
+const EJEMPLOS = {
+ 12: {K: 12, polos: 2, nombre: '12 ranuras · 2 polos (con soldaduras)', pasos: () => pasosDe([
+  ['Partimos del esquema', 'Este es el esquema que has dibujado en la plantilla. El ejemplo es un <b>imbricado de una capa de 12 ranuras y 2 polos</b>: seis bobinas, dos por fase (un grupo de una bobina cada uno). La plantilla es <b>el estator abierto y estirado</b>, visto desde dentro.',
+   'Ten la plantilla dibujada delante todo el rato: es tu guía para saber qué bobina va en qué ranura.', {}],
+  ['Enrollamos la plantilla', 'Si enrollas la plantilla, las ranuras quedan en círculo, como en el estator. Las cabezas de las bobinas quedan por fuera de las ranuras. La <b>ranura 1</b> queda arriba y los números siguen en el mismo sentido que en la plantilla.',
+   'Pulsa «Ver otra vez» para repetir la animación.', {est: true, anima: true}],
+  ['Numeramos las ranuras', 'Con un <b>lápiz</b>, escribe en la chapa el número de la <b>ranura 1</b>, cerca de la caja de bornes, y después uno de cada 4 o 6 (aquí, 1, 5 y 9). A partir de ellos cuentas las demás en el mismo sentido que en la plantilla. Así cada bobina va a su sitio.',
+   'Con lápiz y no con rotulador: se ve bien en la chapa y no mancha el hilo. Si cuentas al revés, todo el esquema queda como en un espejo.', {marca: true, nuevo: 'marca'}],
+  ['Papel en todas las ranuras', 'Mete un papel aislante en <b>cada ranura</b>, todas antes de empezar con las bobinas. Tiene que quedar pegado a las paredes, sobresaliendo igual por los dos lados del paquete.',
+   'La pestaña doblada de los dos extremos hace de tope: el papel no se corre cuando metes el hilo.', {papel: true, inset: 'ranura', nuevo: 'papel'}],
+  ['Hacemos las bobinas', 'Las bobinas se hacen en el <b>molde</b> de la bobinadora: cada bobina lleva <b>50 vueltas</b>. El ancho del molde se prueba en el estator: tiene que llegar de una ranura a la otra (aquí, de la 1 a la 6) sin que el hilo quede tirante. Las bobinas de un mismo grupo se hacen seguidas, <b>sin cortar el hilo</b>: el trozo entre ellas es el salto.',
+   'Cuenta las 50 vueltas con el contador de la bobinadora. Deja el <b>principio largo y el final corto</b>, como en el esquema.', {inset: 'molde'}],
+  ['Fase U, grupo 1: ranuras 1 y 6', 'Mete los hilos de un lado de la bobina en la ranura 1, <b>de pocos en pocos</b> por la boca, y el otro lado en la ranura 6. El principio (<b>1P</b>, largo) sale de la ranura 1 y el final (<b>1F</b>, corto) de la ranura 6. La cabeza de la bobina queda pegada a la chapa.',
+   'Sin forzar: si un hilo no entra, colócalo con la mano o con una espátula de plástico. Nunca con nada que corte.', {inset: 'ranura', nuevas: ['U1'], nuevo: 'hilo'}],
+  ['Cerramos con las cuñas', 'Con la ranura llena, dobla los bordes del papel sobre el hilo y mete la <b>cuña</b> empujando desde un lado. Las ranuras 1 y 6 quedan cerradas.',
+   'Mira el detalle de la ranura (a la izquierda): papel, hilo y cuña, en ese orden desde el fondo.', {cunasMas: ['U1'], nuevo: 'cuna'}],
+  ['Fase U, grupo 2: ranuras 7 y 12', 'El segundo grupo de U va de la ranura 7 a la 12: principio <b>2P</b> en la 7 y final <b>2F</b> en la 12. Se cierran también con sus cuñas. Toda la fase U está colocada.',
+   'Ahora pon el separador de fases sobre las cabezas de U, antes de empezar con V.', {nuevas: ['U2'], cunasMas: ['U2'], sep: 1}],
+  ['La fase V', 'La fase V se coloca igual: grupo 1 de la ranura 5 a la 10 y grupo 2 de la 11 a la 4 (pasando por la 12 y la 1). Sus cabezas quedan <b>por encima</b> de las de U, separadas por el papel.',
+   'Las ranuras de cada fase son las del esquema: si dudas, vuelve a mirar la plantilla.', {nuevas: fase('V'), cunasMas: fase('V'), sep: 2}],
+  ['La fase W', 'Por último, la fase W: grupo 1 de la ranura 9 a la 2 y grupo 2 de la 3 a la 8. Sus cabezas quedan arriba del todo. Ya están las <b>12 ranuras llenas y cerradas</b>.',
+   'En otros devanados (por ejemplo, los de doble capa) hay que dejar algunos lados sin meter hasta el final, porque la última bobina va debajo de ellos.', {nuevas: fase('W'), cunasMas: fase('W')}],
+  ['Papel entre las fases', 'En las cabezas quedan tres «pisos»: U pegada a la chapa, V en medio y W arriba. Entre piso y piso va el <b>separador de fases</b>, para que una fase no toque a la otra.',
+   'Fíjate en que el separador asome un poco por los bordes de las cabezas: si queda corto, dos fases pueden tocarse.', {nuevo: 'sep'}],
+  ['Unimos los grupos', 'Se unen como en el esquema. Aquí es <b>unión por polos</b>: el final del grupo 1 con el final del grupo 2 (<b>1F con 2F</b>). En U: la 6 con la 12. Se quita el esmalte, se retuerce, se <b>suelda</b> y se tapa con <b>macarrón</b>. Igual en V y W.',
+   'Mete el macarrón en el hilo antes de soldar. Al unirlos, los rótulos 1F y 2F ya no hacen falta: quedan sueltos solo los dos principios de cada fase.', {unNuevas: D.UN.map(u => u.id), plantUn: true}],
+  ['Salidas a la caja de bornes', 'Los extremos sueltos van a la <b>caja de bornes</b> (borne = tornillo) con un cable flexible soldado y tapado con macarrón. En U: el 1P es <b>U1</b> y el 2P es <b>U2</b>. Igual en V y W. Arriba U1 V1 W1; abajo W2 U2 V2.',
+   'Al final, etiqueta cada cable con un trozo de <b>cinta de carrocero</b>: U1, U2, V1, V2, W1 y W2. Escríbelo antes de llevarlo a la caja: dentro del motor, todos parecen iguales.', {caja: true, nuevo: 'caja'}],
+  ['Atamos y comprobamos', 'Se <b>atan las cabezas</b> con cordón y se les da forma con una maza de plástico, sin que tapen el hueco del rotor. Después se comprueba con el polímetro: cada fase tiene que tener continuidad (U1-U2, V1-V2, W1-W2) y <b>no</b> tiene que haber paso entre fases ni a la chapa. Por último, el barniz.',
+   'Si tenéis megóhmetro, mide también el aislamiento a masa: es la prueba de verdad del papel y de las cuñas.', {cordon: true}],
+ ])},
+ 24: {K: 24, polos: 4, nombre: '24 ranuras · 4 polos (sin soldaduras)', pasos: () => pasosDe([
+  ['Partimos del esquema', 'El esquema de la plantilla: <b>imbricado de una capa de 24 ranuras y 4 polos</b>. Cada fase tiene <b>4 grupos</b> de una bobina. Esta vez no vamos a soldar nada: los 4 grupos de una fase se hacen <b>del tirón, en serie, con el mismo hilo</b>. Los trozos de hilo entre un grupo y el siguiente son los <b>puentes</b> (las uniones del esquema).',
+   'Ten la plantilla delante: de ella sacas qué ranuras lleva cada grupo y por dónde va cada puente.', {plantUn: true}],
+  ['Enrollamos la plantilla', 'Si enrollas la plantilla, las 24 ranuras quedan en círculo, como en el estator, con la <b>ranura 1</b> arriba. Fíjate en los puentes: van por debajo de las cabezas, de un grupo al siguiente.',
+   'Pulsa «Ver otra vez» para repetir la animación.', {est: true, anima: true}],
+  ['Numeramos las ranuras', 'Con un <b>lápiz</b>, escribe en la chapa el número de la <b>ranura 1</b>, cerca de la caja de bornes, y después uno de cada 4 o 6 (aquí, 1, 7, 13 y 19). Las demás se cuentan desde ellos, en el mismo sentido que en la plantilla.',
+   'Con 24 ranuras es muy fácil saltarse una al contar: por eso se apuntan varios números, no solo el 1.', {marca: true, nuevo: 'marca'}],
+  ['Papel en todas las ranuras', 'Mete un papel aislante en <b>cada una de las 24 ranuras</b> antes de empezar, sobresaliendo igual por los dos lados del paquete.',
+   'La pestaña doblada de los extremos hace de tope: el papel no se corre al meter el hilo.', {papel: true, inset: 'ranura', nuevo: 'papel'}],
+  ['Medimos los puentes', 'Antes de hacer las bobinas hay que saber <b>cuánto hilo dejar entre un grupo y el siguiente</b>. Se mide en el estator: con un <b>cordel</b>, sigue el camino del puente como en el esquema. El primero de U va del final del grupo 1 (ranura 6) al final del grupo 2 (ranura 12), por debajo de las cabezas. Mide desde la boca de una ranura hasta la de la otra y suma un poco para las curvas.',
+   'Aquí los tres puentes de cada fase saltan lo mismo (6 ranuras, de un polo al siguiente): basta con medir uno, pero compruébalos todos. Apunta la medida.', {medir: unF('U')}],
+  ['La fase entera en el molde', 'En el molde se hacen las <b>4 bobinas de U seguidas, sin cortar el hilo</b>, de <b>50 vueltas</b> cada una. Entre una bobina y la siguiente se deja suelto el trozo que mediste (el puente). Al principio, un trozo largo para llegar a la caja (U1); al final, otro (U2). Toda la fase queda en <b>un solo hilo</b>, sin soldaduras.',
+   'Mide el puente con la cinta métrica antes de empezar cada bobina. Si sobra mucho hace bulto en las cabezas; si falta, no llega y habría que soldar.', {inset: 'cadena'}],
+  ['Fase U, grupo 1: ranuras 1 y 6', 'Mete el grupo 1 en las ranuras <b>1 y 6</b>, de pocos en pocos, y ciérralas con sus <b>cuñas</b>. El principio (U1) sale de la ranura 1. Las otras tres bobinas quedan colgando del puente: sujétalas para que no tiren del hilo.',
+   'Sin forzar: si un hilo no entra, colócalo con una espátula de plástico. Dobla el papel sobre el hilo antes de meter la cuña.', {inset: 'ranura', nuevas: ['U1'], cunasMas: ['U1'], nuevo: 'hilo'}],
+  ['Grupo 2, dado la vuelta', 'El grupo 2 va en las ranuras <b>7 y 12</b>. Es <b>unión por polos</b> (1F con 2F): la bobina se mete <b>dada la vuelta</b>, para que la corriente la recorra al revés. Así el puente va de la ranura 6 a la 12, como en el esquema. Comprueba que llega justo: ni tirante ni con un bucle grande.',
+   'Si el puente queda corto, no estires el hilo: saca la bobina y mira si la has girado bien. Por eso se mide antes.', {nuevas: ['U2'], cunasMas: ['U2'], unNuevas: [unF('U')[0]]}],
+  ['Grupos 3 y 4', 'El grupo 3 va <b>derecho</b> en las ranuras 13 y 18 (puente del principio del 2 al principio del 3: de la 7 a la 13). El grupo 4, <b>dado la vuelta</b> otra vez, en la 19 y la 24 (puente de la 18 a la 24). El último extremo, en la ranura 19, es <b>U2</b>. La fase U está entera y sin una sola soldadura.',
+   'Ahora pon el separador de fases sobre las cabezas de U, antes de empezar con V.', {nuevas: ['U3', 'U4'], cunasMas: ['U3', 'U4'], unNuevas: unF('U').slice(1), sep: 1}],
+  ['La fase V', 'La fase V se hace igual: sus 4 bobinas seguidas en el molde, con los mismos puentes, y se mete empezando en la <b>ranura 9</b> (V1). Grupos en 9-14, 15-20, 21-2 y 3-8; el 2 y el 4, dados la vuelta. Sus cabezas van <b>por encima</b> de las de U.',
+   'Mide otra vez los puentes de V en el estator antes de bobinar: el camino es distinto aunque el salto sea igual.', {nuevas: fase('V'), cunasMas: fase('V'), unNuevas: unF('V'), sep: 2}],
+  ['La fase W', 'Y la fase W, empezando en la <b>ranura 17</b> (W1): grupos en 17-22, 23-4, 5-10 y 11-16. Sus cabezas quedan arriba del todo. Las <b>24 ranuras</b> están llenas y cerradas.',
+   'Los puentes de W cruzan por encima de la ranura 1: sujétalos con cuidado para que no rocen la chapa.', {nuevas: fase('W'), cunasMas: fase('W'), unNuevas: unF('W')}],
+  ['Papel entre las fases', 'En las cabezas quedan tres «pisos»: U pegada a la chapa, V en medio y W arriba. Entre piso y piso va el <b>separador de fases</b>. Los puentes de cada fase quedan en su piso.',
+   'Que el separador asome un poco por los bordes: si queda corto, dos fases pueden tocarse.', {nuevo: 'sep'}],
+  ['Salidas a la caja de bornes', 'Solo quedan <b>dos extremos por fase</b>: U1 y U2, V1 y V2, W1 y W2. Llegan a la <b>caja de bornes</b> (borne = tornillo) con el mismo hilo, metido en <b>macarrón</b>. Se quita el esmalte de la punta y se pone un terminal, también sin soldar. Arriba U1 V1 W1; abajo W2 U2 V2.',
+   'Al final, etiqueta cada extremo con un trozo de <b>cinta de carrocero</b>: U1, U2, V1, V2, W1 y W2. Y deja largos el principio y el final de cada fase: tienen que llegar a la caja sin empalmes.', {caja: true, nuevo: 'caja'}],
+  ['Atamos y comprobamos', 'Se <b>atan las cabezas y los puentes</b> con cordón y se les da forma sin tapar el hueco del rotor. Con el polímetro: cada fase con continuidad (U1-U2, V1-V2, W1-W2) y <b>sin paso</b> entre fases ni a la chapa. Por último, el barniz.',
+   'Si el polímetro no pita entre U1 y U2, el hilo se ha roto dentro: sin soldaduras, la avería solo puede estar en el hilo.', {cordon: true}],
+ ])},
+};
+
+// ------------------------------------------------------------------ dibujo de la parte 2
+const unDe = {};   // extremo → unión
+function preparaUniones() { Object.keys(unDe).forEach(k => delete unDe[k]); D.UN.forEach(u => { unDe[u.de] = u; unDe[u.a] = u; }); }
+const nivU = u => nivel(u.f) * D.nU + u.j;
+const yU = u => 222 + nivU(u) * (D.K === 12 ? 7 : 4);
+const rU = u => 224 + nivU(u) * (D.K === 12 ? 4 : 3);
+const R_ROT = () => D.K === 12 ? 250 : 264;     // radio de los rótulos 1P, 1F…
+const R_SAL = () => D.K === 12 ? 240 : 258;     // radio de la primera salida a la caja
+const esSalida = nom => Object.values(D.SAL).includes(nom);
+const nomSalida = nom => Object.keys(D.SAL).find(k => D.SAL[k] === nom);
+const fs = () => D.K === 12 ? 16 : 13;
+
+function svgPlantilla(st, op = 1) {
+  let s = `<g opacity="${op}"><text x="20" y="26" font-size="18" font-weight="700" fill="var(--ink)">Tu esquema (la plantilla)</text>`;
+  s += `<rect x="${D.XL - D.PASO / 2}" y="40" width="${LTOT}" height="${YM - 40}" fill="var(--plant)"/>`;
+  for (let k = 1; k <= D.K; k++) s += `<path d="${dPol(ranPts(k))}Z" fill="var(--card)" stroke="var(--steel)" stroke-width="1.2"/>`;
+  s += `<g clip-path="url(#corte)">`;
+  D.BOB.forEach(B => {
+    const pts = bobPts(B), nueva = st.nuevas.includes(B.id), tenue = st.nuevas.length && !nueva;
+    [0, -LTOT].forEach(sh => s += `<path d="${dPol(pts.map(([x, y]) => [x + sh, y]))}" fill="none" stroke="${COL[B.f]}" stroke-width="${nueva ? 5.5 : 3}" opacity="${tenue ? .35 : 1}" stroke-linejoin="round"/>`);
+  });
+  if (st.nuevo === 'sep' || st.sep >= 2) [82, 66].forEach(y => s += `<line x1="${D.XL - D.PASO / 2}" y1="${y}" x2="${D.XL + LTOT - D.PASO / 2}" y2="${y}" stroke="var(--papel)" stroke-width="4" opacity=".9"/>`);
+  s += `</g>`;
+  Object.entries(D.EXT).forEach(([nom, E]) => {
+    const f = E.B.f, x = xk(D.r(E.k)), u = st.plantUn && unDe[nom];
+    const y2 = u ? yU(u) : YM + (E.largo ? 38 : 28);
+    const tenue = st.nuevas.length && !st.nuevas.includes(E.B.id);
+    s += `<line x1="${x}" y1="${YM}" x2="${x}" y2="${y2}" stroke="${COL[f]}" stroke-width="2.2" opacity="${tenue ? .35 : 1}"/>`;
+    if (!u) s += `<text x="${x + 3}" y="${y2 + 13}" font-size="${D.K === 12 ? 13 : 11}" font-weight="700" fill="${st.caja ? 'var(--ink)' : COL[f]}">${st.caja && esSalida(nom) ? nomSalida(nom) : E.e}</text>`;
+  });
+  if (st.plantUn) D.UN.forEach(u => {
+    const xa = xk(D.r(D.EXT[u.de].k)), xb = xk(D.r(D.EXT[u.a].k)), y = yU(u), nueva = st.medir.includes(u.id) || st.unNuevas.includes(u.id);
+    s += `<line x1="${xa}" y1="${y}" x2="${xb}" y2="${y}" stroke="${COL[u.f]}" stroke-width="${nueva ? 4.5 : 2.2}"/>`;
+    [xa, xb].forEach(x => s += `<circle cx="${x}" cy="${y}" r="3" fill="${COL[u.f]}"/>`);
+  });
+  for (let k = 1; k <= D.K; k++) s += `<text x="${xk(k)}" y="${YM + 20}" text-anchor="middle" font-size="${fs()}" font-weight="700" fill="var(--ink)" class="halo">${k}</text>`;
+  return s + `</g>`;
+}
+
+function svgEnrollando(t) {
+  const x0 = D.XL - D.PASO / 2, x1 = x0 + LTOT;
+  const sup = densa([[x0, 30], [x1, 30]], 4), inf = densa([[x1, YM], [x0, YM]], 4);
+  let s = `<path d="${dPol(sup.concat(inf).map(([x, y]) => M(x, y, t)))}Z" fill="var(--steel2)" opacity="${.35 + .65 * t}"/>`;
+  for (let k = 1; k <= D.K; k++) s += `<path d="${dPol(mapa(ranPts(k), t))}Z" fill="var(--card)" stroke="var(--steel)" stroke-width="1.2"/>`;
+  D.BOB.forEach(B => s += `<path d="${dPol(mapa(bobPts(B), t))}" fill="none" stroke="${COL[B.f]}" stroke-width="3" stroke-linejoin="round"/>`);
+  for (let k = 1; k <= D.K; k++) { const [x, y] = M(xk(k), YM + 15, t); s += `<text x="${x.toFixed(1)}" y="${(y + 5).toFixed(1)}" text-anchor="middle" font-size="${fs()}" font-weight="700" fill="var(--ink)" class="halo">${k}</text>`; }
+  return s;
+}
+
+function arcoCorto(a1, a2, r) { let d = a2 - a1; while (d > Math.PI) d -= 2 * Math.PI; while (d <= -Math.PI) d += 2 * Math.PI; return arco(a1, a1 + d, r); }
+
+function svgEstator(st) {
+  let s = `<text x="20" y="282" font-size="18" font-weight="700" fill="var(--ink)">El estator, visto de frente</text>`;
+  s += `<circle cx="${CX}" cy="${CY}" r="${(RO + RB) / 2}" fill="none" stroke="var(--steel2)" stroke-width="${RO - RB}"/>`;
+  const w = D.PASO * .15;
+  for (let k = 1; k <= D.K; k++) {
+    s += `<path d="${dPol(mapa(ranPts(k), 1))}Z" fill="var(--card)" stroke="var(--steel)" stroke-width="1.2"/>`;
+    if (st.papel) s += `<path d="${dPol(mapa([[xk(k) - w * .55, YM - 2], [xk(k) - w * .7, YB + 2], [xk(k) + w * .7, YB + 2], [xk(k) + w * .55, YM - 2]], 1))}" fill="none" stroke="var(--papel)" stroke-width="${st.nuevo === 'papel' ? 4 : 2.6}" stroke-linejoin="round"/>`;
+  }
+  if (st.marca) {   // números a lápiz en la chapa: la 1 y una de cada 4 (12 ranuras) o de cada 6 (24)
+    const cada = D.K === 12 ? 4 : 6;
+    for (let k = 1; k <= D.K; k += cada) { const [x, y] = P(ang(k), RO - 7); s += `<text x="${x.toFixed(1)}" y="${(y + 5).toFixed(1)}" text-anchor="middle" font-size="15" font-weight="700" font-style="italic" fill="var(--lapiz)" ${st.nuevo === 'marca' ? 'class="nuevo"' : ''}>${k}</text>`; }
+  }
+  const sepW = st.nuevo === 'sep' ? 6 : 4;
+  if (st.sep >= 1) s += `<circle cx="${CX}" cy="${CY}" r="182" fill="none" stroke="var(--papel)" stroke-width="${sepW}" opacity=".9"/>`;
+  if (st.sep >= 2) s += `<circle cx="${CX}" cy="${CY}" r="190" fill="none" stroke="var(--papel)" stroke-width="${sepW}" opacity=".9"/>`;
+  const hechas = D.BOB.filter(B => st.puestas.includes(B.id));
+  hechas.forEach(B => { const nv = st.nuevas.includes(B.id); s += `<path d="${dPol(mapa(bobPts(B), 1))}" fill="none" stroke="${COL[B.f]}" stroke-width="${nv ? 6 : 3.5}" stroke-linejoin="round" ${nv ? 'class="nuevo"' : ''}/>`; });
+  hechas.forEach(B => { if (!st.cunas.includes(B.id)) return; [B.a, B.b].forEach(k => {
+    const kk = D.r(k); s += `<path d="${dPol(mapa([[xk(kk) - w * .8, YM - 5], [xk(kk) + w * .8, YM - 5]], 1))}" stroke="var(--cuna)" stroke-width="6" ${st.nuevo === 'cuna' ? 'class="nuevo"' : ''}/>`;
+  }); });
+  if (st.cordon) { const n = 2 * D.K; for (let k = 0; k < n; k++) { const a = (k + .45) * 2 * Math.PI / n, [x1, y1] = P(a, 172), [x2, y2] = P(a, 200); s += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(--cordon)" stroke-width="3" stroke-dasharray="4 3" class="nuevo"/>`; } }
+  // puentes que se miden con el cordel (antes de bobinar)
+  st.medir.forEach((id, i) => {
+    const u = D.UN.find(q => q.id === id), a1 = ang(D.EXT[u.de].k), a2 = ang(D.EXT[u.a].k), r = 224 + i * 8;
+    s += `<path d="${arcoCorto(a1, a2, r)}" fill="none" stroke="var(--cordon)" stroke-width="4" stroke-dasharray="7 5" class="nuevo"/>`;
+    [a1, a2].forEach(a => { const [x1, y1] = P(a, 168), [x2, y2] = P(a, r); s += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(--cordon)" stroke-width="3" stroke-dasharray="7 5"/>`; });
+    if (i === 0) { const am = a1 + ((a2 - a1 + 3 * Math.PI) % (2 * Math.PI) - Math.PI) / 2, [x, y] = P(am, r + 26); s += `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)" class="halo">puente: mídelo</text>`; }
+  });
+  // extremos, uniones (o puentes) y salidas
+  const fila = {U1: [0, 880], V1: [0, 925], W1: [0, 970], W2: [1, 880], U2: [1, 925], V2: [1, 970]};
+  const RS = R_SAL(), salida = {W1: [RS + 12, 56], V1: [RS + 6, 66], U1: [RS, 76], W2: [RS + 18, 112], U2: [RS + 24, 120], V2: [RS + 30, 128]};
+  hechas.forEach(B => ['P', 'F'].forEach(e => {
+    const nom = B.id + e, E = D.EXT[nom], a = ang(E.k), u = unDe[nom] && st.un.includes(unDe[nom].id) ? unDe[nom] : null;
+    const aCaja = st.caja && esSalida(nom);
+    const r2 = u ? rU(u) : E.largo ? 222 : 214;
+    const [x1, y1] = P(a, 168), [x2, y2] = P(a, r2);
+    s += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${COL[B.f]}" stroke-width="2.5"/>`;
+    if (!u && !aCaja) { const [xt, yt] = P(a, R_ROT()); s += `<text x="${xt.toFixed(1)}" y="${(yt + 5).toFixed(1)}" text-anchor="middle" font-size="${D.K === 12 ? 15 : 13}" font-weight="700" fill="${COL[B.f]}" class="halo">${E.e}</text>`; }
+    if (aCaja) {
+      const t = nomSalida(nom), [rk, ex] = salida[t], ae = ex * Math.PI / 180, [fr, xt] = fila[t];
+      const [xa, ya] = P(a, r2), [xb, yb] = P(a, rk), [, ye] = P(ae, rk), yT = fr ? CY + 51 : CY - 37;
+      s += `<path d="M${xa.toFixed(1)} ${ya.toFixed(1)}L${xb.toFixed(1)} ${yb.toFixed(1)}${arcoCorto(a, ae, rk).replace(/^M[^A]*/, '')}L${xt} ${ye.toFixed(1)}L${xt} ${yT}" fill="none" stroke="${COL[B.f]}" stroke-width="${st.nuevo === 'caja' ? 3.5 : 2.5}"/>`;
+    }
+  }));
+  st.un.forEach(id => {
+    const u = D.UN.find(q => q.id === id), a1 = ang(D.EXT[u.de].k), a2 = ang(D.EXT[u.a].k), r = rU(u), nv = st.unNuevas.includes(id);
+    s += `<path d="${arcoCorto(a1, a2, r)}" fill="none" stroke="${COL[u.f]}" stroke-width="${nv ? 4.5 : 2.5}" ${nv ? 'class="nuevo"' : ''}/>`;
+    if (D.K === 12) [a1, a2].forEach(a => { const [x, y] = P(a, r); s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="${COL[u.f]}"/>`; });
+  });
+  if (st.caja) {
+    s += `<rect x="852" y="${CY - 54}" width="146" height="122" rx="8" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>`;
+    s += `<text x="925" y="${CY - 66}" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">Caja de bornes</text>`;
+    Object.entries(fila).forEach(([n, [fr, x]]) => {
+      const y = fr ? CY + 42 : CY - 28;
+      s += `<circle cx="${x}" cy="${y}" r="9" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><text x="${x}" y="${fr ? y - 15 : y + 27}" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">${n}</text>`;
+    });
+  }
+  return s;
+}
+
+// recuadro de la izquierda: la ranura por dentro, la bobina del molde o la fase entera en el molde
+function svgDetalle(st) {
+  const x = 110, y0 = 320;
+  const tit = {ranura: 'La ranura por dentro', molde: 'La bobina del molde', cadena: 'La fase U, del tirón'}[st.inset];
+  let s = `<text x="${x}" y="${y0 - 14}" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">${tit}</text>`;
+  if (st.inset === 'molde') {
+    s += `<rect x="${x - 70}" y="${y0 + 20}" width="140" height="190" rx="26" fill="none" stroke="var(--ph1)" stroke-width="14"/>`;
+    s += `<rect x="${x - 70}" y="${y0 + 20}" width="140" height="190" rx="26" fill="none" stroke="var(--card)" stroke-width="1" stroke-dasharray="2 5"/>`;
+    s += `<path d="M${x - 62} ${y0 + 200} L${x - 62} ${y0 + 262}" stroke="var(--ph1)" stroke-width="3"/><text x="${x - 58}" y="${y0 + 280}" font-size="14" font-weight="700" fill="var(--ph1)">1P largo</text>`;
+    s += `<path d="M${x + 62} ${y0 + 200} L${x + 62} ${y0 + 236}" stroke="var(--ph1)" stroke-width="3"/><text x="${x + 66}" y="${y0 + 252}" font-size="14" font-weight="700" fill="var(--ph1)" text-anchor="end">1F corto</text>`;
+    s += `<text x="${x}" y="${y0 + 120}" text-anchor="middle" font-size="14" fill="var(--muted)">espiras</text>`;
+    return s;
+  }
+  if (st.inset === 'cadena') {
+    for (let i = 0; i < 4; i++) {
+      const cx = 38 + i * 48;
+      s += `<rect x="${cx - 17}" y="${y0 + 10}" width="34" height="96" rx="10" fill="none" stroke="var(--ph1)" stroke-width="8" class="nuevo"/>`;
+      s += `<text x="${cx}" y="${y0 + 64}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">${i + 1}</text>`;
+      if (i < 3) s += `<path d="M${cx + 13} ${y0 + 106} C ${cx + 13} ${y0 + 150}, ${cx + 35} ${y0 + 150}, ${cx + 35} ${y0 + 106}" fill="none" stroke="var(--ph1)" stroke-width="3"/>`;
+    }
+    s += `<path d="M21 ${y0 + 106} L21 ${y0 + 190}" stroke="var(--ph1)" stroke-width="3"/><text x="25" y="${y0 + 206}" font-size="14" font-weight="700" fill="var(--ph1)">U1</text>`;
+    s += `<path d="M199 ${y0 + 106} L199 ${y0 + 190}" stroke="var(--ph1)" stroke-width="3"/><text x="195" y="${y0 + 206}" font-size="14" font-weight="700" fill="var(--ph1)" text-anchor="end">U2</text>`;
+    s += `<text x="${x}" y="${y0 + 166}" text-anchor="middle" font-size="14" fill="var(--ink)">puentes medidos</text>`;
+    s += `<text x="${x}" y="${y0 + 236}" text-anchor="middle" font-size="13" fill="var(--muted)">el 2 y el 4 se meten</text><text x="${x}" y="${y0 + 252}" text-anchor="middle" font-size="13" fill="var(--muted)">dados la vuelta</text>`;
+    return s;
+  }
+  const ran = `M${x - 50} ${y0 + 10} L${x + 50} ${y0 + 10} L${x + 50} ${y0 + 170} L${x + 14} ${y0 + 178} L${x + 14} ${y0 + 200} L${x - 14} ${y0 + 200} L${x - 14} ${y0 + 178} L${x - 50} ${y0 + 170} Z`;
+  s += `<rect x="${x - 90}" y="${y0}" width="180" height="200" fill="var(--steel2)" stroke="var(--steel)" stroke-width="1.5"/><path d="${ran}" fill="var(--card)" stroke="var(--steel)" stroke-width="1.5"/>`;
+  const conP = st.papel, conH = st.puestas.length > 0, conC = st.cunas.length > 0;
+  if (conP) s += `<path d="${conC ? `M${x - 12} ${y0 + 162} L${x - 45} ${y0 + 156}` : `M${x - 45} ${y0 + 170}`} L${x - 45} ${y0 + 15} L${x + 45} ${y0 + 15} L${x + 45} ${conC ? `${y0 + 156} L${x + 12} ${y0 + 162}` : y0 + 170}" fill="none" stroke="var(--papel)" stroke-width="5" stroke-linejoin="round" ${st.nuevo === 'papel' ? 'class="nuevo"' : ''}/>`;
+  if (conH) for (let f = 0; f < 6; f++) for (let c = 0; c < 4; c++) s += `<circle cx="${x - 30 + c * 20}" cy="${y0 + 32 + f * 21}" r="9" fill="var(--cu)" stroke="var(--esm)" stroke-width="2" ${st.nuevo === 'hilo' ? 'class="nuevo"' : ''}/>`;
+  if (conC) s += `<path d="M${x - 48} ${y0 + 162} L${x + 48} ${y0 + 162} L${x + 48} ${y0 + 170} L${x + 36} ${y0 + 176} L${x - 36} ${y0 + 176} L${x - 48} ${y0 + 170} Z" fill="var(--cuna)" stroke="var(--cunab)" stroke-width="1.5" ${st.nuevo === 'cuna' || st.nuevo === 'hilo' ? 'class="nuevo"' : ''}/>`;
+  const ley = [conP && 'papel', conH && 'hilo', conC && 'cuña'].filter(Boolean);
+  s += `<text x="${x}" y="${y0 + 226}" text-anchor="middle" font-size="14" fill="var(--muted)">${ley.length ? ley.join(' · ') : 'vacía'}</text>`;
+  return s;
+}
+
+const defs = () => `<defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--acc)"/></marker>
+<marker id="fl2" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="var(--ink)"/></marker>
+${D ? `<clipPath id="corte"><rect x="${D.XL - D.PASO / 2}" y="0" width="${LTOT}" height="300"/></clipPath>` : ''}</defs>`;
+
+// ------------------------------------------------------------------ página
+const PARTE1 = PASOS1.length;
+const EST = {paso: 1, ej: 12, anim: null};
+let PASOS = [];
+function eligeEjemplo(k) {
+  EST.ej = k; const E = EJEMPLOS[k];
+  D = devanado(E.K, E.polos); preparaUniones();
+  PASOS = PASOS1.concat(E.pasos());
+  try { sessionStorage.setItem('maq-montaje-ej', String(k)); } catch (e) {}
+}
+function dibujaEstator(st, t) {
+  const sv = $('sv');
+  sv.setAttribute('viewBox', '0 0 1000 880');
+  let s = defs();
+  if (t !== undefined && t < 1) s += svgPlantilla(st, .3) + svgEnrollando(t);
+  else s += svgPlantilla(st) + (st.est ? svgEstator(st) + (st.inset ? svgDetalle(st) : '') : `<text x="${CX}" y="${CY}" text-anchor="middle" font-size="18" fill="var(--muted)">Pulsa «Paso siguiente» para pasar del papel al estator</text>`);
+  sv.innerHTML = s;
+}
+function enrolla() {
+  cancelAnimationFrame(EST.anim);
+  const st = PASOS[EST.paso - 1].st;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { dibujaEstator(st); return; }
+  const t0 = performance.now(), dur = 3200;
+  const paso = now => {
+    let t = Math.min(1, (now - t0 - 400) / dur); t = t < 0 ? 0 : t;
+    const e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    dibujaEstator(st, e);
+    if (t < 1) EST.anim = requestAnimationFrame(paso); else dibujaEstator(st);
+  };
+  EST.anim = requestAnimationFrame(paso);
+}
+function pon() {
+  cancelAnimationFrame(EST.anim);
+  const Pp = PASOS[EST.paso - 1], parte = EST.paso <= PARTE1 ? 1 : 2, sv = $('sv');
+  document.querySelectorAll('#sParte button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.v === parte)));
+  document.querySelectorAll('#sEj button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.v === EST.ej)));
+  $('filaEj').hidden = parte === 1;
+  $('otraVez').hidden = !(Pp.st && Pp.st.anima);
+  if (parte === 1) {
+    sv.setAttribute('viewBox', '0 0 1000 640');
+    sv.innerHTML = defs() + svgMaterial();
+    sv.querySelectorAll('.pieza').forEach(g => {
+      const on = g.dataset.sel === Pp.sel;
+      g.classList.toggle('sel', on);
+      g.setAttribute('role', 'button'); g.setAttribute('tabindex', '0');
+      const i = PASOS.findIndex(q => q.sel === g.dataset.sel);
+      g.setAttribute('aria-label', PASOS[i].t);
+      g.onclick = () => { EST.paso = i + 1; pon(); };
+      g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); g.onclick(); } };
+    });
+    sv.querySelectorAll('.pieza.sel').forEach(g => {
+      const b = g.getBBox(), r = document.createElementNS(NS, 'rect');
+      [['x', b.x - 8], ['y', b.y - 8], ['width', b.width + 16], ['height', b.height + 16], ['rx', 10], ['class', 'marco']].forEach(([k, v]) => r.setAttribute(k, v));
+      g.appendChild(r);
+    });
+    $('ley').innerHTML = '<span><b style="color:var(--papel)">━</b> papel aislante</span><span><b style="color:var(--cuna)">━</b> cuña</span><span><b style="color:var(--cu)">●</b> hilo de cobre esmaltado</span>';
+  } else {
+    if (Pp.st.anima) enrolla(); else dibujaEstator(Pp.st);
+    $('ley').innerHTML = '<span><b style="color:var(--ph1)">━</b> fase U</span><span><b style="color:var(--ph2)">━</b> fase V</span><span><b style="color:var(--ph3)">━</b> fase W</span><span><b style="color:var(--papel)">━</b> papel</span><span><b style="color:var(--cuna)">━</b> cuña</span>' +
+      (EST.ej === 24 ? '<span><b style="color:var(--cordon)">╍</b> cordel para medir</span><span>1P, 1F: principio y final del grupo 1 (igual 2P… 4F)</span>' : '<span>1P, 1F: principio y final del grupo 1</span>');
+  }
+  sv.setAttribute('aria-label', `Paso ${EST.paso}: ${Pp.t}`);
+  $('exp').innerHTML = `<h2>Paso ${EST.paso} · ${Pp.t}</h2><p>${Pp.h}</p>`;
+  $('taller').innerHTML = `<h2>En el taller</h2><p>${Pp.taller}</p>`;
+  pintaNav();
+}
+function pintaNav() {
+  const nav = $('navPasos'), n = PASOS.length;
+  nav.querySelector('.ant').disabled = EST.paso <= 1;
+  nav.querySelector('.sig').disabled = EST.paso >= n;
+  nav.querySelector('.donde').textContent = `Paso ${EST.paso} de ${n}`;
+  const ol = nav.querySelector('.lpasos');
+  ol.innerHTML = PASOS.map((q, i) => (i === PARTE1 ? '<li class="corte" aria-hidden="true"></li>' : '') +
+    `<li><button type="button" data-n="${i + 1}" class="${i + 1 < EST.paso ? 'hecho' : ''}"${i + 1 === EST.paso ? ' aria-current="step"' : ''} title="${q.t}"><b>${i + 1}</b> ${q.t}</button></li>`).join('');
+  ol.querySelectorAll('button').forEach(b => b.onclick = () => { EST.paso = +b.dataset.n; pon(); });
+}
+function inicia() {
+  let ej = 12;
+  try { ej = +(sessionStorage.getItem('maq-montaje-ej') || 12); } catch (e) {}
+  if (location.hash === '#sin-soldar') ej = 24;
+  eligeEjemplo(EJEMPLOS[ej] ? ej : 12);
+  const nav = $('navPasos');
+  nav.querySelector('.ant').onclick = () => { if (EST.paso > 1) { EST.paso--; pon(); } };
+  nav.querySelector('.sig').onclick = () => { if (EST.paso < PASOS.length) { EST.paso++; pon(); } };
+  document.querySelectorAll('#sParte button').forEach(b => b.onclick = () => { EST.paso = +b.dataset.v === 1 ? 1 : PARTE1 + 1; pon(); });
+  document.querySelectorAll('#sEj button').forEach(b => b.onclick = () => { eligeEjemplo(+b.dataset.v); EST.paso = PARTE1 + 1; pon(); });
+  $('otraVez').onclick = enrolla;
+  document.addEventListener('keydown', e => {
+    const tg = e.target.tagName; if (tg === 'INPUT' || tg === 'TEXTAREA' || tg === 'SELECT') return;
+    if (e.key === 'ArrowRight' && EST.paso < PASOS.length) { EST.paso++; pon(); }
+    if (e.key === 'ArrowLeft' && EST.paso > 1) { EST.paso--; pon(); }
+  });
+  if (location.hash === '#montaje' || location.hash === '#sin-soldar') EST.paso = PARTE1 + 1;
+  pon();
+}
+inicia();
+
+(function(){const sc=document.querySelector('.scroll'),d=document.getElementById('desliza');const f=()=>{d.hidden=sc.scrollWidth<=sc.clientWidth+2;};addEventListener('resize',f);f();})();
+</script>
+<script>(function(){ // tira del tema: esta animación queda como «vista» y las ya abiertas llevan ✓; Esc y Retroceso vuelven al índice
+  try {
+    var me = location.pathname.split('/').pop(); if (me && !/\.html$/.test(me)) me += '.html';
+    if (me) localStorage.setItem('maq-visto:' + me, '1');
+    document.querySelectorAll('.tnav .steps a').forEach(function(a){
+      if (localStorage.getItem('maq-visto:' + a.getAttribute('href'))) { a.classList.add('seen'); a.title = (a.title ? a.title + ' · ' : '') + 'ya la has visto'; }
+    });
+  } catch(e) {}
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' || e.key === 'Backspace') { var t = e.target.tagName; if (t !== 'INPUT' && t !== 'TEXTAREA' && t !== 'SELECT') { e.preventDefault(); location.href = 'index.html#animaciones'; } } });
+})();
+</script>
+</body>
+</html>
