@@ -155,9 +155,9 @@ table.tpr{border-collapse:collapse;margin-top:4px}
 .themebtn{flex:none;width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--ink);font-size:1.15rem;cursor:pointer;line-height:1;padding:0}
 @media (max-width:620px){.topbar .crumbs{display:none}}
 /* --- montaje del estator --- */
-:root{--papel:#D9A520;--cuna:#A8743A;--cunab:#6E4A22;--esm:#7A4A1E;--mac:#4F7C9A;--cordon:#6B6B6B;--marca:#F2B400;--lapiz:#4a4f55;--plant:rgba(46,117,182,.06)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--papel:#E8C15A;--cuna:#C9965C;--cunab:#E2C095;--esm:#3a2410;--mac:#7FB0CF;--cordon:#B9B9B9;--lapiz:#c9ced4;--plant:rgba(111,174,232,.07)}}
-:root[data-theme="dark"]{--papel:#E8C15A;--cuna:#C9965C;--cunab:#E2C095;--esm:#3a2410;--mac:#7FB0CF;--cordon:#B9B9B9;--lapiz:#c9ced4;--plant:rgba(111,174,232,.07)}
+:root{--papel:#D9A520;--cuna:#B98A16;--cunab:#7A5A08;--esm:#7A4A1E;--mac:#4F7C9A;--cordon:#6B6B6B;--marca:#F2B400;--lapiz:#4a4f55;--plant:rgba(46,117,182,.06)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--papel:#E8C15A;--cuna:#C9A23C;--cunab:#F3DB94;--esm:#3a2410;--mac:#7FB0CF;--cordon:#B9B9B9;--lapiz:#c9ced4;--plant:rgba(111,174,232,.07)}}
+:root[data-theme="dark"]{--papel:#E8C15A;--cuna:#C9A23C;--cunab:#F3DB94;--esm:#3a2410;--mac:#7FB0CF;--cordon:#B9B9B9;--lapiz:#c9ced4;--plant:rgba(111,174,232,.07)}
 .stage svg{max-height:84vh}
 .stage .scroll svg{min-width:640px}
 .toolbar .fila[hidden]{display:none}
@@ -216,8 +216,8 @@ const NS = 'http://www.w3.org/2000/svg';
 const FASES = ['U', 'V', 'W'];
 const COL = {U: 'var(--ph1)', V: 'var(--ph2)', W: 'var(--ph3)'};
 const XL0 = 90, LTOT = 894;                // la plantilla ocupa siempre el mismo ancho
-const YB = 110, YM = 160;                  // plantilla: fondo de la ranura (YB) y boca (YM)
-const CX = 520, CY = 560, RB = 120;        // estator: centro y radio del hueco del rotor
+const YB = 96, YM = 118;                  // plantilla: fondo de la ranura (YB) y boca (YM)
+const CX = 520, CY = 585, RB = 120;        // estator: centro y radio del hueco del rotor
 const RO = 208;                            // radio de fuera de la chapa
 
 // ------------------------------------------------------------------ el devanado (imbricado de una capa, unión por polos)
@@ -247,10 +247,10 @@ function devanado(K, polos) {
 let D;   // el ejemplo elegido
 const xk = k => D.XL + (k - 1) * D.PASO;
 const nivel = f => FASES.indexOf(f);       // U pegada a la chapa, V en medio, W arriba
-const yCab = f => 90 - 16 * nivel(f);
+const yCab = f => 84 - 10 * nivel(f);
 
 // ------------------------------------------------------------------ paso de la plantilla al estator
-function rmap(y) { return y >= YB ? RB + (YM - y) * 0.96 : 168 + (YB - y) * 0.5; }
+function rmap(y) { return y >= YB ? RB + (YM - y) * 48 / (YM - YB) : 168 + (YB - y) * 0.9; }
 function M(x, y, t) {
   const s = x - D.XC, dP = YM - y, dC = rmap(y) - RB, d = dP + (dC - dP) * t;
   const sig = 1 + (D.SIGF - 1) * t, be = D.BETAF * t;
@@ -281,7 +281,7 @@ function arco(a1, a2, r) {   // arco del estator, de a1 a a2 (sentido de las agu
 }
 function bobPts(B) {
   const xa = xk(B.a), xb = xk(B.b), yh = yCab(B.f), c = Math.min(12, D.PASO / 4);
-  return [[xa, YM], [xa, YB], [xa, yh + 10], [xa + c, yh], [xb - c, yh], [xb, yh + 10], [xb, YB], [xb, YM]];
+  return [[xa, YM], [xa, YB], [xa, yh + 6], [xa + c, yh], [xb - c, yh], [xb, yh + 6], [xb, YB], [xb, YM]];
 }
 function ranPts(k) { const x = xk(k), w = D.PASO * .15; return [[x - w, YM], [x - w, YB], [x + w, YB], [x + w, YM]]; }
 const PASOS1 = [
@@ -293,7 +293,7 @@ const PASOS1 = [
   h: 'Es un papel especial, duro y fino, que <b>forra cada ranura por dentro</b>, como una U. Separa el hilo de la chapa: el esmalte del hilo es muy fino y, sin papel, los cantos de la chapa lo rayan y la bobina queda a masa. El papel <b>sobresale un poco</b> por los dos lados del paquete y se le dobla una <b>pestaña</b> para que no se mueva al meter el hilo.',
   taller: 'Corta todos los papeles iguales antes de empezar: el largo del paquete más un poco por cada lado. Toca el dibujo para ver cada pieza.'},
  {t: 'La cuña de cierre', sel: 'cuna',
-  h: 'Es una tira rígida (de papel grueso, fibra o plástico) que <b>cierra la ranura</b> por la boca, por encima del hilo. Se mete <b>empujándola desde un lado</b>, por debajo de los labios de la ranura. Sujeta los hilos dentro: sin cuña, con el giro y las vibraciones, el hilo se sale y roza con el rotor.',
+  h: 'También es de <b>papel aislante</b>, pero más grueso y rígido (o una tira de papel doblada en U). Es la tapa que <b>cierra la ranura</b> por la boca, por encima del hilo. Se mete <b>empujándola desde un lado</b>, por debajo de los labios de la ranura. Sujeta los hilos dentro: sin cuña, con el giro y las vibraciones, el hilo se sale y roza con el rotor.',
   taller: 'Antes de meter la cuña, dobla los dos bordes del papel sobre el hilo. Empuja la cuña con otra cuña o con una varilla de plástico, nunca con un destornillador: rayaría el hilo.'},
  {t: 'El separador de fases', sel: 'sep',
   h: 'Fuera de las ranuras, en las <b>cabezas</b> de las bobinas, se cruzan bobinas de fases distintas. Entre dos fases hay mucha tensión, así que entre las cabezas de una fase y las de otra se pone un <b>papel separador</b>.',
@@ -388,7 +388,7 @@ const EJEMPLOS = {
    'Ten la plantilla dibujada delante todo el rato: es tu guía para saber qué bobina va en qué ranura.', {}],
   ['Enrollamos la plantilla', 'Si enrollas la plantilla, las ranuras quedan en círculo, como en el estator. Las cabezas de las bobinas quedan por fuera de las ranuras. La <b>ranura 1</b> queda arriba y los números siguen en el mismo sentido que en la plantilla.',
    'Pulsa «Ver otra vez» para repetir la animación.', {est: true, anima: true}],
-  ['Numeramos las ranuras', 'Con un <b>lápiz</b>, escribe en la chapa el número de la <b>ranura 1</b>, cerca de la caja de bornes, y después uno de cada 4 o 6 (aquí, 1, 5 y 9). A partir de ellos cuentas las demás en el mismo sentido que en la plantilla. Así cada bobina va a su sitio.',
+  ['Numeramos las ranuras', 'Con un <b>lápiz</b>, escribe en la chapa el número de la <b>ranura 1</b>, cerca de la caja de bornes, y después uno de cada 3 (aquí, 1, 4, 7 y 10). A partir de ellos cuentas las demás en el mismo sentido que en la plantilla. Así cada bobina va a su sitio.',
    'Con lápiz y no con rotulador: se ve bien en la chapa y no mancha el hilo. Si cuentas al revés, todo el esquema queda como en un espejo.', {marca: true, nuevo: 'marca'}],
   ['Papel en todas las ranuras', 'Mete un papel aislante en <b>cada ranura</b>, todas antes de empezar con las bobinas. Tiene que quedar pegado a las paredes, sobresaliendo igual por los dos lados del paquete.',
    'La pestaña doblada de los dos extremos hace de tope: el papel no se corre cuando metes el hilo.', {papel: true, inset: 'ranura', nuevo: 'papel'}],
@@ -418,7 +418,7 @@ const EJEMPLOS = {
    'Ten la plantilla delante: de ella sacas qué ranuras lleva cada grupo y por dónde va cada puente.', {plantUn: true}],
   ['Enrollamos la plantilla', 'Si enrollas la plantilla, las 24 ranuras quedan en círculo, como en el estator, con la <b>ranura 1</b> arriba. Fíjate en los puentes: van por debajo de las cabezas, de un grupo al siguiente.',
    'Pulsa «Ver otra vez» para repetir la animación.', {est: true, anima: true}],
-  ['Numeramos las ranuras', 'Con un <b>lápiz</b>, escribe en la chapa el número de la <b>ranura 1</b>, cerca de la caja de bornes, y después uno de cada 4 o 6 (aquí, 1, 7, 13 y 19). Las demás se cuentan desde ellos, en el mismo sentido que en la plantilla.',
+  ['Numeramos las ranuras', 'Con un <b>lápiz</b>, escribe en la chapa el número de la <b>ranura 1</b>, cerca de la caja de bornes, y después uno de cada 3 (aquí, 1, 4, 7, 10… hasta el 22). Las demás se cuentan desde ellos, en el mismo sentido que en la plantilla.',
    'Con 24 ranuras es muy fácil saltarse una al contar: por eso se apuntan varios números, no solo el 1.', {marca: true, nuevo: 'marca'}],
   ['Papel en todas las ranuras', 'Mete un papel aislante en <b>cada una de las 24 ranuras</b> antes de empezar, sobresaliendo igual por los dos lados del paquete.',
    'La pestaña doblada de los extremos hace de tope: el papel no se corre al meter el hilo.', {papel: true, inset: 'ranura', nuevo: 'papel'}],
@@ -449,7 +449,7 @@ const EJEMPLOS = {
 const unDe = {};   // extremo → unión
 function preparaUniones() { Object.keys(unDe).forEach(k => delete unDe[k]); D.UN.forEach(u => { unDe[u.de] = u; unDe[u.a] = u; }); }
 const nivU = u => nivel(u.f) * D.nU + u.j;
-const yU = u => 222 + nivU(u) * (D.K === 12 ? 7 : 4);
+const yU = u => 180 + nivU(u) * (D.K === 12 ? 13 : 10);
 const rU = u => 224 + nivU(u) * (D.K === 12 ? 4 : 3);
 const R_ROT = () => D.K === 12 ? 250 : 264;     // radio de los rótulos 1P, 1F…
 const R_SAL = () => D.K === 12 ? 240 : 258;     // radio de la primera salida a la caja
@@ -466,7 +466,7 @@ function svgPlantilla(st, op = 1) {
     const pts = bobPts(B), nueva = st.nuevas.includes(B.id), tenue = st.nuevas.length && !nueva;
     [0, -LTOT].forEach(sh => s += `<path d="${dPol(pts.map(([x, y]) => [x + sh, y]))}" fill="none" stroke="${COL[B.f]}" stroke-width="${nueva ? 5.5 : 3}" opacity="${tenue ? .35 : 1}" stroke-linejoin="round"/>`);
   });
-  if (st.nuevo === 'sep' || st.sep >= 2) [82, 66].forEach(y => s += `<line x1="${D.XL - D.PASO / 2}" y1="${y}" x2="${D.XL + LTOT - D.PASO / 2}" y2="${y}" stroke="var(--papel)" stroke-width="4" opacity=".9"/>`);
+  if (st.nuevo === 'sep' || st.sep >= 2) [79, 69].forEach(y => s += `<line x1="${D.XL - D.PASO / 2}" y1="${y}" x2="${D.XL + LTOT - D.PASO / 2}" y2="${y}" stroke="var(--papel)" stroke-width="4" opacity=".9"/>`);
   s += `</g>`;
   Object.entries(D.EXT).forEach(([nom, E]) => {
     const f = E.B.f, x = xk(D.r(E.k)), u = st.plantUn && unDe[nom];
@@ -477,8 +477,8 @@ function svgPlantilla(st, op = 1) {
   });
   if (st.plantUn) D.UN.forEach(u => {
     const xa = xk(D.r(D.EXT[u.de].k)), xb = xk(D.r(D.EXT[u.a].k)), y = yU(u), nueva = st.medir.includes(u.id) || st.unNuevas.includes(u.id);
-    s += `<line x1="${xa}" y1="${y}" x2="${xb}" y2="${y}" stroke="${COL[u.f]}" stroke-width="${nueva ? 4.5 : 2.2}"/>`;
-    [xa, xb].forEach(x => s += `<circle cx="${x}" cy="${y}" r="3" fill="${COL[u.f]}"/>`);
+    s += `<line x1="${xa}" y1="${y}" x2="${xb}" y2="${y}" stroke="${COL[u.f]}" stroke-width="${nueva ? 5 : 3}"/>`;
+    [xa, xb].forEach(x => s += `<circle cx="${x}" cy="${y}" r="4" fill="${COL[u.f]}"/>`);
   });
   for (let k = 1; k <= D.K; k++) s += `<text x="${xk(k)}" y="${YM + 20}" text-anchor="middle" font-size="${fs()}" font-weight="700" fill="var(--ink)" class="halo">${k}</text>`;
   return s + `</g>`;
@@ -486,31 +486,31 @@ function svgPlantilla(st, op = 1) {
 
 function svgEnrollando(t) {
   const x0 = D.XL - D.PASO / 2, x1 = x0 + LTOT;
-  const sup = densa([[x0, 30], [x1, 30]], 4), inf = densa([[x1, YM], [x0, YM]], 4);
+  const sup = densa([[x0, 52], [x1, 52]], 4), inf = densa([[x1, YM], [x0, YM]], 4);
   let s = `<path d="${dPol(sup.concat(inf).map(([x, y]) => M(x, y, t)))}Z" fill="var(--steel2)" opacity="${.35 + .65 * t}"/>`;
   for (let k = 1; k <= D.K; k++) s += `<path d="${dPol(mapa(ranPts(k), t))}Z" fill="var(--card)" stroke="var(--steel)" stroke-width="1.2"/>`;
   D.BOB.forEach(B => s += `<path d="${dPol(mapa(bobPts(B), t))}" fill="none" stroke="${COL[B.f]}" stroke-width="3" stroke-linejoin="round"/>`);
-  for (let k = 1; k <= D.K; k++) { const [x, y] = M(xk(k), YM + 15, t); s += `<text x="${x.toFixed(1)}" y="${(y + 5).toFixed(1)}" text-anchor="middle" font-size="${fs()}" font-weight="700" fill="var(--ink)" class="halo">${k}</text>`; }
+  for (let k = 1; k <= D.K; k++) { const [x, y] = M(xk(k), YM + 9, t); s += `<text x="${x.toFixed(1)}" y="${(y + 5).toFixed(1)}" text-anchor="middle" font-size="${fs()}" font-weight="700" fill="var(--ink)" class="halo">${k}</text>`; }
   return s;
 }
 
 function arcoCorto(a1, a2, r) { let d = a2 - a1; while (d > Math.PI) d -= 2 * Math.PI; while (d <= -Math.PI) d += 2 * Math.PI; return arco(a1, a1 + d, r); }
 
 function svgEstator(st) {
-  let s = `<text x="20" y="282" font-size="18" font-weight="700" fill="var(--ink)">El estator, visto de frente</text>`;
+  let s = `<text x="20" y="300" font-size="18" font-weight="700" fill="var(--ink)">El estator, visto de frente</text>`;
   s += `<circle cx="${CX}" cy="${CY}" r="${(RO + RB) / 2}" fill="none" stroke="var(--steel2)" stroke-width="${RO - RB}"/>`;
   const w = D.PASO * .15;
   for (let k = 1; k <= D.K; k++) {
     s += `<path d="${dPol(mapa(ranPts(k), 1))}Z" fill="var(--card)" stroke="var(--steel)" stroke-width="1.2"/>`;
     if (st.papel) s += `<path d="${dPol(mapa([[xk(k) - w * .55, YM - 2], [xk(k) - w * .7, YB + 2], [xk(k) + w * .7, YB + 2], [xk(k) + w * .55, YM - 2]], 1))}" fill="none" stroke="var(--papel)" stroke-width="${st.nuevo === 'papel' ? 4 : 2.6}" stroke-linejoin="round"/>`;
   }
-  if (st.marca) {   // números a lápiz en la chapa: la 1 y una de cada 4 (12 ranuras) o de cada 6 (24)
-    const cada = D.K === 12 ? 4 : 6;
+  if (st.marca) {   // números a lápiz en la chapa: la 1 y una de cada 3 (1, 4, 7, 10…)
+    const cada = 3;
     for (let k = 1; k <= D.K; k += cada) { const [x, y] = P(ang(k), RO - 7); s += `<text x="${x.toFixed(1)}" y="${(y + 5).toFixed(1)}" text-anchor="middle" font-size="15" font-weight="700" font-style="italic" fill="var(--lapiz)" ${st.nuevo === 'marca' ? 'class="nuevo"' : ''}>${k}</text>`; }
   }
   const sepW = st.nuevo === 'sep' ? 6 : 4;
-  if (st.sep >= 1) s += `<circle cx="${CX}" cy="${CY}" r="182" fill="none" stroke="var(--papel)" stroke-width="${sepW}" opacity=".9"/>`;
-  if (st.sep >= 2) s += `<circle cx="${CX}" cy="${CY}" r="190" fill="none" stroke="var(--papel)" stroke-width="${sepW}" opacity=".9"/>`;
+  if (st.sep >= 1) s += `<circle cx="${CX}" cy="${CY}" r="184" fill="none" stroke="var(--papel)" stroke-width="${sepW}" opacity=".9"/>`;
+  if (st.sep >= 2) s += `<circle cx="${CX}" cy="${CY}" r="193" fill="none" stroke="var(--papel)" stroke-width="${sepW}" opacity=".9"/>`;
   const hechas = D.BOB.filter(B => st.puestas.includes(B.id));
   hechas.forEach(B => { const nv = st.nuevas.includes(B.id); s += `<path d="${dPol(mapa(bobPts(B), 1))}" fill="none" stroke="${COL[B.f]}" stroke-width="${nv ? 6 : 3.5}" stroke-linejoin="round" ${nv ? 'class="nuevo"' : ''}/>`; });
   hechas.forEach(B => { if (!st.cunas.includes(B.id)) return; [B.a, B.b].forEach(k => {
@@ -558,7 +558,7 @@ function svgEstator(st) {
 
 // recuadro de la izquierda: la ranura por dentro, la bobina del molde o la fase entera en el molde
 function svgDetalle(st) {
-  const x = 110, y0 = 320;
+  const x = 110, y0 = 345;
   const tit = {ranura: 'La ranura por dentro', molde: 'La bobina del molde', cadena: 'La fase U, del tirón'}[st.inset];
   let s = `<text x="${x}" y="${y0 - 14}" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">${tit}</text>`;
   if (st.inset === 'molde') {
@@ -609,7 +609,7 @@ function eligeEjemplo(k) {
 }
 function dibujaEstator(st, t) {
   const sv = $('sv');
-  sv.setAttribute('viewBox', '0 0 1000 880');
+  sv.setAttribute('viewBox', '0 0 1000 905');
   let s = defs();
   if (t !== undefined && t < 1) s += svgPlantilla(st, .3) + svgEnrollando(t);
   else s += svgPlantilla(st) + (st.est ? svgEstator(st) + (st.inset ? svgDetalle(st) : '') : `<text x="${CX}" y="${CY}" text-anchor="middle" font-size="18" fill="var(--muted)">Pulsa «Paso siguiente» para pasar del papel al estator</text>`);
@@ -652,7 +652,7 @@ function pon() {
       [['x', b.x - 8], ['y', b.y - 8], ['width', b.width + 16], ['height', b.height + 16], ['rx', 10], ['class', 'marco']].forEach(([k, v]) => r.setAttribute(k, v));
       g.appendChild(r);
     });
-    $('ley').innerHTML = '<span><b style="color:var(--papel)">━</b> papel aislante</span><span><b style="color:var(--cuna)">━</b> cuña</span><span><b style="color:var(--cu)">●</b> hilo de cobre esmaltado</span>';
+    $('ley').innerHTML = '<span><b style="color:var(--papel)">━</b> papel aislante</span><span><b style="color:var(--cuna)">━</b> cuña (también de papel aislante, más grueso)</span><span><b style="color:var(--cu)">●</b> hilo de cobre esmaltado</span>';
   } else {
     if (Pp.st.anima) enrolla(); else dibujaEstator(Pp.st);
     $('ley').innerHTML = '<span><b style="color:var(--ph1)">━</b> fase U</span><span><b style="color:var(--ph2)">━</b> fase V</span><span><b style="color:var(--ph3)">━</b> fase W</span><span><b style="color:var(--papel)">━</b> papel</span><span><b style="color:var(--cuna)">━</b> cuña</span>' +
