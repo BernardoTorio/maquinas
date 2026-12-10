@@ -431,8 +431,8 @@ function svgDevanado(D, G, V) {
     const xf = V.coils && V.coils.has(cU.id) && !unido.has(f + clave(Gr.fin)) ? cola(Gr.fin, G.yColaF) : null;
     if (V.etqPF && f === 'U') {
       const et = (x, y, t) => `<text x="${x}" y="${y}" font-size="15" font-weight="700" text-anchor="middle" paint-order="stroke" style="fill:var(--cota);stroke:var(--card);stroke-width:5px">${t}</text>`;
-      if (xi !== null) pf.push(et(xi, G.yColaP + 15, 'P'));
-      if (xf !== null) pf.push(et(xf, G.yColaF + 15, 'F'));
+      if (xi !== null) pf.push(et(xi, G.yColaP + 15, (Gr.n + 1) + 'P'));   // 1P, 2P, 3P… y 1F, 2F, 3F… (lo pidió el profesor)
+      if (xf !== null) pf.push(et(xf, G.yColaF + 15, (Gr.n + 1) + 'F'));
     }
   }));
   // saltos entre bobinas del grupo
@@ -560,7 +560,7 @@ function pasoColas(D) {
   return {t: 'Principio largo, final corto',
     h: `Cada grupo tiene dos cables sueltos: el <b>principio</b>, por donde empieza (en U: ${lista(ini)}), y el <b>final</b>, por donde acaba (${lista(fin)}). ` +
        `Deja el principio <b>un poco más largo</b> que el final: 1 o 2 cm más en la plantilla. Y los dos, <b>por debajo del salto más bajo</b>, para que se vean bien. Cuando haya muchos grupos dibujados, así sabrás de un vistazo cuál es cada uno al unirlos. ` +
-       `En el dibujo, <b>P</b> = principio (el largo) y <b>F</b> = final (el corto). En la animación siguiente se unen los grupos.`,
+       `En el dibujo, <b>1P</b> es el principio del grupo 1 (el largo) y <b>1F</b>, su final (el corto); <b>2P</b> y <b>2F</b>, los del grupo 2, y así todos. En la animación siguiente se unen los grupos.`,
     v: {coils: bobinasDe(D, 'U'), saltos: saltosDe(D, ['U']), nuevo: colas, etqPF: true}};
 }
 
@@ -661,29 +661,29 @@ const PASOS = {
     const uni = [], fg = [], s = [];
     const vista = x => Object.assign({coils, saltos, uniones: uni.slice(), flechasG: fg.slice(), etqPF: true, nuevo: []}, x);
     const ini = gs.map(G => G.ini.k);
-    s.push({t: 'La fase U con sus grupos', h: `La fase U tiene <b>${D.Gf} grupos</b>, que empiezan en ${lista(ini)}. Hay que unirlos en serie para que salga un solo devanado, de U1 a U2. Recuerda: en cada grupo el cable <b>largo es el principio (P)</b> y el <b>corto, el final (F)</b>.`, v: vista({})});
+    s.push({t: 'La fase U con sus grupos', h: `La fase U tiene <b>${D.Gf} grupos</b>, que empiezan en ${lista(ini)}. Hay que unirlos en serie para que salga un solo devanado, de U1 a U2. Recuerda: en cada grupo el cable <b>largo es el principio (P)</b> y el <b>corto, el final (F)</b>. Delante llevan el número del grupo: <b>1P</b> y <b>1F</b> son los del grupo 1, <b>2P</b> y <b>2F</b> los del 2…`, v: vista({})});
     const polos = D.conexion === 'polos';
     const entra = G => G.sentido === 1 ? G.ini : G.fin, sale = G => G.sentido === 1 ? G.fin : G.ini;
-    const letra = (G, e) => e === G.ini ? 'P' : 'F', nombre = (G, e) => e === G.ini ? 'principio' : 'final';
+    const letra = (G, e) => (G.n + 1) + (e === G.ini ? 'P' : 'F'), nombre = (G, e) => e === G.ini ? 'principio' : 'final';
     const bobs = G => G.bobinas.length > 1 ? `sus ${G.bobinas.length} bobinas (pasando por los saltos de abajo)` : 'su bobina';
     const G0 = gs[0];
     fg.push(0);
     s.push({t: 'Empezamos en U1: la corriente por el grupo 1', h: `Los grupos se unen <b>siguiendo la corriente</b>. Empezamos por el principio del grupo 1, en la ranura <b>${R(G0.ini.k)}</b>: será <b>U1</b>. ` +
-        `La corriente entra por ahí, recorre ${bobs(G0)} y llega al <b>final (F) del grupo 1</b>, en la ranura <b>${R(G0.fin.k)}</b>. Fíjate en las flechas: sube por la izquierda y baja por la derecha.`,
+        `La corriente entra por ahí, recorre ${bobs(G0)} y llega al <b>final del grupo 1 (1F)</b>, en la ranura <b>${R(G0.fin.k)}</b>. Fíjate en las flechas: sube por la izquierda y baja por la derecha.`,
       v: vista({marca: [{k: R(G0.ini.k), c: 'U'}, {k: R(G0.fin.k), c: 'U'}]})});
     for (let i = 0; i < n - 1; i++) {
       const A = gs[i], B = gs[i + 1], u = D.uniones.U[i], de = sale(A), a = entra(B);
       const tipo = `${nombre(A, de)} con ${nombre(B, a)}`;
       uni.push(u.id);
       const h = i === 0
-        ? `Hemos llegado al F del grupo 1. Antes de seguir hay que preguntarse: <b>¿unión por polos o por polos consecuentes?</b> ` + (polos
+        ? `Hemos llegado al <b>1F</b>, el final del grupo 1. Antes de seguir hay que preguntarse: <b>¿unión por polos o por polos consecuentes?</b> ` + (polos
           ? (D.tipo === 'conc' ? `Este concéntrico tiene 2 polos y un grupo por polo (G<sub>f</sub> = 2p = 2)` : `En los imbricados hay un grupo por polo (G<sub>f</sub> = 2p = ${D.Gf})`) +
-            `: unión <b>por polos</b>. Cada grupo tiene que dar el polo contrario que el anterior, así que la corriente tiene que recorrer el grupo 2 <b>al revés</b>: entra por su F. ` +
-            `Vamos del <b>F</b> del grupo 1 al <b>F</b> del grupo 2 (${R(de.k)} con ${R(a.k)}): <b>final con final</b>.`
-          : `Con ${D.polos} polos, el concéntrico tiene solo G<sub>f</sub> = p = ${D.Gf} grupos por fase, la mitad que polos: unión <b>por polos consecuentes</b>. Todos los grupos dan el mismo polo, así que la corriente recorre el grupo 2 <b>igual</b> que el 1: entra por su P. ` +
-            `Vamos del <b>F</b> del grupo 1 al <b>P</b> del grupo 2 (${R(de.k)} con ${R(a.k)}): <b>final con principio</b>.`)
-        : `Hemos llegado al <b>${letra(A, de)}</b> del grupo ${i + 1} (ranura ${R(de.k)}). Seguimos ${polos ? '<b>por polos</b>: el grupo siguiente, al revés que este' : 'por <b>polos consecuentes</b>: el grupo siguiente, igual que este'}. ` +
-          `Vamos al <b>${letra(B, a)}</b> del grupo ${i + 2} (ranura ${R(a.k)}): <b>${tipo}</b>.`;
+            `: unión <b>por polos</b>. Cada grupo tiene que dar el polo contrario que el anterior, así que la corriente tiene que recorrer el grupo 2 <b>al revés</b>: entra por su final, el <b>2F</b>. ` +
+            `Vamos del <b>1F</b> al <b>2F</b> (${R(de.k)} con ${R(a.k)}): <b>final con final</b>.`
+          : `Con ${D.polos} polos, el concéntrico tiene solo G<sub>f</sub> = p = ${D.Gf} grupos por fase, la mitad que polos: unión <b>por polos consecuentes</b>. Todos los grupos dan el mismo polo, así que la corriente recorre el grupo 2 <b>igual</b> que el 1: entra por su principio, el <b>2P</b>. ` +
+            `Vamos del <b>1F</b> al <b>2P</b> (${R(de.k)} con ${R(a.k)}): <b>final con principio</b>.`)
+        : `Hemos llegado al <b>${letra(A, de)}</b>, el ${nombre(A, de)} del grupo ${i + 1} (ranura ${R(de.k)}). Seguimos ${polos ? '<b>por polos</b>: el grupo siguiente, al revés que este' : 'por <b>polos consecuentes</b>: el grupo siguiente, igual que este'}. ` +
+          `Vamos al <b>${letra(B, a)}</b>, el ${nombre(B, a)} del grupo ${i + 2} (ranura ${R(a.k)}): <b>${tipo}</b>.`;
       s.push({t: i === 0 ? '¿Por polos o por polos consecuentes?' : `Del grupo ${i + 1} al grupo ${i + 2}`, h,
         v: vista({nuevo: ['u' + u.id], marca: [{k: R(a.k), c: 'U'}], etqUn: [{id: u.id, l1: polos ? 'unión por polos' : 'polos consecuentes', l2: tipo}]})});
       fg.push(i + 1);
