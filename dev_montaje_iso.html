@@ -277,6 +277,7 @@ svg text{font-family:"Atkinson Hyperlegible",Verdana,Arial,sans-serif}
 .cordel{fill:none;stroke:#E08A1E;stroke-dasharray:6 4;stroke-linecap:round}
 .tcordel{fill:#E08A1E;font-weight:700}
 .tpuen{fill:var(--ink);font-weight:700;paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.tsal{fill:var(--ink);font-weight:700;paint-order:stroke;stroke:var(--card);stroke-width:4px}
 .tran{fill:var(--ink);font-weight:700;paint-order:stroke;stroke:#F2B400;stroke-width:5px;stroke-opacity:.55}
 .tmuted{fill:var(--muted)}
 .macarron{fill:none;stroke:#e9ecef;opacity:.55;stroke-linecap:round;stroke-linejoin:round}
@@ -576,6 +577,13 @@ function dibuja() {
   if (E.cordel) { const pts = puente(PUEN.Uu1, 0); pu += '<path class="cordel" style="stroke-width:' + (1.6 * C.K).toFixed(1) + '" d="' + camino(C, pts) + '"/>' + rot(P(rPuente(PUEN.Uu1) + 9, (phi(6) + phi(12)) / 2, -1), 'cordel', 'tcordel', 14 * Lt, 4); }
   // rótulos de los puentes nuevos: «del 1F al 2F»
   E.np.forEach((id) => { const u = PUEN[id]; pu += rot(P(rPuente(u) + 7.5, (phi(u.de) + phi(u.a)) / 2, -2), u.txt, 'tpuen', 12.5 * Math.min(Lt, 1.6), 4); });
+  // los extremos sueltos (U1 de la ranura 1, U2 de la 19…) desde que se mete su grupo, hasta que se llevan a la caja
+  if (!E.caja) Object.keys(SAL).forEach((nom) => {
+    const sl = SAL[nom], id = sl.f + (nom[1] === '1' ? 1 : POLOS);
+    if (!E.bob.includes(id)) return;
+    const nv = nueva(id), dy = nv ? dyN : 0, f = phi(sl.k), y = -3 - nivel(sl.f), pts = [P(66, f, -2 + dy), P(RFON + 1, f, y + dy), P(RE + 12, f, y + dy)];
+    pu += '<g' + (nv ? ' style="opacity:' + opN + '"' : '') + '>' + (nv ? halo(C, pts, 2.2) : '') + tubo(C, pts, 2.2, COL[sl.f]) + rot(P(RE + 21, f, y), nom, 'tsal', 15 * Math.min(Lt, 1.6), 5) + '</g>';
+  });
   $('gPuen').innerHTML = pu;
   // la caja de bornes con las salidas y la cinta de carrocero
   let cj = '';
