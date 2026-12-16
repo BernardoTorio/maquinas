@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cuidar el sentido al construir las bobinas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<script>(function(){try{var t=localStorage.getItem('maq-tema');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<style>
+:root{--bg:#EEF1F4;--ink:#1a1a1a;--muted:#56606b;--card:#fff;--line:#cfd6de;--acc:#1F4E79;--field:#2E75B6;--cu:#C87533;--cur:#D9362E;--gray:#8a939c;--force:#3F8F2A;--ph1:#D9362E;--ph2:#2E75B6;--ph3:#3F8F2A;--steel:#9aa5b1;--steel2:#c3cbd3;--warn:#C00000;--ok:#3F8F2A;--grid:#e3e8ee;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15191e;--ink:#eef1f4;--muted:#a9b3bd;--card:#1f252c;--line:#36404b;--acc:#8EC1F0;--field:#6FAEE8;--force:#7BC45A;--ph1:#F06A5F;--ph2:#6FAEE8;--ph3:#7BC45A;--steel:#5d6874;--steel2:#3e4852;--warn:#FF7B72;--ok:#7BC45A;--grid:#2a323b}}
+:root[data-theme="dark"]{--bg:#15191e;--ink:#eef1f4;--muted:#a9b3bd;--card:#1f252c;--line:#36404b;--acc:#8EC1F0;--field:#6FAEE8;--force:#7BC45A;--ph1:#F06A5F;--ph2:#6FAEE8;--ph3:#7BC45A;--steel:#5d6874;--steel2:#3e4852;--warn:#FF7B72;--ok:#7BC45A;--grid:#2a323b}
+*,*::before,*::after{box-sizing:inherit}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",Verdana,Arial,sans-serif;font-size:18px;line-height:1.45}
+main{max-width:1180px;margin:0 auto;padding:16px 16px 36px}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid var(--acc);color:var(--acc);background:var(--card);font-weight:700;font-size:.95rem;text-decoration:none}
+.back:hover,.back:focus-visible{background:var(--acc);color:#fff;outline:none}
+.crumbs{font-size:.88rem;color:var(--muted);flex:1 1 auto}
+.crumbs a{color:var(--muted)} .crumbs b{color:var(--ink)}
+.theme{font:inherit;font-size:.9rem;font-weight:700;padding:7px 12px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.top{border-bottom:4px solid var(--acc);padding-bottom:8px;margin-bottom:16px}
+.top small{color:var(--muted);font-weight:700}
+h1{margin:2px 0 4px;font-size:clamp(1.5rem,3.6vw,2.2rem);line-height:1.15;color:var(--acc)}
+.sub{margin:0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.stage,.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+.stage svg{display:block;width:100%;height:auto;touch-action:manipulation;user-select:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.88rem;color:var(--muted);padding:6px 6px 2px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.panel{padding:14px 16px}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.ctrl button,.seg button{font:inherit;font-weight:700;padding:11px 12px;border-radius:10px;border:2px solid var(--acc);cursor:pointer;flex:1 1 120px;background:var(--card);color:var(--acc)}
+.ctrl button.main{background:var(--acc);color:#fff}
+.ctrl button.main.on{background:var(--cur);border-color:var(--cur)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
+.seg button{flex:1 1 70px;padding:8px 8px;font-size:.92rem;border-width:2px}
+.seg button[aria-pressed="true"],.ctrl button[aria-pressed="true"]:not(.main){background:var(--acc);color:#fff}
+.lab{font-weight:700;font-size:.95rem;margin:2px 0 2px}
+.sl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;font-size:.95rem;margin-bottom:12px}
+.sl label{font-weight:700} .sl output{font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums}
+.sl input{grid-column:1/3}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #F2B400;outline-offset:2px}
+.read{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+.read div{border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+.read small{display:block;color:var(--muted);font-size:.8rem}
+.read b{font-size:1.25rem;font-variant-numeric:tabular-nums}
+.state{border-radius:10px;padding:8px 12px;font-weight:700;margin-bottom:10px;background:var(--grid)}
+.state.ok{background:rgba(63,143,42,.16);color:var(--ok)} .state.bad{background:rgba(217,54,46,.15);color:var(--warn)} .state.mid{background:rgba(242,180,0,.2)}
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+@media (max-width:620px){.boxes{grid-template-columns:1fr}}
+.box{border-radius:12px;padding:14px 16px;font-size:1rem;line-height:1.45;margin:0;background:var(--card);border:1px solid var(--line)}
+.box h2{font-size:1.05rem;margin:0 0 6px;color:var(--acc)}
+.box.blue{background:rgba(46,117,182,.10);border-left:6px solid var(--field)}
+.box.green{background:rgba(63,143,42,.10);border-left:6px solid var(--force)}
+.box ul,.box ol{margin:0;padding-left:20px}.box li{margin-bottom:6px}
+.box p{margin:0 0 8px}
+.box li.on{background:rgba(242,180,0,.25);border-radius:6px}
+.hint{font-size:.88rem;color:var(--muted);margin:6px 4px 0}
+svg text{font-family:"Atkinson Hyperlegible",Verdana,Arial,sans-serif}
+.hit{cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* --- devanados --- */
+:root{--mark:rgba(242,180,0,.18);--slot:#c3cbd3;--muted2:#9aa5b1;--cota:#8A6500;--polN:rgba(217,54,46,.13);--polS:rgba(46,117,182,.13)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--mark:rgba(242,180,0,.16);--slot:#4a5560;--muted2:#5d6874;--cota:#F2C14E;--polN:rgba(240,106,95,.2);--polS:rgba(111,174,232,.2)}}
+:root[data-theme="dark"]{--mark:rgba(242,180,0,.16);--slot:#4a5560;--muted2:#5d6874;--cota:#F2C14E;--polN:rgba(240,106,95,.2);--polS:rgba(111,174,232,.2)}
+.toolbar{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:12px}
+.toolbar .fila{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap}
+.toolbar .fila+.fila{margin-top:8px}
+.toolbar .lab{min-width:84px;margin:0}
+.toolbar .seg{margin:0;flex:1 1 auto}
+.toolbar .seg button{flex:0 1 auto;padding:8px 14px}
+.toolbar .seg .salto{flex-basis:100%;height:0}
+.toolbar .seg button[aria-pressed="true"]{background:#1F4E79;border-color:#1F4E79;color:#fff}
+.toolbar .hint{margin:8px 0 0}
+.chk{display:flex;gap:8px;align-items:center;font-weight:700;font-size:.95rem;margin-top:8px}
+.chk input{width:22px;height:22px;accent-color:var(--acc)}
+.stage .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:8px}
+.stage svg{display:block;width:100%;height:auto}
+#desliza{margin:0 4px 6px}
+.pasos{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+.pasos>button{font:inherit;font-weight:700;padding:11px 14px;border-radius:10px;border:2px solid var(--acc);cursor:pointer;background:var(--card);color:var(--acc);min-height:48px}
+.pasos>button.main{background:#1F4E79;border-color:#1F4E79;color:#fff}
+.pasos>button:disabled{opacity:.45;cursor:default}
+.pasos .donde{flex:1;text-align:center;font-weight:700;color:var(--muted)}
+.lpasos{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.lpasos button{font:inherit;font-size:.9rem;padding:6px 11px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:38px}
+.lpasos button b{margin-right:3px}
+.lpasos button.hecho{border-color:var(--ok)}
+.lpasos button[aria-current="step"]{background:#1F4E79;border-color:#1F4E79;color:#fff}
+.lpasos button:disabled{opacity:.4;cursor:default}
+table.cuentas{width:100%;border-collapse:collapse;font-size:.95rem}
+.cuentas th{text-align:left;font-weight:700;padding:6px 8px 6px 0;vertical-align:top}
+.cuentas th small{display:block;font-weight:400;color:var(--muted);font-size:.85rem}
+.cuentas td{padding:6px 0;text-align:right;white-space:nowrap;vertical-align:top}
+.cuentas tr+tr{border-top:1px solid var(--line)}
+.cuentas tr.mal{color:var(--warn)} .cuentas tr.mal th small{color:var(--warn)}
+table.tpr{border-collapse:collapse;margin-top:4px}
+.tpr th,.tpr td{border:1px solid var(--line);padding:4px 16px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums;min-width:52px}
+.veredicto{font-weight:700;border-radius:8px;padding:6px 10px;margin:8px 0 0!important}
+.veredicto.bien{background:rgba(63,143,42,.16);color:var(--ok)} .veredicto.mal{background:rgba(217,54,46,.15);color:var(--warn)}
+@keyframes brilla{0%,100%{opacity:1}50%{opacity:.25}}
+.nuevo{animation:brilla 1s ease-in-out 3}
+@media (max-width:620px){.toolbar .lab{min-width:0;flex-basis:100%}.pasos .donde{flex-basis:100%;order:-1}.pasos>button{flex:1 1 40%}}
+
+/* --- tira del tema, «Para qué sirve» y botón Siguiente (como las del Tema 6 de Automatismos) --- */
+.tnav{--tok:#2E8B3E;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 14px}
+.tnav a{text-decoration:none;color:var(--ink);border:2px solid var(--line);border-radius:10px;font-weight:700;background:var(--card);min-height:44px;display:flex;align-items:center;justify-content:center;padding:0 12px}
+.tnav a:hover{border-color:var(--acc)}
+.tnav .where{flex:1;text-align:center;font-weight:700;color:var(--muted);font-size:.95rem}
+.tnav .steps{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px}
+.tnav .steps a{flex:1 1 auto;min-width:44px;padding:0 4px;font-size:.95rem;white-space:nowrap}
+.tnav .steps a.cur{background:#1F4E79;border-color:#1F4E79;color:#fff}
+.tnav a.off{visibility:hidden}
+.tnav .steps a.seen::after{content:"✓";margin-left:3px;font-size:.78em;color:var(--tok)}
+.tnav .steps a.cur.seen::after{color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tnav{--tok:#6fd98a}}
+:root[data-theme="dark"] .tnav{--tok:#6fd98a}
+.nextbig{display:flex;align-items:center;justify-content:center;margin:18px 0 0;padding:16px;border-radius:12px;background:#1F4E79;color:#fff;font-weight:700;font-size:1.1rem;text-decoration:none;text-align:center}
+.nextbig:hover{background:#163a5c}
+.box.pqs{border-left:6px solid var(--acc)}
+.box.pqs p{margin:0}
+.boxes>.pqs.full{grid-column:1 / -1}
+@media (min-width:621px){
+  .boxes.b3{grid-template-rows:auto 1fr}
+  .boxes.b3>:first-child{grid-column:1;grid-row:1}
+  .boxes.b3>.pqs{grid-column:1;grid-row:2}
+  .boxes.b3>.pqs+*{grid-column:2;grid-row:1 / span 2}
+}
+@media (max-width:620px){.crumbs{display:none}.theme,.themebtn{margin-left:auto}
+  .tnav>a{padding:0 9px}.tnav .where{font-size:.86rem}
+  .tnav .steps a.seen{position:relative}.tnav .steps a.seen::after{position:absolute;top:1px;right:3px;margin:0;font-size:.62em}}
+.tnav .steps a.connom{flex:1 1 0;flex-direction:column;gap:1px;padding:6px 8px;white-space:normal;text-align:center;line-height:1.15;position:relative}
+.tnav .steps a.connom .nom{font-weight:400;font-size:.86rem}
+.tnav .steps a.connom.seen::after{position:absolute;top:3px;right:6px;margin:0}
+@media (max-width:620px){.tnav .steps a.connom{flex:1 1 40%}}
+/* --- fin de la tira del tema --- */
+/* --- barra de arriba: volver, dónde estás y modo claro/oscuro (como en Automatismos) --- */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:4px 0 10px;border-bottom:1px solid var(--line)}
+.tb-left{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.tbback{flex:none;display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 12px;border-radius:10px;border:2px solid var(--line);color:var(--ink);text-decoration:none;font-size:1rem;font-weight:700;background:transparent;white-space:nowrap}
+.tbback:hover,.themebtn:hover{border-color:#1F4E79}
+.topbar .crumbs{min-width:0;flex:1;overflow:hidden;white-space:nowrap;text-overflow:clip;direction:rtl;text-align:left;font-size:.92rem;color:var(--muted)}
+.topbar .crumbs span.in{direction:ltr;unicode-bidi:bidi-override}
+.topbar .crumbs a{color:var(--muted);text-decoration:none;border-bottom:1px dotted var(--muted)}
+.topbar .crumbs .sep{margin:0 6px;opacity:.7}
+.topbar .crumbs b{color:var(--ink)}
+.themebtn{flex:none;width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--ink);font-size:1.15rem;cursor:pointer;line-height:1;padding:0}
+@media (max-width:620px){.topbar .crumbs{display:none}}
+/* --- montaje del estator --- */
+:root{--papel:#D9A520;--cuna:#B98A16;--cunab:#7A5A08;--esm:#7A4A1E;--mac:#4F7C9A;--cordon:#6B6B6B;--marca:#F2B400;--lapiz:#4a4f55;--plant:rgba(46,117,182,.06)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--papel:#E8C15A;--cuna:#C9A23C;--cunab:#F3DB94;--esm:#3a2410;--mac:#7FB0CF;--cordon:#B9B9B9;--lapiz:#c9ced4;--plant:rgba(111,174,232,.07)}}
+:root[data-theme="dark"]{--papel:#E8C15A;--cuna:#C9A23C;--cunab:#F3DB94;--esm:#3a2410;--mac:#7FB0CF;--cordon:#B9B9B9;--lapiz:#c9ced4;--plant:rgba(111,174,232,.07)}
+.stage svg{max-height:84vh}
+.stage .scroll svg{min-width:640px}
+.toolbar .fila[hidden]{display:none}
+.pieza{cursor:pointer}
+.pieza:hover{filter:brightness(1.08)}
+.pieza:focus{outline:none}.pieza:focus-visible .marco,.pieza:focus-visible>rect:first-child{stroke:#F2B400;stroke-width:4}
+.marco{fill:none;stroke:#F2B400;stroke-width:4;stroke-dasharray:9 6;pointer-events:none}
+text.halo{paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.lpasos li.corte{flex-basis:100%;height:0}
+.otra{font:inherit;font-weight:700;padding:8px 14px;border-radius:10px;border:2px solid var(--acc);background:var(--card);color:var(--acc);cursor:pointer;margin:6px 4px 0}
+.box.taller{background:rgba(63,143,42,.10);border-left:6px solid var(--force)}
+.box.taller h2{color:var(--ok)}
+/* --- sentido de las bobinas --- */
+:root{--nN:rgba(217,54,46,.14);--nS:rgba(46,117,182,.14);--carro:#EADFB8;--carrob:#B9A66A;--wood:#B07A45;--wood2:rgba(176,122,69,.13);--tape:#2b2b2b}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--nN:rgba(240,106,95,.20);--nS:rgba(111,174,232,.20);--wood:#8a5f36;--wood2:rgba(176,122,69,.16);--tape:#0d0d0d}}
+:root[data-theme="dark"]{--nN:rgba(240,106,95,.20);--nS:rgba(111,174,232,.20);--wood:#8a5f36;--wood2:rgba(176,122,69,.16);--tape:#0d0d0d}
+.flu{stroke-dasharray:2 14;stroke-linecap:round;animation:flu .9s linear infinite}
+.flu.rev{animation-direction:reverse}
+.flu.campo{stroke-dasharray:2 18;animation-duration:1.6s;opacity:.9}
+@keyframes flu{to{stroke-dashoffset:-16}}
+.hit{cursor:pointer}.hit:hover{filter:brightness(1.08)}.hit:focus{outline:none}
+.hit:focus-visible>*:first-child{stroke:#F2B400;stroke-width:4}
+.box.porque{background:rgba(46,117,182,.10);border-left:6px solid var(--field)}
+#sOp button[aria-pressed="true"]:last-child{background:var(--warn);border-color:var(--warn);color:#fff}
+</style>
+</head>
+<body>
+<main>
+  <header class="topbar"><div class="tb-left"><a class="tbback" href="index.html#animaciones" title="Volver al índice (tecla Esc)">← Volver al índice</a><nav class="crumbs" aria-label="Dónde estás"><span class="in"><a href="index.html">Máquinas Eléctricas</a><span class="sep">›</span><a href="index.html#animaciones">Animaciones</a><span class="sep">›</span><a href="index.html#animaciones">Tema 4</a><span class="sep">›</span><b>T4.19 Cuidar el sentido de las bobinas</b></span></nav></div><button id="themeBtn" class="themebtn" type="button" aria-label="Cambiar modo claro u oscuro">🌙</button></header>
+  <nav class="tnav" aria-label="Animaciones del Tema 4"><a class="tarr" href="dev_montaje_iso.html" aria-label="Anterior: Montar el estator en perspectiva">‹ T4.18 3D</a><span class="where">Tema 4 · 7 de 7</span><a class="tarr" href="index.html#animaciones" aria-label="Volver a las animaciones">Fin ›</a><div class="steps"><a href="dev_calculos.html" class="connom" title="Las cuentas del devanado"><span>T4.4 a 4.17</span><span class="nom">Las cuentas del devanado</span></a><a href="dev_imb1_bobinas.html" class="connom" title="Devanados imbricados de simple capa"><span>T4.11 y 4.12</span><span class="nom">Devanados imbricados de simple capa</span></a><a href="dev_imb2_bobinas.html" class="connom" title="Devanados imbricados de doble capa"><span>T4.13</span><span class="nom">Devanados imbricados de doble capa</span></a><a href="dev_conc_grupos.html" class="connom" title="Devanados concéntricos"><span>T4.14 a 4.16</span><span class="nom">Devanados concéntricos</span></a><a href="dev_montaje.html" class="connom" title="Del esquema al estator"><span>T4.18 2D</span><span class="nom">Del esquema al estator</span></a><a href="dev_montaje_iso.html" class="connom" title="Montar el estator en perspectiva"><span>T4.18 3D</span><span class="nom">Montar el estator en perspectiva</span></a><a href="dev_sentido.html" class="connom cur" aria-current="page" title="Cuidar el sentido de las bobinas"><span>T4.19</span><span class="nom">Cuidar el sentido de las bobinas</span></a></div></nav>
+  <header class="top"><small>Máquinas Eléctricas 2MB · Tema 4 · Práctica 2 · Construcción del motor</small><h1>Cuidar el sentido al construir las bobinas</h1>
+  <p class="sub">Nuestro motor: 24 ranuras, 4 polos, imbricado de una capa; cada fase, 4 bobinas hechas del tirón, sin soldaduras. Primero, un repaso de cómo la corriente decide el sentido del campo; después, cada cosa que hay que cuidar en el taller y por qué. En cada paso puedes ver qué pasa si no se cuida (botón ✗ o tocando el dibujo). Avanza con «Paso siguiente» o con las flechas ← →.</p></header>
+  <div class="toolbar"><div class="fila"><span class="lab">Parte</span><div class="seg" id="sParte"><button type="button" data-v="1" aria-pressed="true">1 · Repaso: corriente y campo</button><button type="button" data-v="2" aria-pressed="false">2 · En el taller: cuidar el sentido</button></div></div>
+  <div class="fila"><span class="lab">Prueba</span><div class="seg" id="sOp"><button type="button" aria-pressed="true">✓</button><button type="button" aria-pressed="false">✗</button></div></div></div>
+  <div class="stage">
+    <p class="hint" id="desliza" hidden>↔ El dibujo no cabe entero: deslízalo hacia los lados.</p>
+    <div class="scroll"><svg id="sv" viewBox="0 0 1000 600" role="img" aria-label="Dibujo"></svg></div>
+    <button class="otra" id="otraVez" type="button" hidden>↻ Ver otra vez</button>
+    <div class="legend" id="ley"></div>
+    <div class="pasos" id="navPasos"><button class="ant" type="button">‹ Paso anterior</button><span class="donde"></span><button class="sig main" type="button">Paso siguiente ›</button><ol class="lpasos" aria-label="Los pasos"></ol></div>
+  </div>
+  <div class="boxes b4">
+    <div class="box" id="exp" aria-live="polite"></div>
+    <div class="box porque" id="pq"></div>
+    <div class="box taller" id="taller"></div>
+<div class="box pqs"><h2>Para qué sirve</h2><p>Para que el motor funcione a la primera. Si una sola bobina queda al revés, el motor <b>zumba, se calienta y casi no tiene fuerza</b>, y por fuera no se ve. Aquí ves <b>por qué</b> hay que cuidar el sentido en cada paso: al bobinar, al marcar, al atar, en la mesa y al meter las bobinas.</p></div>
+  </div>
+  <a class="nextbig" href="index.html#animaciones">Has llegado al final del Tema 4 · Volver a las animaciones →</a>
+</main>
+<script>
+(function(){const b=document.getElementById('themeBtn'),r=document.documentElement;
+ const cur=()=>{const t=r.getAttribute('data-theme');if(t==='light'||t==='dark')return t;return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';};
+ const paint=()=>{const d=cur()==='dark';b.textContent=d?'☀️':'🌙';b.setAttribute('aria-label',d?'Cambiar a modo claro':'Cambiar a modo oscuro');b.title=b.getAttribute('aria-label');};
+ b.onclick=()=>{const t=cur()==='dark'?'light':'dark';r.setAttribute('data-theme',t);try{localStorage.setItem('maq-tema',t);}catch(e){}paint();};paint();})();
+// ====================================================================================
+// Cuidar el sentido al construir las bobinas (Tema 4 · Práctica 2 · Máquinas Eléctricas 2MB)
+// Motor del taller: 24 ranuras, 4 polos, imbricado de una capa; cada fase, 4 grupos de una
+// bobina hechos del tirón en la bobinadora (sin soldaduras); al meterlos, el 2 y el 4 dados la vuelta.
+// Parte 1 (repaso): campo de un cable, de una bobina, el sentido del enrollado y los 4 polos.
+// Parte 2 (taller): bobinadora, cinta de carrocero, cinta aislante, la mesa, meter desde el
+// lado de la caja y la comprobación con brújula. Cada paso tiene «bien» y «¿y si no…?».
+// ====================================================================================
+const $ = id => document.getElementById(id);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const f1 = v => (+v).toFixed(1);
+const PI = Math.PI;
+function fl(x, y, a, col, s = 12) {      // punta de flecha en (x, y) mirando hacia el ángulo a
+  const p = [[s, 0], [-s * .7, s * .62], [-s * .7, -s * .62]].map(([u, v]) => [x + u * Math.cos(a) - v * Math.sin(a), y + u * Math.sin(a) + v * Math.cos(a)]);
+  return `<polygon points="${p.map(q => f1(q[0]) + ',' + f1(q[1])).join(' ')}" fill="${col}"/>`;
+}
+function T(x, y, txt, o = {}) {
+  return `<text x="${f1(x)}" y="${f1(y)}" font-size="${o.fs || 17}" text-anchor="${o.a || 'middle'}" fill="${o.c || 'var(--ink)'}"${o.b ? ' font-weight="700"' : ''} class="halo"${o.extra || ''}>${txt}</text>`;
+}
+const dPol = pts => 'M' + pts.map(p => f1(p[0]) + ' ' + f1(p[1])).join('L');
+function polo(x, y, sgn, mal = false, s = 22) {   // sgn +1 norte, -1 sur
+  const N = sgn > 0;
+  return `<g><rect x="${f1(x - s)}" y="${f1(y - s)}" width="${2 * s}" height="${2 * s}" rx="8" fill="${N ? 'var(--nN)' : 'var(--nS)'}" stroke="${mal ? 'var(--warn)' : (N ? 'var(--ph1)' : 'var(--ph2)')}" stroke-width="${mal ? 4 : 2}"${mal ? ' stroke-dasharray="6 4"' : ''}/>` +
+    `<text x="${f1(x)}" y="${f1(y + s * .36)}" font-size="${s * 1.05}" font-weight="700" text-anchor="middle" fill="${N ? 'var(--ph1)' : 'var(--ph2)'}">${N ? 'N' : 'S'}</text></g>`;
+}
+function giro(x, y, sentido, col, r = 20) {       // flecha circular: +1 como las agujas del reloj
+  const a0 = -PI / 2 + .5, a1 = -PI / 2 + 2 * PI - .5;
+  const P = a => [x + r * Math.cos(a), y + r * Math.sin(a)];
+  let d, punta;
+  if (sentido > 0) { const [x0, y0] = P(a0), [x1, y1] = P(a1); d = `M${f1(x0)} ${f1(y0)}A${r} ${r} 0 1 1 ${f1(x1)} ${f1(y1)}`; punta = fl(x1, y1, a1 + PI / 2, col, 8); }
+  else { const [x0, y0] = P(a1), [x1, y1] = P(a0); d = `M${f1(x0)} ${f1(y0)}A${r} ${r} 0 1 0 ${f1(x1)} ${f1(y1)}`; punta = fl(x1, y1, a0 - PI / 2, col, 8); }
+  return `<path d="${d}" fill="none" stroke="${col}" stroke-width="3.5"/>${punta}`;
+}
+function cinta(x, y, txt, w = 38, h = 22) {        // trozo de cinta de carrocero con algo escrito
+  return `<g><rect x="${f1(x - w / 2)}" y="${f1(y - h / 2)}" width="${w}" height="${h}" rx="3" fill="var(--carro)" stroke="var(--carrob)" stroke-width="1.5"/>` +
+    `<text x="${f1(x)}" y="${f1(y + 6)}" font-size="15" font-weight="700" text-anchor="middle" fill="#3a3326">${txt}</text></g>`;
+}
+const flu = (d, col, rev, w = 4, cls = '') => `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" class="flu${rev ? ' rev' : ''} ${cls}"/>`;
+
+// ------------------------------------------------------------------ hélice (bobina vista de lado)
+// mano +1: enrollada como las agujas del reloj vista desde el principio (P, a la izquierda); cur +1: la corriente entra por P
+function bobina(cx, cy, L, R, n, mano, cur, o = {}) {
+  const x0 = cx - L / 2, x1 = cx + L / 2, N = n * 48, pts = [];
+  for (let i = 0; i <= N; i++) { const th = i / N * 2 * PI * n; pts.push([x0 + L * i / N, cy - R * Math.cos(th), mano * Math.sin(th)]); }
+  const runs = []; let run = [pts[0]], fr = null;
+  for (let i = 0; i < N; i++) {
+    const zf = (pts[i][2] + pts[i + 1][2]) / 2 > 0;
+    if (fr === null) fr = zf;
+    if (zf !== fr) { runs.push({fr, pts: run}); run = [pts[i]]; fr = zf; }
+    run.push(pts[i + 1]);
+  }
+  runs.push({fr, pts: run});
+  const dir = mano * cur;                          // +1: el campo por dentro va hacia la derecha (N a la derecha)
+  let s = '';
+  // líneas de campo por fuera (de N a S)
+  const xa = dir > 0 ? x1 + 14 : x0 - 14, xb = dir > 0 ? x0 - 14 : x1 + 14, k = R * 2.9;
+  [-1, 1].forEach(lado => {
+    const d = `M${f1(xa)} ${cy}C${f1(xa + dir * L * .55)} ${f1(cy + lado * k)} ${f1(xb - dir * L * .55)} ${f1(cy + lado * k)} ${f1(xb)} ${cy}`;
+    s += `<path d="${d}" fill="none" stroke="var(--field)" stroke-width="2" opacity=".55"/>` + flu(d, 'var(--field)', false, 3, 'campo');
+    s += fl(cx, cy + lado * k * .75, dir > 0 ? PI : 0, 'var(--field)', 10);
+  });
+  runs.filter(r => !r.fr).forEach(r => { s += `<path d="${dPol(r.pts)}" fill="none" stroke="var(--cu)" stroke-width="5" opacity=".42" stroke-linecap="round"/>`; });
+  // campo por dentro
+  s += `<line x1="${f1(x0 + 6)}" y1="${cy}" x2="${f1(x1 - 6)}" y2="${cy}" stroke="var(--field)" stroke-width="3"/>` + fl(dir > 0 ? x1 - 4 : x0 + 4, cy, dir > 0 ? 0 : PI, 'var(--field)', 12);
+  runs.filter(r => r.fr).forEach(r => {
+    const d = dPol(r.pts);
+    s += `<path d="${d}" fill="none" stroke="var(--cu)" stroke-width="7" stroke-linecap="round"/>` + flu(d, 'var(--cur)', cur < 0, 3.5);
+    const m = r.pts[Math.floor(r.pts.length / 2)], m2 = r.pts[Math.floor(r.pts.length / 2) + (cur > 0 ? 2 : -2)];
+    s += fl(m[0] + 16, m[1], Math.atan2(m2[1] - m[1], m2[0] - m[0]), 'var(--cur)', 9);
+  });
+  // extremos: principio (izquierda) y final (derecha), los dos hacia arriba
+  const ya = cy - R, yt = cy - R - (o.lead || 70);
+  const dP = `M${f1(x0)} ${f1(yt)}L${f1(x0)} ${f1(ya)}`, dF = `M${f1(x1)} ${f1(ya)}L${f1(x1)} ${f1(yt)}`;
+  s += `<path d="${dP} ${dF}" stroke="var(--cu)" stroke-width="7" stroke-linecap="round" fill="none"/>` + flu(dP, 'var(--cur)', cur < 0, 3.5) + flu(dF, 'var(--cur)', cur < 0, 3.5);
+  s += cinta(x0, yt - 14, 'P') + T(x1, yt - 8, 'F', {b: true, fs: 18});
+  s += T(x0 - 26, yt + 26, cur > 0 ? 'entra' : 'sale', {c: 'var(--cur)', b: true, a: 'end', fs: 15}) + T(x1 + 26, yt + 26, cur > 0 ? 'sale' : 'entra', {c: 'var(--cur)', b: true, a: 'start', fs: 15});
+  // polos
+  s += polo(dir > 0 ? x1 + 52 : x0 - 52, cy, 1) + polo(dir > 0 ? x0 - 52 : x1 + 52, cy, -1);
+  return s;
+}
+
+// ------------------------------------------------------------------ pasos
+// cada paso: t, parte, ops (bien / ¿y si…?), draw(s) estático, anim(s, t) lo que se mueve, h, pq, taller
+const POL4 = [1, -1, 1, -1];
+const XR = k => 110 + (k - 1) * 33.5;              // ranura k en el estator «desenrollado»
+const GR = [[1, 6], [7, 12], [13, 18], [19, 24]];  // grupos de la fase U
+function signosU(vuelta) { return POL4.map((p, i) => vuelta[i] ? -p : p); }
+function repetidos(sg) { return sg.map((v, i) => v === sg[(i + 1) % 4] || v === sg[(i + 3) % 4]); }
+
+const PASOS = [
+ {t: 'El campo alrededor de un cable', parte: 1, ops: ['Corriente hacia arriba', 'Corriente hacia abajo'],
+  draw(s) {
+    const c = s.err ? -1 : 1, X = 250; let g = T(X, 62, 'El cable', {b: true, fs: 20}) + T(760, 62, 'Visto en corte, desde arriba', {b: true, fs: 20});
+    const ys = [190, 310, 430];
+    ys.forEach(y => g += `<path d="M${X - 110} ${y}A110 28 0 0 1 ${X + 110} ${y}" fill="none" stroke="var(--field)" stroke-width="2.5" opacity=".45"/>`);
+    g += `<g class="hit" data-act="err"><rect x="${X - 30}" y="90" width="60" height="470" fill="transparent"/>`;
+    const dC = `M${X} 545L${X} 95`;
+    g += `<path d="${dC}" stroke="var(--cu)" stroke-width="16" stroke-linecap="round"/>` + flu(dC, 'var(--cur)', c < 0, 5) + '</g>';
+    g += fl(X + 40, c > 0 ? 110 : 530, c > 0 ? -PI / 2 : PI / 2, 'var(--cur)', 14) + `<line x1="${X + 40}" y1="${c > 0 ? 540 : 100}" x2="${X + 40}" y2="${c > 0 ? 118 : 522}" stroke="var(--cur)" stroke-width="4"/>`;
+    g += T(X + 52, c > 0 ? 116 : 534, 'corriente', {c: 'var(--cur)', a: 'start', b: true, fs: 15});
+    ys.forEach(y => {
+      const d = c > 0 ? `M${X - 110} ${y}A110 28 0 0 0 ${X + 110} ${y}` : `M${X + 110} ${y}A110 28 0 0 1 ${X - 110} ${y}`;
+      g += `<path d="${d}" fill="none" stroke="var(--field)" stroke-width="3"/>` + flu(d, 'var(--field)', false, 3, 'campo') + fl(X + (c > 0 ? 8 : -8), y + 28, c > 0 ? 0 : PI, 'var(--field)', 11);
+    });
+    g += T(X - 125, 316, 'campo', {c: 'var(--field)', a: 'end', b: true, fs: 15});
+    // corte
+    const cx = 760, cy = 320;
+    [70, 120, 170].forEach(r => {
+      const d = c > 0 ? `M${cx + r} ${cy}A${r} ${r} 0 1 0 ${cx - r} ${cy}A${r} ${r} 0 1 0 ${cx + r} ${cy}` : `M${cx + r} ${cy}A${r} ${r} 0 1 1 ${cx - r} ${cy}A${r} ${r} 0 1 1 ${cx + r} ${cy}`;
+      g += `<path d="${d}" fill="none" stroke="var(--field)" stroke-width="2.5"/>` + flu(d, 'var(--field)', false, 3, 'campo');
+      g += fl(cx, cy - r, c > 0 ? PI : 0, 'var(--field)', 10) + fl(cx, cy + r, c > 0 ? 0 : PI, 'var(--field)', 10);
+    });
+    for (let i = 0; i < 8; i++) {                 // brújulas: el norte (rojo) sigue el campo
+      const a = i * PI / 4 + PI / 8, r = 145, x = cx + r * Math.cos(a), y = cy + r * Math.sin(a);
+      const ta = a + (c > 0 ? -PI / 2 : PI / 2), ux = Math.cos(ta) * 15, uy = Math.sin(ta) * 15;
+      g += `<circle cx="${f1(x)}" cy="${f1(y)}" r="19" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>` +
+        `<line x1="${f1(x)}" y1="${f1(y)}" x2="${f1(x + ux)}" y2="${f1(y + uy)}" stroke="#D9362E" stroke-width="5" stroke-linecap="round"/>` +
+        `<line x1="${f1(x)}" y1="${f1(y)}" x2="${f1(x - ux)}" y2="${f1(y - uy)}" stroke="var(--muted)" stroke-width="5" stroke-linecap="round"/>`;
+    }
+    g += `<g class="hit" data-act="err"><circle cx="${cx}" cy="${cy}" r="28" fill="var(--cu)" stroke="var(--esm)" stroke-width="2"/>`;
+    g += c > 0 ? `<circle cx="${cx}" cy="${cy}" r="7" fill="var(--cur)"/>` : `<path d="M${cx - 13} ${cy - 13}L${cx + 13} ${cy + 13}M${cx + 13} ${cy - 13}L${cx - 13} ${cy + 13}" stroke="var(--cur)" stroke-width="5"/>`;
+    g += '</g>' + T(cx, 530, c > 0 ? '⊙ la corriente sale hacia ti:' : '⊗ la corriente se aleja de ti:', {fs: 15, c: 'var(--muted)'}) +
+      T(cx, 552, c > 0 ? 'el campo gira al revés que las agujas del reloj' : 'el campo gira como las agujas del reloj', {fs: 15, c: 'var(--muted)'});
+    return g;
+  },
+  h: s => 'Cuando pasa corriente por un cable, a su alrededor aparece un <b>campo magnético en círculos</b>. Las brújulas se ponen de lado, siguiendo esos círculos. <b>Toca el cable</b> (o el corte) para cambiar el sentido de la corriente.<br>' +
+    (s.err ? 'Ahora la corriente <b>baja</b>: el campo gira <b>como las agujas del reloj</b> (visto desde arriba) y las brújulas se han dado la vuelta.' : 'Ahora la corriente <b>sube</b>: el campo gira <b>al revés que las agujas del reloj</b> (visto desde arriba).'),
+  pq: 'Es la <b>regla de la mano derecha</b>: coge el cable con la mano derecha, con el pulgar en el sentido de la corriente; los dedos doblados te dan el sentido del campo. <b>Si la corriente va al revés, el campo también.</b>',
+  taller: 'Acerca una brújula a un cable por el que pase corriente continua (de una pila o de una fuente). La aguja se pone de lado. Da la vuelta a los cables de la pila y la aguja se da la vuelta.'},
+
+ {t: 'El campo de una bobina', parte: 1, ops: ['Entra por el principio', 'Entra por el final'],
+  draw(s) {
+    const c = s.err ? -1 : 1;
+    return `<g class="hit" data-act="err"><rect x="270" y="170" width="460" height="280" fill="transparent"/>${bobina(500, 330, 400, 78, 6, 1, c, {lead: 80})}</g>` +
+      T(500, 560, 'El campo (azul) sale por el norte (N), da la vuelta por fuera y entra por el sur (S)', {fs: 15, c: 'var(--muted)'});
+  },
+  h: s => 'Si enrollas el cable en una <b>bobina</b>, los círculos de todas las vueltas se suman: por dentro el campo va recto y la bobina se porta como un <b>imán</b>, con un <b>norte (N)</b> por donde sale el campo y un <b>sur (S)</b> por donde entra. <b>Toca la bobina</b> para cambiar el sentido de la corriente.<br>' +
+    (s.err ? 'La corriente entra por el <b>final (F)</b>: da vueltas al revés y <b>el norte y el sur se han cambiado</b>.' : 'La corriente entra por el <b>principio (P)</b>: el norte queda a la derecha.'),
+  pq: 'Mano derecha otra vez: los dedos, en el sentido en que da vueltas la corriente; el pulgar señala el <b>norte</b>. Si la corriente da vueltas al revés, <b>el norte y el sur se cambian</b>.',
+  taller: 'En el motor, cada grupo de bobinas hace un <b>polo</b>. Que sea norte o sur depende de hacia dónde da vueltas la corriente por él. Fíjate: el principio lleva un trozo de cinta con una <b>P</b>; así sabes siempre por dónde entra.'},
+
+ {t: 'El sentido en que se enrolla', parte: 1, ops: ['Las dos enrolladas igual', 'Enrolladas al revés'],
+  draw(s) {
+    const mA = 1, mB = s.err ? -1 : 1;
+    let g = T(260, 70, 'Bobina A', {b: true, fs: 20}) + T(740, 70, 'Bobina B', {b: true, fs: 20});
+    [[260, mA, 'A'], [740, mB, 'B']].forEach(([x, m, id]) => {
+      g += `<g class="hit" data-act="${id === 'B' ? 'err' : 'none'}"><rect x="${x - 180}" y="150" width="360" height="300" fill="transparent"/>${bobina(x, 330, 250, 62, 4, m, 1, {lead: 66})}</g>`;
+      g += giro(x - 40, 500, m, m === mA ? 'var(--ok)' : 'var(--warn)', 18) + T(x - 10, 506, 'enrollada así', {a: 'start', fs: 15}) + T(x, 546, '(visto desde el principio P)', {fs: 14, c: 'var(--muted)'});
+    });
+    return g;
+  },
+  h: s => 'Dos bobinas iguales, y la corriente <b>entra en las dos por el principio (P)</b>. <b>Toca la bobina B</b> para cambiar el sentido en que se enrolló el hilo.<br>' +
+    (s.err ? '<b>La B se enrolló girando al revés.</b> La corriente entra igual, por P, pero da vueltas al otro lado: <b>sus polos salen cambiados</b>.' : 'Las dos se enrollaron girando hacia el mismo lado: con la corriente entrando por P, sus polos quedan <b>iguales</b>.'),
+  pq: 'El polo depende de hacia dónde <b>da vueltas la corriente</b>, y eso lo deciden dos cosas: <b>por qué extremo entra</b> y <b>hacia qué lado se enrolló el hilo</b>. Una vez hecha la bobina, por fuera no se nota hacia qué lado se enrolló: las dos parecen iguales.',
+  taller: 'Por eso en el taller todo va de lo mismo: <b>no perder el sentido</b>. Una bobina enrollada al revés, o metida al revés, da su polo cambiado y no se ve hasta que el motor funciona mal.'},
+
+ {t: 'Los 4 polos de una fase', parte: 1, ops: ['Polos alternos', 'Un grupo al revés'],
+  draw(s) {
+    const vuelta = s.vuelta || [false, false, false, false], sg = signosU(vuelta), rep = repetidos(sg);
+    let g = T(500, 40, 'Fase U del motor del taller: 24 ranuras · 4 polos · imbricado de una capa (estator «desenrollado»)', {fs: 16, c: 'var(--muted)'});
+    g += `<rect x="86" y="230" width="818" height="150" rx="6" fill="var(--steel2)"/>`;
+    let num = '';
+    for (let k = 1; k <= 24; k++) { g += `<rect x="${f1(XR(k) - 7)}" y="230" width="14" height="150" fill="var(--bg)" stroke="var(--steel)"/>`; num += T(XR(k), 404, k, {fs: 13, b: true, c: 'var(--muted)'}); }
+    GR.forEach(([a, b], i) => {
+      const xa = XR(a), xb = XR(b), e = sg[i], mal = rep[i];
+      const d = `M${xa} 160L${xa} 460L${xb} 460L${xb} 160Z`;
+      g += `<g class="hit" data-act="g${i}"><rect x="${xa - 16}" y="140" width="${xb - xa + 32}" height="340" fill="transparent"/>`;
+      g += `<path d="${d}" fill="none" stroke="var(--ph1)" stroke-width="6" stroke-linejoin="round"/>` + flu(d, '#FFE28A', e < 0, 3.5);
+      g += fl(xa, 305, e > 0 ? PI / 2 : -PI / 2, 'var(--cur)', 13) + fl(xb, 305, e > 0 ? -PI / 2 : PI / 2, 'var(--cur)', 13);
+      g += T((xa + xb) / 2, 130, `grupo ${i + 1}${vuelta[i] ? ' (dado la vuelta)' : ''}`, {fs: 14, b: true, c: vuelta[i] ? 'var(--warn)' : 'var(--ink)'}) + '</g>';
+      g += polo((xa + xb) / 2, 528, e, mal);
+    });
+    g += num;
+    const hay = rep.some(Boolean);
+    g += T(500, 585, hay ? '✗ Dos polos iguales juntos: el campo no da la vuelta bien' : '✓ N, S, N, S: los polos van alternos', {fs: 17, b: true, c: hay ? 'var(--warn)' : 'var(--ok)'});
+    return g;
+  },
+  h: s => {
+    const hay = repetidos(signosU(s.vuelta || [])).some(Boolean);
+    return 'Nuestro motor tiene <b>24 ranuras y 4 polos</b>. Cada fase tiene <b>4 grupos</b> de una bobina, y cada grupo hace <b>un polo</b>. Para que el motor funcione, los polos tienen que ir <b>alternos: N, S, N, S</b>. <b>Toca un grupo</b> para darle la vuelta.<br>' +
+      (hay ? '<b>✗ Hay un grupo al revés:</b> su corriente da vueltas al otro lado y su polo sale igual que el de al lado.' : '✓ Cada grupo hace el polo contrario al de al lado.');
+  },
+  pq: 'Con dos polos iguales juntos, el campo no puede dar la vuelta al estator como debe: <b>el motor zumba, vibra, se calienta</b>, gasta más corriente y tiene menos fuerza; a veces ni arranca. Y desde fuera no se ve: todas las bobinas parecen iguales.',
+  taller: 'La receta del montaje (grupos 1 y 3 derechos, <b>2 y 4 dados la vuelta</b>) solo da N, S, N, S si <b>las 4 bobinas se hicieron exactamente igual</b>. Eso es lo que cuidamos en la parte 2.'},
+
+ // ---------------------------------------------------------------- parte 2: en el taller
+ {t: 'La bobinadora: siempre hacia el mismo lado', parte: 2, ops: ['Las 4 hacia el mismo lado', 'La 3 al revés'], ciclo: 12.5,
+  draw(s) {
+    let g = `<rect x="110" y="470" width="800" height="30" rx="6" fill="var(--wood)"/>` +
+      `<rect x="180" y="296" width="640" height="8" fill="var(--steel)"/>` +
+      `<circle cx="140" cy="120" r="38" fill="var(--cu)" stroke="var(--esm)" stroke-width="3"/><circle cx="140" cy="120" r="12" fill="var(--steel2)"/>` + T(140, 62, 'carrete', {fs: 14, c: 'var(--muted)'}) +
+      `<rect x="770" y="310" width="20" height="160" fill="var(--steel)"/><rect x="200" y="310" width="20" height="160" fill="var(--steel)"/>`;
+    HX.forEach((x, i) => { g += `<rect x="${x - 40}" y="225" width="80" height="150" rx="10" fill="var(--steel2)" stroke="var(--steel)" stroke-width="2"/>` + T(x, 210, 'bobina ' + (i + 1), {fs: 14, b: true}); });
+    g += T(845, 210, 'manivela', {fs: 14, c: 'var(--muted)'});
+    return g + '<g id="dyn"></g>';
+  },
+  anim(s, t) {
+    const per = 2.4, k = Math.min(4, Math.floor(t / per)), p = k >= 4 ? 1 : (t - k * per) / per;
+    let g = '';
+    HX.forEach((x, i) => {
+      const prog = i < k ? 1 : i === k ? p : 0;
+      if (prog > 0) g += `<rect x="${x - 40}" y="225" width="80" height="150" rx="10" fill="none" stroke="var(--cu)" stroke-width="${f1(3 + 13 * prog)}"/>`;
+      if (i < k) {
+        const mal = s.err && i === 2;
+        g += giro(x, 300, mal ? -1 : 1, mal ? 'var(--warn)' : 'var(--ok)', 18);
+        if (i < 3) g += `<path d="M${x + 40} 375C${x + 50} 430 ${x + 80} 430 ${x + 90} 375" fill="none" stroke="var(--cu)" stroke-width="4"/>` + T(x + 65, 450, 'puente', {fs: 12, c: 'var(--muted)'});
+      }
+    });
+    // principio con su cinta
+    g += `<path d="M${HX[0] - 40} 375C${HX[0] - 60} 420 ${HX[0] - 70} 440 ${HX[0] - 70} 455" fill="none" stroke="var(--cu)" stroke-width="4"/>` + cinta(HX[0] - 70, 448, 'P', 30, 20);
+    const ki = Math.min(k, 3), x = HX[ki], sent = s.err && ki === 2 ? -1 : 1, giros = k >= 4 ? 0 : p * 50;
+    if (k < 4) g += `<path d="M150 150Q${(150 + x) / 2} 160 ${x - 40 + 80 * ((giros % 1))} 232" fill="none" stroke="var(--cu)" stroke-width="3"/>`;
+    const a = sent * giros * 2 * PI / 6, cx = 845, cy = 300;    // manivela (a cámara lenta: una vuelta dibujada cada 6)
+    g += `<circle cx="${cx}" cy="${cy}" r="46" fill="var(--card)" stroke="var(--steel)" stroke-width="6"/>` +
+      `<line x1="${cx}" y1="${cy}" x2="${f1(cx + 40 * Math.cos(a))}" y2="${f1(cy + 40 * Math.sin(a))}" stroke="var(--steel)" stroke-width="8" stroke-linecap="round"/>` +
+      `<circle cx="${f1(cx + 40 * Math.cos(a))}" cy="${f1(cy + 40 * Math.sin(a))}" r="9" fill="var(--ink)"/>`;
+    if (k < 4) g += giro(cx, cy, sent, sent > 0 ? 'var(--ok)' : 'var(--warn)', 62);
+    g += `<rect x="770" y="96" width="150" height="58" rx="8" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>` +
+      T(845, 120, k < 4 ? `bobina ${k + 1} de 4` : 'fase terminada', {fs: 14, c: 'var(--muted)'}) + T(845, 145, k < 4 ? `${Math.floor(giros)} / 50 vueltas` : '4 × 50 vueltas', {fs: 17, b: true});
+    // polos que darán al meterlas (el 2 y el 4 dados la vuelta)
+    const sg = POL4.map((v, i) => s.err && i === 2 ? -v : v), rep = repetidos(sg);
+    g += T(310, 552, 'Al meterlas (2 y 4 dados la vuelta), polos:', {fs: 15, a: 'end'});
+    HX.forEach((x2, i) => { if (i < k) g += polo(x2 + 40, 545, sg[i], rep[i], 17); });
+    return g;
+  },
+  h: s => 'Las 4 bobinas de la fase se hacen <b>del tirón</b>, con el mismo hilo y sin soldaduras; entre una y otra queda el <b>puente</b>. La manivela gira <b>siempre hacia el mismo lado</b>: en las 4 bobinas de la fase y en las 3 fases.<br>' +
+    (s.err ? '<b>✗ La bobina 3 se ha enrollado girando al revés.</b> Por fuera parece igual que las otras, pero su polo saldrá cambiado: N, S, S, S.' : '✓ Las 4 iguales: al meterlas con la receta, los polos salen N, S, N, S.'),
+  pq: 'Lo viste en el repaso: el polo depende del lado hacia el que se enrolla el hilo. Si todas las bobinas se hacen igual, basta la receta (el 2 y el 4 dados la vuelta) para que salgan alternas. Y si las <b>3 fases</b> se hacen igual, las tres son idénticas, solo que metidas en sitios distintos del estator: eso es lo que necesita el campo giratorio.',
+  taller: 'Antes de empezar, decidid en el grupo hacia qué lado se gira, y no se cambia en toda la práctica. Cuenta las 50 vueltas con el contador. Si te equivocas en una bobina, no sigas: desenróllala hasta el puente y hazla otra vez.'},
+
+ {t: 'Marca el principio con cinta de carrocero', parte: 2, ops: ['Principio marcado', '¿Y si no lo marco?'], ciclo: 6,
+  draw() { return '<g id="dyn"></g>'; },
+  anim(s, t) {
+    const cx = 490;
+    let k = 1, g = '';
+    if (s.err) k = Math.cos(Math.min(t, 4) / 4 * 2 * PI * 1.5);   // la fase se mueve y se da la vuelta
+    let f = `<g transform="translate(${cx} 0) scale(${f1(k * 1000) / 1000} 1) translate(${-cx} 0)">`;
+    const XS = [250, 410, 570, 730];
+    XS.forEach((x, i) => {
+      f += `<rect x="${x - 60}" y="180" width="120" height="140" rx="22" fill="none" stroke="var(--cu)" stroke-width="16"/>` +
+        `<rect x="${x - 60}" y="180" width="120" height="140" rx="22" fill="none" stroke="var(--esm)" stroke-width="1.5" stroke-dasharray="2 3"/>`;
+      if (i < 3) f += `<path d="M${x + 52} 320C${x + 70} 400 ${x + 90} 400 ${x + 108} 320" fill="none" stroke="var(--cu)" stroke-width="4"/>`;
+    });
+    f += `<path d="M${XS[0] - 52} 320L${XS[0] - 52} 470" fill="none" stroke="var(--cu)" stroke-width="4"/><path d="M${XS[3] + 52} 320L${XS[3] + 52} 470" fill="none" stroke="var(--cu)" stroke-width="4"/>`;
+    f += '</g>';
+    g += f;
+    const xP = cx + (XS[0] - 52 - cx) * k, xF = cx + (XS[3] + 52 - cx) * k;
+    if (!s.err) {
+      const ap = Math.min(1, Math.max(0, (t - .6) / 1.2));
+      g += `<g opacity="${f1(ap)}">${cinta(xP, 445, 'P', 40, 26)}</g>` + T(xP, 505, 'principio', {fs: 15, b: true}) + T(xF, 505, 'final', {fs: 15, c: 'var(--muted)'});
+      g += T(500, 120, 'La fase U recién sacada del molde: 4 bobinas y 3 puentes, un solo hilo', {fs: 16, c: 'var(--muted)'});
+    } else {
+      const fin = t > 4;
+      g += T(500, 120, fin ? 'Ya está quieta… ¿cuál era el principio?' : 'La mueves, la llevas a la mesa, la giras…', {fs: 17, b: true, c: fin ? 'var(--warn)' : 'var(--muted)'});
+      if (fin) g += T(xP, 505, '¿?', {fs: 26, b: true, c: 'var(--warn)'}) + T(xF, 505, '¿?', {fs: 26, b: true, c: 'var(--warn)'});
+    }
+    return g;
+  },
+  h: s => 'Al sacar la fase del molde, <b>marca el principio</b> con un trozo de <b>cinta de carrocero</b> (escribe P, o U1). Se podría marcar el final, pero <b>todos marcamos el principio</b>, para ir todos igual.<br>' +
+    (s.err ? '<b>✗ Sin marca</b>, en cuanto mueves la fase ya no sabes cuál era el principio: los dos extremos son iguales.' : '✓ Con la marca, aunque la fase dé vueltas, el principio se encuentra siempre.'),
+  pq: 'El principio es por donde entra la corriente, y de eso depende el sentido de los 4 polos de la fase. Si confundes principio y final, <b>la fase entera queda al revés</b>: sus 4 polos cambian a la vez. Con las otras dos fases bien y esta al revés, el campo no gira bien: <b>el motor zumba, se calienta y casi no tiene fuerza</b>.',
+  taller: 'Cinta de carrocero porque se escribe encima con bolígrafo y se quita sin dejar pegamento. Al final del montaje, estas marcas se cambian por las etiquetas U1, U2, V1… que van a la caja de bornes.'},
+
+ {t: 'Cinta aislante para que no se abra', parte: 2, ops: ['Con cinta aislante', 'Sin cinta'], ciclo: 8,
+  draw() { return '<g id="dyn"></g>'; },
+  anim(s, t) {
+    const XS = [230, 410, 590, 770];
+    let g = T(500, 90, s.err ? 'Sin cinta: al moverla, las vueltas se abren y una bobina gira sobre sí misma' : 'Con cinta: cada bobina se queda como salió del molde', {fs: 16, b: true, c: s.err ? 'var(--warn)' : 'var(--ok)'});
+    XS.forEach((x, i) => {
+      const k = s.err && i === 2 ? Math.cos(Math.min(t, 3) / 3 * PI) : 1;
+      let c = `<g transform="translate(${x} 0) scale(${f1(k * 1000) / 1000} 1) translate(${-x} 0)">`;
+      for (let j = 0; j < 7; j++) {
+        const ab = s.err ? Math.min(1, t / 2.5) * (j - 3) * (5 + 3 * Math.sin(t * 2.1 + j + i)) : (j - 3) * 2.2;
+        const dy = s.err ? Math.sin(t * 1.7 + j * 1.3 + i) * j * 1.4 * Math.min(1, t / 2.5) : 0;
+        c += `<rect x="${f1(x - 60 - ab)}" y="${f1(180 - ab + dy)}" width="${f1(120 + 2 * ab)}" height="${f1(160 + 2 * ab)}" rx="22" fill="none" stroke="var(--cu)" stroke-width="3"/>`;
+      }
+      if (s.err && i === 2) c += giro(x, 260, k > 0 ? 1 : -1, k > 0 ? 'var(--ok)' : 'var(--warn)', 20);
+      else c += giro(x, 260, 1, 'var(--ok)', 20);
+      if (!s.err) c += [[x - 72, 235, 24, 50], [x + 48, 235, 24, 50], [x - 25, 167, 50, 24]].map(([a, b, w, h]) => `<rect x="${a}" y="${b}" width="${w}" height="${h}" rx="3" fill="var(--tape)"/>`).join('');
+      c += '</g>';
+      g += c + T(x, 400, 'bobina ' + (i + 1), {fs: 14, b: true});
+    });
+    if (s.err && t > 3) g += T(590, 440, '¡se ha dado la vuelta!', {fs: 17, b: true, c: 'var(--warn)'});
+    g += T(500, 520, 'La cinta se quita en el último momento: justo al meter cada bobina en su ranura.', {fs: 16, c: 'var(--muted)'});
+    return g;
+  },
+  h: s => 'Cada bobina se sujeta con unos trozos de <b>cinta aislante</b> para que sus 50 vueltas no se separen. La cinta se quita <b>en el último momento</b>, justo al meter la bobina en su ranura.<br>' +
+    (s.err ? '<b>✗ Sin cinta</b>, las vueltas se abren y se enredan, y la bobina 3 se ha dado la vuelta sin que nadie se dé cuenta.' : '✓ Con cinta, cada bobina guarda su forma y su sentido hasta que entra en la ranura.'),
+  pq: 'Una bobina suelta se deforma: las vueltas se cruzan, se enganchan y se puede pelar el esmalte. Y lo peor: si una bobina gira sobre sí misma mientras la manejas, <b>su sentido cambia</b> y su polo saldrá al revés. Si quitas la cinta antes de tiempo pasa lo mismo; y si la dejas puesta, la bobina no entra en la ranura.',
+  taller: 'Basta con dos o tres trozos por bobina: uno en cada lado largo (los que van en las ranuras) y otro en una cabeza. Quita solo la cinta de la bobina que vas a meter.'},
+
+ {t: 'En la mesa, todas igual', parte: 2, ops: ['Las 3 fases igual', 'Una fase girada'], ciclo: 99,
+  draw() { return '<g id="dyn"></g>'; },
+  anim(s, t) {
+    let g = `<rect x="150" y="60" width="700" height="515" rx="14" fill="var(--wood2)" stroke="var(--wood)" stroke-width="4"/>`;
+    const FS = [['U', 'var(--ph1)', 130], ['V', 'var(--ph2)', 285], ['W', 'var(--ph3)', 440]];
+    FS.forEach(([f, col, y], i) => {
+      const ap = RM ? 1 : Math.min(1, Math.max(0, (t - i * .7) / .9)), dx = (1 - ap) * -500;
+      const mal = s.err && f === 'W';
+      let r = `<g opacity="${f1(ap)}" transform="translate(${f1(dx)} 0)">`;
+      let c = '';
+      [300, 420, 540, 660].forEach((x, j) => {
+        c += `<rect x="${x - 45}" y="${y - 32}" width="90" height="64" rx="14" fill="none" stroke="var(--cu)" stroke-width="10"/>` +
+          `<rect x="${x - 45}" y="${y - 32}" width="90" height="64" rx="14" fill="none" stroke="${col}" stroke-width="2"/>`;
+        if (j < 3) c += `<path d="M${x + 38} ${y + 32}C${x + 48} ${y + 56} ${x + 72} ${y + 56} ${x + 82} ${y + 32}" fill="none" stroke="var(--cu)" stroke-width="3.5"/>`;
+      });
+      c += `<path d="M262 ${y + 32}L262 ${y + 66}M698 ${y + 32}L698 ${y + 66}" stroke="var(--cu)" stroke-width="3.5"/>` + cinta(262, y + 62, f + '1', 40, 20);
+      if (mal) c = `<g transform="rotate(180 480 ${y + 17})">${c}</g>` + `<rect x="232" y="${y - 58}" width="496" height="150" rx="12" fill="none" stroke="var(--warn)" stroke-width="3" stroke-dasharray="8 6"/>`;
+      r += c + T(195, y + 8, f, {fs: 26, b: true, c: col}) + '</g>';
+      g += r;
+    });
+    g += T(262, 560, '← principio', {fs: 15, b: true}) + T(698, 560, 'final →', {fs: 15, b: true}) + T(480, 560, 'extremos hacia ti', {fs: 15, c: 'var(--muted)'});
+    g += T(500, 596, '▼ tú, en este lado de la mesa ▼', {fs: 15, c: 'var(--muted)'});
+    if (s.err) g += T(800, 470, '✗ girada', {fs: 16, b: true, c: 'var(--warn)', a: 'start'});
+    return g;
+  },
+  h: s => 'Deja las 3 fases en la mesa <b>colocadas de la misma forma</b>: principios y finales <b>hacia abajo</b> (hacia ti), el <b>principio a la izquierda</b> y el <b>final a la derecha</b>. Así cualquiera del grupo coge una fase y sabe cómo está.<br>' +
+    (s.err ? '<b>✗ La fase W está girada:</b> su principio ha quedado a la derecha y los extremos arriba. Si la coges como las otras, entrará al revés.' : '✓ Las tres colocadas igual: se cogen siempre de la misma manera.'),
+  pq: 'La receta del montaje (qué grupo va derecho, cuál dado la vuelta y por qué ranura entra el principio) se explica siempre desde la misma postura. Si una fase está colocada de otra forma, la receta la mete al revés <b>sin que nadie lo note</b>. Con un sistema fijo no hay que pensar: se coge siempre igual.',
+  taller: 'Es el mismo sistema para todos los grupos del taller: <b>principio a la izquierda, final a la derecha, extremos hacia ti</b>. Si alguien mueve una fase, que la deje como estaba.'},
+
+ {t: 'Meter siempre desde el mismo lado', parte: 2, ops: ['Todas desde el lado de la caja', 'Una desde el otro lado'], ciclo: 99,
+  draw() {
+    let g = `<rect x="330" y="190" width="340" height="240" fill="var(--steel2)" stroke="var(--steel)" stroke-width="2"/>`;
+    for (let x = 342; x < 670; x += 12) g += `<line x1="${x}" y1="190" x2="${x}" y2="430" stroke="var(--steel)" stroke-width="1"/>`;
+    g += `<rect x="150" y="70" width="140" height="62" rx="6" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>` + T(220, 98, 'caja de', {fs: 14}) + T(220, 117, 'bornes (tornillos)', {fs: 14});
+    g += T(280, 500, 'lado de la caja', {fs: 16, b: true}) + T(720, 500, 'lado contrario', {fs: 16, c: 'var(--muted)'}) + T(500, 470, 'estator visto de lado', {fs: 14, c: 'var(--muted)'});
+    return g + '<g id="dyn"></g>';
+  },
+  anim(s, t) {
+    let g = '';
+    const FS = [['U', 'var(--ph1)', 250], ['V', 'var(--ph2)', 310], ['W', 'var(--ph3)', 370]];
+    FS.forEach(([f, col, y], i) => {
+      const mal = s.err && f === 'V';
+      const ap = RM ? 1 : Math.min(1, Math.max(0, (t - i * .9) / .9)), dx = (1 - ap) * (mal ? 420 : -420);
+      let c = `<g transform="translate(${f1(dx)} 0)" opacity="${f1(Math.max(ap, .15))}">`;
+      c += `<path d="M330 ${y - 10}L670 ${y - 10}C730 ${y - 10} 730 ${y + 10} 670 ${y + 10}L330 ${y + 10}C270 ${y + 10} 270 ${y - 10} 330 ${y - 10}Z" fill="none" stroke="${col}" stroke-width="7"/>`;
+      const xl = mal ? 716 : 284, sal = Math.min(1, Math.max(0, (t - 3 - i * .3) / .8));
+      const xc = 170 + i * 36;
+      if (!mal) c += `<path d="M${xl} ${y - 4}L${xc} ${y - 4}L${xc} 132M${xl} ${y + 4}L${xc + 10} ${y + 4}L${xc + 10} 132" fill="none" stroke="${col}" stroke-width="3" opacity="${f1(RM ? 1 : sal)}"/>`;
+      else c += `<path d="M${xl} ${y - 4}L760 ${y - 4}L760 160L${xc + 5} 160L${xc + 5} 132" fill="none" stroke="var(--warn)" stroke-width="3" stroke-dasharray="8 6" opacity="${f1(RM ? 1 : sal)}"/>`;
+      c += '</g>';
+      g += c + T(mal ? 800 : 120, y + 6, f, {fs: 20, b: true, c: col});
+    });
+    g += fl(130, 560, 0, 'var(--ok)', 12) + `<line x1="60" y1="560" x2="125" y2="560" stroke="var(--ok)" stroke-width="4"/>` + T(150, 566, 'las bobinas se meten desde este lado', {fs: 15, a: 'start', c: 'var(--ok)', b: true});
+    if (s.err && t > 3) g += T(780, 150, '✗ no llega: habría que empalmar', {fs: 15, b: true, c: 'var(--warn)'}) + T(800, 335, '✗ y entra dada la vuelta', {fs: 15, b: true, c: 'var(--warn)'});
+    return g;
+  },
+  h: s => 'Las bobinas se meten en las ranuras <b>siempre desde el mismo lado del estator</b>: el de la <b>caja de bornes</b> (la caja con los tornillos donde se conecta el motor; <b>borne = tornillo</b>). Así todos los principios y finales quedan de ese lado y llegan a la caja.<br>' +
+    (s.err ? '<b>✗ La bobina de V se ha metido desde el otro lado:</b> sus extremos quedan lejos de la caja y, además, ha entrado dada la vuelta.' : '✓ Todos los extremos salen del lado de la caja.'),
+  pq: 'Por dos motivos. <b>1)</b> Los extremos tienen que llegar a la caja sin empalmes; si salen por el lado contrario, hay que llevarlos por fuera de las cabezas, de punta a punta del motor. <b>2)</b> Meter una bobina desde el otro lado es como <b>darle la vuelta</b>: si su principio va a la misma ranura, la corriente da vueltas al revés y su polo cambia.',
+  taller: 'Antes de empezar, marca en la chapa el lado de la caja (junto a la ranura 1 escrita a lápiz) y pon siempre el estator igual en la mesa, con ese lado hacia ti.'},
+
+ {t: 'Comprobar que los polos van alternos', parte: 2, ops: ['Todo bien', 'Un grupo al revés'], ciclo: 99,
+  draw(s) {
+    const cx = 330, cy = 320, R1 = 125, R2 = 215, vuelta = [false, false, !!s.err, false], sg = signosU(vuelta), rep = repetidos(sg);
+    let g = `<circle cx="${cx}" cy="${cy}" r="${R2}" fill="var(--steel2)" stroke="var(--steel)" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="${R1}" fill="var(--bg)" stroke="var(--steel)" stroke-width="2"/>`;
+    for (let k = 0; k < 24; k++) {
+      const a = (k + .5) / 24 * 2 * PI - PI / 2, ux = Math.cos(a), uy = Math.sin(a);
+      g += `<line x1="${f1(cx + ux * R1)}" y1="${f1(cy + uy * R1)}" x2="${f1(cx + ux * (R1 + 32))}" y2="${f1(cy + uy * (R1 + 32))}" stroke="var(--bg)" stroke-width="9"/>`;
+    }
+    sg.forEach((v, i) => {
+      const a0 = i * PI / 2 - PI / 2 + .06, a1 = a0 + PI / 2 - .12, r = R1 + 50, am = (a0 + a1) / 2;
+      g += `<g class="hit" data-act="err"><path d="M${f1(cx + r * Math.cos(a0))} ${f1(cy + r * Math.sin(a0))}A${r} ${r} 0 0 1 ${f1(cx + r * Math.cos(a1))} ${f1(cy + r * Math.sin(a1))}" fill="none" stroke="${v > 0 ? 'var(--ph1)' : 'var(--ph2)'}" stroke-width="16" opacity=".5"/>`;
+      g += polo(cx + (R1 + 50) * Math.cos(am), cy + (R1 + 50) * Math.sin(am), v, rep[i], 18) + '</g>';
+    });
+    // lista de comprobación
+    const L = ['Bobinadora: siempre hacia el mismo lado', 'Principio marcado con cinta de carrocero', 'Cinta aislante hasta meterla', 'En la mesa: P a la izquierda, F a la derecha', 'Metidas desde el lado de la caja'];
+    g += T(600, 110, 'Lo que hemos cuidado', {fs: 18, b: true, a: 'start'});
+    L.forEach((l, i) => { g += T(600, 150 + i * 38, (s.err && i === 2 ? '✗ ' : '✓ ') + l, {fs: 15, a: 'start', c: s.err && i === 2 ? 'var(--warn)' : 'var(--ok)'}); });
+    g += T(600, 380, s.err ? 'El grupo 3 se dio la vuelta (sin cinta):' : 'Resultado: N, S, N, S en cada fase', {fs: 16, a: 'start', b: true, c: s.err ? 'var(--warn)' : 'var(--ok)'});
+    if (s.err) g += T(600, 405, 'la brújula no cambia en dos polos seguidos', {fs: 15, a: 'start', c: 'var(--warn)'});
+    return g + '<g id="dyn"></g>';
+  },
+  anim(s, t) {
+    const cx = 330, cy = 320, sg = signosU([false, false, !!s.err, false]);
+    const phi = (t * .35) % (2 * PI);                       // ángulo desde arriba, como las agujas del reloj
+    const Br = ph => { let b = 0; sg.forEach((v, i) => { const d = Math.atan2(Math.sin(ph - (i + .5) * PI / 2), Math.cos(ph - (i + .5) * PI / 2)); b += -v * Math.max(0, Math.cos(2 * d)); }); return b; };
+    const br = Br(phi), bt = (Br(phi + .02) - Br(phi - .02)) / .04 * .5;
+    const a = phi - PI / 2, ux = Math.cos(a), uy = Math.sin(a), x = cx + 82 * ux, y = cy + 82 * uy;
+    const ang = Math.atan2(br * uy + bt * ux, br * ux - bt * uy);
+    const nx = Math.cos(ang) * 20, ny = Math.sin(ang) * 20;
+    return `<circle cx="${f1(x)}" cy="${f1(y)}" r="26" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>` +
+      `<line x1="${f1(x)}" y1="${f1(y)}" x2="${f1(x + nx)}" y2="${f1(y + ny)}" stroke="#D9362E" stroke-width="6" stroke-linecap="round"/>` +
+      `<line x1="${f1(x)}" y1="${f1(y)}" x2="${f1(x - nx)}" y2="${f1(y - ny)}" stroke="var(--muted)" stroke-width="6" stroke-linecap="round"/>` +
+      T(cx, cy + 4, 'brújula', {fs: 14, c: 'var(--muted)'}) + T(cx, cy + 22, 'dando la vuelta', {fs: 14, c: 'var(--muted)'});
+  },
+  h: s => 'Si se ha cuidado todo, cada fase da <b>4 polos alternos</b>. Mira la brújula: al dar la vuelta por dentro del estator, su aguja <b>cambia de sentido en cada polo</b>. Toca el estator para dar la vuelta al grupo 3.<br>' +
+    (s.err ? '<b>✗ El grupo 3 está al revés:</b> quedan tres polos S seguidos y la aguja se queda apuntando igual al pasar por ellos.' : '✓ N, S, N, S: la aguja cambia 4 veces en una vuelta.'),
+  pq: 'Es la prueba de que todo se hizo con el mismo sentido: en la bobinadora, al marcar, al atar, en la mesa y al meter. Basta un fallo en una sola bobina para que dos polos iguales queden juntos.',
+  taller: 'Se puede comprobar antes de cerrar el motor: conecta una fase a una <b>fuente de continua</b> con la corriente limitada (pregunta al profesor cuánta), solo unos segundos, y pasa una brújula por dentro del estator. Tiene que cambiar 4 veces en una vuelta. Repite con cada fase.'},
+];
+const HX = [290, 410, 530, 650];
+const PARTE1 = PASOS.filter(p => p.parte === 1).length;
+
+// ------------------------------------------------------------------ motor de los pasos
+const EST = {paso: 1, st: PASOS.map(() => ({})), t0: 0, raf: 0};
+function pinta() {
+  const P = PASOS[EST.paso - 1], s = EST.st[EST.paso - 1], sv = $('sv');
+  sv.innerHTML = P.draw(s);
+  sv.querySelectorAll('.hit').forEach(g => {
+    const act = g.dataset.act; if (act === 'none') return;
+    g.setAttribute('role', 'button'); g.setAttribute('tabindex', '0');
+    g.setAttribute('aria-label', act[0] === 'g' ? `Dar la vuelta al grupo ${+act[1] + 1}` : 'Cambiar');
+    const hacer = () => {
+      if (act === 'err') s.err = !s.err;
+      else { s.vuelta = s.vuelta || [false, false, false, false]; s.vuelta[+act[1]] = !s.vuelta[+act[1]]; s.err = s.vuelta.some(Boolean); }
+      if (P.anim) EST.t0 = performance.now();
+      pinta();
+    };
+    g.onclick = hacer;
+    g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hacer(); } };
+  });
+  document.querySelectorAll('#sOp button').forEach((b, i) => { b.textContent = (i ? '✗ ' : '✓ ') + P.ops[i]; b.setAttribute('aria-pressed', String(!!s.err === !!i)); });
+  $('exp').innerHTML = `<h2>Paso ${EST.paso} · ${P.t}</h2><p>${P.h(s)}</p>`;
+  $('pq').innerHTML = `<h2>¿Por qué?</h2><p>${P.pq}</p>`;
+  $('taller').innerHTML = `<h2>En el taller</h2><p>${P.taller}</p>`;
+  $('otraVez').hidden = !P.anim;
+  if (P.anim) mueve();
+}
+function mueve() {
+  cancelAnimationFrame(EST.raf);
+  const P = PASOS[EST.paso - 1], s = EST.st[EST.paso - 1], dyn = document.getElementById('dyn');
+  if (!dyn) return;
+  if (RM) { dyn.innerHTML = P.anim(s, 60); return; }
+  const frame = now => {
+    let t = (now - EST.t0) / 1000;
+    const c = P.ciclo || 99;
+    if (c < 99) t = t % c;
+    dyn.innerHTML = P.anim(s, t);
+    EST.raf = requestAnimationFrame(frame);
+  };
+  EST.raf = requestAnimationFrame(frame);
+}
+function pon() {
+  cancelAnimationFrame(EST.raf);
+  const P = PASOS[EST.paso - 1];
+  EST.t0 = performance.now();
+  document.querySelectorAll('#sParte button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.v === P.parte)));
+  $('sv').setAttribute('aria-label', `Paso ${EST.paso}: ${P.t}`);
+  $('ley').innerHTML = P.parte === 1 || EST.paso === 4 ?
+    '<span><b style="color:var(--cur)">━</b> corriente</span><span><b style="color:var(--field)">━</b> campo magnético</span><span><b style="color:var(--cu)">━</b> hilo de cobre</span><span>P: principio · F: final</span>' :
+    '<span><b style="color:var(--cu)">━</b> hilo de cobre</span><span><b style="color:var(--ph1)">━</b> U</span><span><b style="color:var(--ph2)">━</b> V</span><span><b style="color:var(--ph3)">━</b> W</span><span><b style="color:var(--ok)">↻</b> sentido de giro</span><span>✗ lo que pasa si no se cuida</span>';
+  pinta(); pintaNav();
+}
+function pintaNav() {
+  const nav = $('navPasos'), n = PASOS.length;
+  nav.querySelector('.ant').disabled = EST.paso <= 1;
+  nav.querySelector('.sig').disabled = EST.paso >= n;
+  nav.querySelector('.donde').textContent = `Paso ${EST.paso} de ${n}`;
+  const ol = nav.querySelector('.lpasos');
+  ol.innerHTML = PASOS.map((q, i) => (i === PARTE1 ? '<li class="corte" aria-hidden="true"></li>' : '') +
+    `<li><button type="button" data-n="${i + 1}" class="${i + 1 < EST.paso ? 'hecho' : ''}"${i + 1 === EST.paso ? ' aria-current="step"' : ''} title="${q.t}"><b>${i + 1}</b> ${q.t}</button></li>`).join('');
+  ol.querySelectorAll('button').forEach(b => b.onclick = () => { EST.paso = +b.dataset.n; pon(); });
+}
+(function inicia() {
+  const nav = $('navPasos');
+  nav.querySelector('.ant').onclick = () => { if (EST.paso > 1) { EST.paso--; pon(); } };
+  nav.querySelector('.sig').onclick = () => { if (EST.paso < PASOS.length) { EST.paso++; pon(); } };
+  document.querySelectorAll('#sParte button').forEach(b => b.onclick = () => { EST.paso = +b.dataset.v === 1 ? 1 : PARTE1 + 1; pon(); });
+  document.querySelectorAll('#sOp button').forEach((b, i) => b.onclick = () => {
+    const s = EST.st[EST.paso - 1];
+    s.err = !!i;
+    if (EST.paso === 4) s.vuelta = i ? [false, true, false, false] : [false, false, false, false];
+    EST.t0 = performance.now(); pinta();
+  });
+  $('otraVez').onclick = () => { EST.t0 = performance.now(); mueve(); };
+  document.addEventListener('keydown', e => {
+    const tg = e.target.tagName; if (tg === 'INPUT' || tg === 'TEXTAREA' || tg === 'SELECT') return;
+    if (e.key === 'ArrowRight' && EST.paso < PASOS.length) { EST.paso++; pon(); }
+    if (e.key === 'ArrowLeft' && EST.paso > 1) { EST.paso--; pon(); }
+  });
+  if (location.hash === '#taller') EST.paso = PARTE1 + 1;
+  pon();
+})();
+
+(function(){const sc=document.querySelector('.scroll'),d=document.getElementById('desliza');const f=()=>{d.hidden=sc.scrollWidth<=sc.clientWidth+2;};addEventListener('resize',f);f();})();
+</script>
+<script>(function(){ // tira del tema: esta animación queda como «vista» y las ya abiertas llevan ✓; Esc y Retroceso vuelven al índice
+  try {
+    var me = location.pathname.split('/').pop(); if (me && !/\.html$/.test(me)) me += '.html';
+    if (me) localStorage.setItem('maq-visto:' + me, '1');
+    document.querySelectorAll('.tnav .steps a').forEach(function(a){
+      if (localStorage.getItem('maq-visto:' + a.getAttribute('href'))) { a.classList.add('seen'); a.title = (a.title ? a.title + ' · ' : '') + 'ya la has visto'; }
+    });
+  } catch(e) {}
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' || e.key === 'Backspace') { var t = e.target.tagName; if (t !== 'INPUT' && t !== 'TEXTAREA' && t !== 'SELECT') { e.preventDefault(); location.href = 'index.html#animaciones'; } } });
+})();
+</script>
+</body>
+</html>
