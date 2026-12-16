@@ -511,7 +511,7 @@ const PASOS = [
       }
       if (s.err && i === 2) c += giro(x, 260, k > 0 ? 1 : -1, k > 0 ? 'var(--ok)' : 'var(--warn)', 20);
       else c += giro(x, 260, 1, 'var(--ok)', 20);
-      if (!s.err) c += [[x - 72, 205, 24, 50], [x + 48, 205, 24, 50], [x - 72, 270, 24, 50], [x + 48, 270, 24, 50]].map(([a, b, w, h]) => `<rect x="${a}" y="${b}" width="${w}" height="${h}" rx="3" fill="var(--tape)"/>`).join('');
+      if (!s.err) c += [[x - 72, 228, 24, 64], [x + 48, 228, 24, 64]].map(([a, b, w, h]) => `<rect x="${a}" y="${b}" width="${w}" height="${h}" rx="3" fill="var(--tape)"/>`).join('');
       c += '</g>';
       g += c + T(x, 160, 'bobina ' + (i + 1), {fs: 14, b: true});
     });
