@@ -371,22 +371,34 @@ const PASOS = [
  {t: 'Los 4 polos de una fase', parte: 1, ops: ['Polos alternos', 'Un grupo al revés'],
   draw(s) {
     const vuelta = s.vuelta || [false, false, false, false], sg = signosU(vuelta), rep = repetidos(sg);
-    let g = T(500, 40, 'Fase U del motor del taller: 24 ranuras · 4 polos · imbricado de una capa (estator «desenrollado»)', {fs: 16, c: 'var(--muted)'});
-    g += `<rect x="86" y="230" width="818" height="150" rx="6" fill="var(--steel2)"/>`;
-    let num = '';
-    for (let k = 1; k <= 24; k++) { g += `<rect x="${f1(XR(k) - 7)}" y="230" width="14" height="150" fill="var(--bg)" stroke="var(--steel)"/>`; num += T(XR(k), 404, k, {fs: 13, b: true, c: 'var(--muted)'}); }
+    let g = T(500, 26, 'Fase U del motor del taller: 24 ranuras · 4 polos · imbricado de una capa (estator «desenrollado»)', {fs: 16, c: 'var(--muted)'});
+    const Y0 = 200, Y1 = 345, YT = 140, YE = 405;
+    g += `<rect x="86" y="${Y0}" width="818" height="${Y1 - Y0}" rx="6" fill="var(--steel2)"/>`;
+    let num = '', eti = '';
+    for (let k = 1; k <= 24; k++) { g += `<rect x="${f1(XR(k) - 7)}" y="${Y0}" width="14" height="${Y1 - Y0}" fill="var(--bg)" stroke="var(--steel)"/>`; num += T(XR(k), 368, k, {fs: 13, b: true, c: 'var(--muted)'}); }
+    // uniones por polos (1F-2F, 2P-3P, 3F-4F) y salidas U1 (1P) y U2 (4P), abajo
+    const un = [[6, 12, 445, 'del 1F al 2F'], [7, 13, 468, 'del 2P al 3P'], [18, 24, 445, 'del 3F al 4F']];
+    un.forEach(([a, b, y, txt]) => {
+      g += `<path d="M${XR(a)} ${YE}L${XR(a)} ${y}L${XR(b)} ${y}L${XR(b)} ${YE}" fill="none" stroke="var(--ph1)" stroke-width="3.5" stroke-linejoin="round"/>`;
+      eti += T((XR(a) + XR(b)) / 2, y + (y > 450 ? 20 : -6), txt, {fs: 12, c: 'var(--muted)'});
+    });
+    [[1, 'U1'], [19, 'U2']].forEach(([k, n]) => { g += `<path d="M${XR(k)} ${YE}L${XR(k)} 520" fill="none" stroke="var(--ph1)" stroke-width="3.5"/>`; eti += cinta(XR(k), 530, n, 38, 22); });
     GR.forEach(([a, b], i) => {
       const xa = XR(a), xb = XR(b), e = sg[i], mal = rep[i];
-      const d = `M${xa} 160L${xa} 460L${xb} 460L${xb} 160Z`;
-      g += `<g class="hit" data-act="g${i}"><rect x="${xa - 16}" y="140" width="${xb - xa + 32}" height="340" fill="transparent"/>`;
+      const d = `M${xa} ${YE}L${xa} ${YT}L${xb} ${YT}L${xb} ${YE}`;
+      g += `<g class="hit" data-act="g${i}"><rect x="${xa - 16}" y="${YT - 30}" width="${xb - xa + 32}" height="${YE - YT + 40}" fill="transparent"/>`;
       g += `<path d="${d}" fill="none" stroke="var(--ph1)" stroke-width="6" stroke-linejoin="round"/>` + flu(d, '#FFE28A', e < 0, 3.5);
-      g += fl(xa, 305, e > 0 ? PI / 2 : -PI / 2, 'var(--cur)', 13) + fl(xb, 305, e > 0 ? -PI / 2 : PI / 2, 'var(--cur)', 13);
-      g += T((xa + xb) / 2, 130, `grupo ${i + 1}${vuelta[i] ? ' (dado la vuelta)' : ''}`, {fs: 14, b: true, c: vuelta[i] ? 'var(--warn)' : 'var(--ink)'}) + '</g>';
-      g += polo((xa + xb) / 2, 528, e, mal);
+      g += fl(xa, 272, e > 0 ? -PI / 2 : PI / 2, 'var(--cur)', 13) + fl(xb, 272, e > 0 ? PI / 2 : -PI / 2, 'var(--cur)', 13);
+      g += T((xa + xb) / 2, 124, `grupo ${i + 1}${vuelta[i] ? ' (al revés)' : ''}`, {fs: 14, b: true, c: vuelta[i] ? 'var(--warn)' : 'var(--ink)'}) + '</g>';
+      // principio y final de cada grupo (al darle la vuelta, se cambian de ranura)
+      const pa = !vuelta[i];
+      eti += T(xa + 6, 392, (i + 1) + (pa ? 'P' : 'F'), {fs: 13, b: true, a: 'start', c: vuelta[i] ? 'var(--warn)' : 'var(--ink)'}) +
+        T(xb - 6, 392, (i + 1) + (pa ? 'F' : 'P'), {fs: 13, b: true, a: 'end', c: vuelta[i] ? 'var(--warn)' : 'var(--ink)'});
+      g += polo((xa + xb) / 2, 74, e, mal, 20);
     });
-    g += num;
+    g += num + eti;
     const hay = rep.some(Boolean);
-    g += T(500, 585, hay ? '✗ Dos polos iguales juntos: el campo no da la vuelta bien' : '✓ N, S, N, S: los polos van alternos', {fs: 17, b: true, c: hay ? 'var(--warn)' : 'var(--ok)'});
+    g += T(500, 588, hay ? '✗ Dos polos iguales juntos: el campo no da la vuelta bien' : '✓ N, S, N, S: los polos van alternos', {fs: 17, b: true, c: hay ? 'var(--warn)' : 'var(--ok)'});
     return g;
   },
   h: s => {
@@ -398,49 +410,58 @@ const PASOS = [
   taller: 'La receta del montaje (grupos 1 y 3 derechos, <b>2 y 4 dados la vuelta</b>) solo da N, S, N, S si <b>las 4 bobinas se hicieron exactamente igual</b>. Eso es lo que cuidamos en la parte 2.'},
 
  // ---------------------------------------------------------------- parte 2: en el taller
- {t: 'La bobinadora: siempre hacia el mismo lado', parte: 2, ops: ['Las 4 hacia el mismo lado', 'La 3 al revés'], ciclo: 12.5,
+ {t: 'La bobinadora: las 3 fases hacia el mismo lado', parte: 2, ops: ['Las 3 fases hacia el mismo lado', 'La fase V al revés'], ciclo: 23,
   draw(s) {
-    let g = `<rect x="110" y="470" width="800" height="30" rx="6" fill="var(--wood)"/>` +
-      `<rect x="180" y="296" width="640" height="8" fill="var(--steel)"/>` +
-      `<circle cx="140" cy="120" r="38" fill="var(--cu)" stroke="var(--esm)" stroke-width="3"/><circle cx="140" cy="120" r="12" fill="var(--steel2)"/>` + T(140, 62, 'carrete', {fs: 14, c: 'var(--muted)'}) +
-      `<rect x="770" y="310" width="20" height="160" fill="var(--steel)"/><rect x="200" y="310" width="20" height="160" fill="var(--steel)"/>`;
-    HX.forEach((x, i) => { g += `<rect x="${x - 40}" y="225" width="80" height="150" rx="10" fill="var(--steel2)" stroke="var(--steel)" stroke-width="2"/>` + T(x, 210, 'bobina ' + (i + 1), {fs: 14, b: true}); });
-    g += T(845, 210, 'manivela', {fs: 14, c: 'var(--muted)'});
+    let g = `<rect x="110" y="440" width="800" height="26" rx="6" fill="var(--wood)"/>` +
+      `<rect x="180" y="276" width="640" height="8" fill="var(--steel)"/>` +
+      `<circle cx="140" cy="110" r="38" fill="var(--cu)" stroke="var(--esm)" stroke-width="3"/><circle cx="140" cy="110" r="12" fill="var(--steel2)"/>` + T(140, 56, 'carrete', {fs: 14, c: 'var(--muted)'}) +
+      `<rect x="770" y="290" width="20" height="150" fill="var(--steel)"/><rect x="200" y="290" width="20" height="150" fill="var(--steel)"/>`;
+    HX.forEach((x, i) => { g += `<rect x="${x - 40}" y="205" width="80" height="150" rx="10" fill="var(--steel2)" stroke="var(--steel)" stroke-width="2"/>` + T(x, 190, 'bobina ' + (i + 1), {fs: 14, b: true}); });
+    g += T(845, 190, 'manivela', {fs: 14, c: 'var(--muted)'});
     return g + '<g id="dyn"></g>';
   },
   anim(s, t) {
-    const per = 2.4, k = Math.min(4, Math.floor(t / per)), p = k >= 4 ? 1 : (t - k * per) / per;
+    const per = 1.6, porFase = 4 * per, FS = [['U', 'var(--ph1)'], ['V', 'var(--ph2)'], ['W', 'var(--ph3)']];
+    const nf = Math.min(3, Math.floor(t / porFase)), tf = t - nf * porFase;
+    const k = nf >= 3 ? 4 : Math.min(4, Math.floor(tf / per)), p = nf >= 3 ? 1 : (tf - k * per) / per;
+    const sentF = f => s.err && f === 1 ? -1 : 1;
     let g = '';
-    HX.forEach((x, i) => {
-      const prog = i < k ? 1 : i === k ? p : 0;
-      if (prog > 0) g += `<rect x="${x - 40}" y="225" width="80" height="150" rx="10" fill="none" stroke="var(--cu)" stroke-width="${f1(3 + 13 * prog)}"/>`;
-      if (i < k) {
-        const mal = s.err && i === 2;
-        g += giro(x, 300, mal ? -1 : 1, mal ? 'var(--warn)' : 'var(--ok)', 18);
-        if (i < 3) g += `<path d="M${x + 40} 375C${x + 50} 430 ${x + 80} 430 ${x + 90} 375" fill="none" stroke="var(--cu)" stroke-width="4"/>` + T(x + 65, 450, 'puente', {fs: 12, c: 'var(--muted)'});
-      }
+    if (nf < 3) {
+      const [fn, col] = FS[nf], sent = sentF(nf);
+      HX.forEach((x, i) => {
+        const prog = i < k ? 1 : i === k ? p : 0;
+        if (prog > 0) g += `<rect x="${x - 40}" y="205" width="80" height="150" rx="10" fill="none" stroke="var(--cu)" stroke-width="${f1(3 + 13 * prog)}"/>` +
+          `<rect x="${x - 40}" y="205" width="80" height="150" rx="10" fill="none" stroke="${col}" stroke-width="2"/>`;
+        if (i < k) {
+          g += giro(x, 280, sent, sent > 0 ? 'var(--ok)' : 'var(--warn)', 18);
+          if (i < 3) g += `<path d="M${x + 40} 355C${x + 50} 405 ${x + 80} 405 ${x + 90} 355" fill="none" stroke="var(--cu)" stroke-width="4"/>`;
+        }
+      });
+      g += `<path d="M${HX[0] - 40} 355C${HX[0] - 60} 395 ${HX[0] - 70} 410 ${HX[0] - 70} 420" fill="none" stroke="var(--cu)" stroke-width="4"/>` + cinta(HX[0] - 70, 418, fn + '1', 34, 20);
+      const x = HX[Math.min(k, 3)], giros = p * 50;
+      g += `<path d="M150 140Q${(150 + x) / 2} 150 ${x - 40 + 80 * (giros % 1)} 212" fill="none" stroke="var(--cu)" stroke-width="3"/>`;
+      const a = sent * giros * 2 * PI / 6, cx = 845, cy = 280;
+      g += `<circle cx="${cx}" cy="${cy}" r="46" fill="var(--card)" stroke="var(--steel)" stroke-width="6"/>` +
+        `<line x1="${cx}" y1="${cy}" x2="${f1(cx + 40 * Math.cos(a))}" y2="${f1(cy + 40 * Math.sin(a))}" stroke="var(--steel)" stroke-width="8" stroke-linecap="round"/>` +
+        `<circle cx="${f1(cx + 40 * Math.cos(a))}" cy="${f1(cy + 40 * Math.sin(a))}" r="9" fill="var(--ink)"/>` + giro(cx, cy, sent, sent > 0 ? 'var(--ok)' : 'var(--warn)', 62);
+      g += `<rect x="760" y="80" width="170" height="62" rx="8" fill="var(--card)" stroke="${col}" stroke-width="3"/>` +
+        T(845, 104, `fase ${fn} · bobina ${Math.min(k, 3) + 1} de 4`, {fs: 14, c: 'var(--muted)'}) + T(845, 130, `${Math.floor(giros)} / 50 vueltas`, {fs: 17, b: true});
+    } else g += T(500, 300, 'Las 3 fases hechas', {fs: 22, b: true, c: 'var(--muted)'});
+    // resumen: cada fase terminada, con su sentido y sus polos (al meterla, 2 y 4 dados la vuelta)
+    g += T(500, 492, 'Fases terminadas: sentido de giro y polos que darán al meterlas', {fs: 15, c: 'var(--muted)'});
+    FS.forEach(([fn, col], f) => {
+      if (f >= nf) return;
+      const x0 = 120 + f * 290, sent = sentF(f), mal = sent < 0;
+      g += T(x0, 552, fn, {fs: 24, b: true, c: col}) + giro(x0 + 40, 544, sent, mal ? 'var(--warn)' : 'var(--ok)', 15);
+      POL4.forEach((v, i) => { g += polo(x0 + 88 + i * 34, 544, v * sent, mal, 14); });
+      if (mal) g += T(x0 + 140, 584, '✗ toda la fase al revés', {fs: 14, b: true, c: 'var(--warn)'});
     });
-    // principio con su cinta
-    g += `<path d="M${HX[0] - 40} 375C${HX[0] - 60} 420 ${HX[0] - 70} 440 ${HX[0] - 70} 455" fill="none" stroke="var(--cu)" stroke-width="4"/>` + cinta(HX[0] - 70, 448, 'P', 30, 20);
-    const ki = Math.min(k, 3), x = HX[ki], sent = s.err && ki === 2 ? -1 : 1, giros = k >= 4 ? 0 : p * 50;
-    if (k < 4) g += `<path d="M150 150Q${(150 + x) / 2} 160 ${x - 40 + 80 * ((giros % 1))} 232" fill="none" stroke="var(--cu)" stroke-width="3"/>`;
-    const a = sent * giros * 2 * PI / 6, cx = 845, cy = 300;    // manivela (a cámara lenta: una vuelta dibujada cada 6)
-    g += `<circle cx="${cx}" cy="${cy}" r="46" fill="var(--card)" stroke="var(--steel)" stroke-width="6"/>` +
-      `<line x1="${cx}" y1="${cy}" x2="${f1(cx + 40 * Math.cos(a))}" y2="${f1(cy + 40 * Math.sin(a))}" stroke="var(--steel)" stroke-width="8" stroke-linecap="round"/>` +
-      `<circle cx="${f1(cx + 40 * Math.cos(a))}" cy="${f1(cy + 40 * Math.sin(a))}" r="9" fill="var(--ink)"/>`;
-    if (k < 4) g += giro(cx, cy, sent, sent > 0 ? 'var(--ok)' : 'var(--warn)', 62);
-    g += `<rect x="770" y="96" width="150" height="58" rx="8" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>` +
-      T(845, 120, k < 4 ? `bobina ${k + 1} de 4` : 'fase terminada', {fs: 14, c: 'var(--muted)'}) + T(845, 145, k < 4 ? `${Math.floor(giros)} / 50 vueltas` : '4 × 50 vueltas', {fs: 17, b: true});
-    // polos que darán al meterlas (el 2 y el 4 dados la vuelta)
-    const sg = POL4.map((v, i) => s.err && i === 2 ? -v : v), rep = repetidos(sg);
-    g += T(310, 552, 'Al meterlas (2 y 4 dados la vuelta), polos:', {fs: 15, a: 'end'});
-    HX.forEach((x2, i) => { if (i < k) g += polo(x2 + 40, 545, sg[i], rep[i], 17); });
     return g;
   },
-  h: s => 'Las 4 bobinas de la fase se hacen <b>del tirón</b>, con el mismo hilo y sin soldaduras; entre una y otra queda el <b>puente</b>. La manivela gira <b>siempre hacia el mismo lado</b>: en las 4 bobinas de la fase y en las 3 fases.<br>' +
-    (s.err ? '<b>✗ La bobina 3 se ha enrollado girando al revés.</b> Por fuera parece igual que las otras, pero su polo saldrá cambiado: N, S, S, S.' : '✓ Las 4 iguales: al meterlas con la receta, los polos salen N, S, N, S.'),
-  pq: 'Lo viste en el repaso: el polo depende del lado hacia el que se enrolla el hilo. Si todas las bobinas se hacen igual, basta la receta (el 2 y el 4 dados la vuelta) para que salgan alternas. Y si las <b>3 fases</b> se hacen igual, las tres son idénticas, solo que metidas en sitios distintos del estator: eso es lo que necesita el campo giratorio.',
-  taller: 'Antes de empezar, decidid en el grupo hacia qué lado se gira, y no se cambia en toda la práctica. Cuenta las 50 vueltas con el contador. Si te equivocas en una bobina, no sigas: desenróllala hasta el puente y hazla otra vez.'},
+  h: s => 'Las 4 bobinas de cada fase se hacen <b>del tirón</b>, con el mismo hilo y sin soldaduras: dentro de una fase es casi imposible equivocarse, porque no se para de girar. Lo importante es que <b>las 3 fases se hagan girando la manivela hacia el mismo lado</b>.<br>' +
+    (s.err ? '<b>✗ La fase V se ha hecho girando al revés.</b> Sus 4 bobinas son iguales entre sí, pero todas al contrario que las de U y W: sus 4 polos salen cambiados.' : '✓ Las 3 fases hechas hacia el mismo lado: las tres dan los mismos polos, cada una en su sitio del estator.'),
+  pq: 'Lo viste en el repaso: el polo depende del lado hacia el que se enrolla el hilo. Las 3 fases tienen que ser <b>idénticas</b>, solo que metidas en sitios distintos del estator: eso es lo que necesita el campo giratorio. Si una fase se enrolla al revés, es como si estuviera conectada al revés: <b>el motor zumba, se calienta y casi no tiene fuerza</b> (puede que ni arranque). Y por fuera no se ve.',
+  taller: 'El peligro está <b>al cambiar de fase</b>: se saca la fase del molde, se corta el hilo y se empieza otra, a veces otro compañero. Antes de empezar, decidid en el grupo hacia qué lado se gira, y no se cambia en toda la práctica. Cuenta las 50 vueltas con el contador.'},
 
  {t: 'Marca el principio con cinta de carrocero', parte: 2, ops: ['Principio marcado', '¿Y si no lo marco?'], ciclo: 6,
   draw() { return '<g id="dyn"></g>'; },
@@ -479,7 +500,7 @@ const PASOS = [
   draw() { return '<g id="dyn"></g>'; },
   anim(s, t) {
     const XS = [230, 410, 590, 770];
-    let g = T(500, 90, s.err ? 'Sin cinta: al moverla, las vueltas se abren y una bobina gira sobre sí misma' : 'Con cinta: cada bobina se queda como salió del molde', {fs: 16, b: true, c: s.err ? 'var(--warn)' : 'var(--ok)'});
+    let g = T(500, 70, s.err ? 'Sin cinta: al moverla, las vueltas se abren y una bobina gira sobre sí misma' : 'Con cinta: cada bobina se queda como salió del molde', {fs: 16, b: true, c: s.err ? 'var(--warn)' : 'var(--ok)'});
     XS.forEach((x, i) => {
       const k = s.err && i === 2 ? Math.cos(Math.min(t, 3) / 3 * PI) : 1;
       let c = `<g transform="translate(${x} 0) scale(${f1(k * 1000) / 1000} 1) translate(${-x} 0)">`;
@@ -490,18 +511,20 @@ const PASOS = [
       }
       if (s.err && i === 2) c += giro(x, 260, k > 0 ? 1 : -1, k > 0 ? 'var(--ok)' : 'var(--warn)', 20);
       else c += giro(x, 260, 1, 'var(--ok)', 20);
-      if (!s.err) c += [[x - 72, 235, 24, 50], [x + 48, 235, 24, 50], [x - 25, 167, 50, 24]].map(([a, b, w, h]) => `<rect x="${a}" y="${b}" width="${w}" height="${h}" rx="3" fill="var(--tape)"/>`).join('');
+      if (!s.err) c += [[x - 72, 205, 24, 50], [x + 48, 205, 24, 50], [x - 72, 270, 24, 50], [x + 48, 270, 24, 50]].map(([a, b, w, h]) => `<rect x="${a}" y="${b}" width="${w}" height="${h}" rx="3" fill="var(--tape)"/>`).join('');
       c += '</g>';
-      g += c + T(x, 400, 'bobina ' + (i + 1), {fs: 14, b: true});
+      g += c + T(x, 160, 'bobina ' + (i + 1), {fs: 14, b: true});
     });
+    XS.forEach((x, i) => { if (i < 3) g += `<path d="M${x + 52} 340C${x + 75} 395 ${x + 105} 395 ${x + 128} 340" fill="none" stroke="var(--cu)" stroke-width="4"/>`; });
+    g += `<path d="M${XS[0] - 52} 340L${XS[0] - 52} 470M${XS[3] + 52} 340L${XS[3] + 52} 470" fill="none" stroke="var(--cu)" stroke-width="4"/>` + cinta(XS[0] - 52, 460, 'U1', 40, 22) + T(XS[3] + 52, 492, 'final', {fs: 15, c: 'var(--muted)'}) + T(XS[0] - 52, 492, 'principio', {fs: 15, b: true});
     if (s.err && t > 3) g += T(590, 440, '¡se ha dado la vuelta!', {fs: 17, b: true, c: 'var(--warn)'});
-    g += T(500, 520, 'La cinta se quita en el último momento: justo al meter cada bobina en su ranura.', {fs: 16, c: 'var(--muted)'});
+    g += T(500, 560, 'La cinta se quita en el último momento: justo al meter cada bobina en su ranura.', {fs: 16, c: 'var(--muted)'});
     return g;
   },
   h: s => 'Cada bobina se sujeta con unos trozos de <b>cinta aislante</b> para que sus 50 vueltas no se separen. La cinta se quita <b>en el último momento</b>, justo al meter la bobina en su ranura.<br>' +
     (s.err ? '<b>✗ Sin cinta</b>, las vueltas se abren y se enredan, y la bobina 3 se ha dado la vuelta sin que nadie se dé cuenta.' : '✓ Con cinta, cada bobina guarda su forma y su sentido hasta que entra en la ranura.'),
   pq: 'Una bobina suelta se deforma: las vueltas se cruzan, se enganchan y se puede pelar el esmalte. Y lo peor: si una bobina gira sobre sí misma mientras la manejas, <b>su sentido cambia</b> y su polo saldrá al revés. Si quitas la cinta antes de tiempo pasa lo mismo; y si la dejas puesta, la bobina no entra en la ranura.',
-  taller: 'Basta con dos o tres trozos por bobina: uno en cada lado largo (los que van en las ranuras) y otro en una cabeza. Quita solo la cinta de la bobina que vas a meter.'},
+  taller: 'La cinta va <b>solo en los laterales</b> (los lados que entran en las ranuras), nunca en las cabezas de arriba y abajo. Quita solo la cinta de la bobina que vas a meter, y cuida que los puentes entre bobinas no se enreden.'},
 
  {t: 'En la mesa, todas igual', parte: 2, ops: ['Las 3 fases igual', 'Una fase girada'], ciclo: 99,
   draw() { return '<g id="dyn"></g>'; },
@@ -579,7 +602,7 @@ const PASOS = [
       g += polo(cx + (R1 + 50) * Math.cos(am), cy + (R1 + 50) * Math.sin(am), v, rep[i], 18) + '</g>';
     });
     // lista de comprobación
-    const L = ['Bobinadora: siempre hacia el mismo lado', 'Principio marcado con cinta de carrocero', 'Cinta aislante hasta meterla', 'En la mesa: P a la izquierda, F a la derecha', 'Metidas desde el lado de la caja'];
+    const L = ['Bobinadora: las 3 fases hacia el mismo lado', 'Principio marcado con cinta de carrocero', 'Cinta aislante hasta meterla', 'En la mesa: P a la izquierda, F a la derecha', 'Metidas desde el lado de la caja'];
     g += T(600, 110, 'Lo que hemos cuidado', {fs: 18, b: true, a: 'start'});
     L.forEach((l, i) => { g += T(600, 150 + i * 38, (s.err && i === 2 ? '✗ ' : '✓ ') + l, {fs: 15, a: 'start', c: s.err && i === 2 ? 'var(--warn)' : 'var(--ok)'}); });
     g += T(600, 380, s.err ? 'El grupo 3 se dio la vuelta (sin cinta):' : 'Resultado: N, S, N, S en cada fase', {fs: 16, a: 'start', b: true, c: s.err ? 'var(--warn)' : 'var(--ok)'});
