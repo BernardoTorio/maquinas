@@ -1,6 +1,6 @@
 # Máquinas Eléctricas · 2MB — I.E.S. Trinidad Arroyo (Palencia)
 
-Web de clase para alumnos de FP de grado medio (16-17 años): apuntes y prácticas en PDF, animaciones HTML interactivas y tests. Se publica con **GitHub Pages** desde `main`, carpeta raíz: **https://bernardotorio.github.io/maquinas/** (repositorio `BernardoTorio/maquinas`, carpeta local `C:\dev\instituto\maquinas`).
+Web de clase para alumnos de FP de grado medio (16-17 años): apuntes y prácticas en PDF, animaciones HTML interactivas y tests. Se publica con **GitHub Pages** desde `main`, carpeta raíz: **https://bernardotorio.github.io/maquinas/** (repositorio `BernardoTorio/maquinas`, carpeta local `P:\instituto\maquinas`).
 
 Es de la misma familia que la web de Automatismos (`BernardoTorio/automatismos`): **las webs se mueven igual**, para que los alumnos no tengan que aprender tres maneras. Para cambiar algo de aspecto o de navegación, primero se mira cómo está hecho allí (su `CLAUDE.md`, su `index.html` y su `test_diciembre.html`) y se copia y se adapta.
 
@@ -165,12 +165,12 @@ Entre paréntesis, en cuántos `.html` de la raíz aparecen (hay 41; 38 sin cont
 - **Al subir**, `.github/workflows/enlaces.yml` (lychee) revisa los enlaces de los `.html` de la raíz; un enlace a un archivo que no existe deja ✗ roja en el commit y manda un correo (la web se publica igual). Un PDF enlazado que aún no está subido va en `.lycheeignore` (una línea) hasta que se suba.
 - **Cada noche**, el repositorio privado `BernardoTorio/comprobaciones` comprueba las tres webs y abre una incidencia si hay errores o páginas que han cambiado de aspecto.
 
-## Los Word originales: `C:\dev\instituto\originales`
-Los PDF salen de un Word, que no se sube a GitHub pero **no se pierde**: está en `C:\dev\instituto\originales` (PC del profesor, fuera de git), común a las tres webs: `automatismos\ domotica\ maquinas\` › `temas\ practicas\ ejercicios\ tests\ examenes\ programacion\ otros\`, con la última versión arriba y todas en `versiones\nombre__AAAA-MM-DD_HHMM.docx`; además `_sin_clasificar\`, `_registro\` (índice, log, `pdf_sin_word.txt`), `reglas.csv` y `LEEME.txt`. Reglas de nombres, en `C:\dev\instituto\originales\CLAUDE.md`.
+## Los Word originales: `P:\instituto\originales`
+Los PDF salen de un Word, que no se sube a GitHub pero **no se pierde**: está en `P:\instituto\originales` (NAS del profesor, fuera de git), común a las tres webs: `automatismos\ domotica\ maquinas\` › `temas\ practicas\ ejercicios\ tests\ examenes\ programacion\ otros\`, con la última versión arriba y todas en `versiones\nombre__AAAA-MM-DD_HHMM.docx`; además `_sin_clasificar\`, `_registro\` (índice, log, `pdf_sin_word.txt`), `reglas.csv` y `LEEME.txt`. Reglas de nombres, en `P:\instituto\originales\CLAUDE.md`.
 - **El Word se llama igual que su PDF** (`temas\T1_T3_Electromagnetismo_Transformadores_Maquinas.docx` → `temas/T1_T3_Electromagnetismo_Transformadores_Maquinas.pdf`) y lleva la asignatura en el nombre (`…_Automatismos`, `2MT-…`, `…_Maquinas_2MB`); si no, una línea en `reglas.csv`.
 - **Para cambiar un PDF publicado se parte de su Word** (la última o una de `versiones\`). Nunca se rehace desde el PDF sin mirar antes ahí; si no está (`_registro\pdf_sin_word.txt`), se avisa al profesor.
 - **Todo Word nuevo o cambiado se guarda en su sitio** en cuanto está hecho; antes de escribir encima de la última, si no está ya en `versiones\` con su fecha, se copia allí. Sin acceso a la carpeta, se pide; si no se puede, se deja en esta carpeta o en «Claude outputs».
-- La tarea de Windows «Archivo de Word de clase» (23:00 o al encender) guarda en `versiones\` los Word nuevos o cambiados de las tres webs, de «Claude outputs» y de Descargas, y pone arriba la última; no mueve ni borra nada. Para que pase ya: `C:\dev\instituto\originales\archivar_ahora.bat`.
+- La tarea de Windows «Archivo de Word de clase» (23:00 o al encender) guarda en `versiones\` los Word nuevos o cambiados de las tres webs, de «Claude outputs» y de Descargas, y pone arriba la última; no mueve ni borra nada. Para que pase ya: `P:\instituto\originales\archivar_ahora.bat`.
 
 ## Cómo se publica
 1. Doble clic en `subir.bat`: descomprime el `maquinas*.zip` más reciente si lo hay (aquí o en Descargas), ordena los PDF en `temas/` y `practicas/`, hace `git pull --rebase --autostash origin main` (para traer lo publicado desde otro sitio; si da un conflicto, el .bat se para y hay que resolverlo a mano), `git add -A`, commit con fecha y `push`, y abre la web. Recargar con **Ctrl+F5** si se ve la versión vieja.
@@ -183,7 +183,7 @@ Los PDF salen de un Word, que no se sube a GitHub pero **no se pierde**: está e
 **«cierre web»** (al acabar una sesión en la que se ha tocado algo):
 1. `git status`: nada sin subir; ni `.zip`, ni `.docx`, ni copias sueltas (`*-1.html`, PDF que no enlaza nadie). Si hay alguna, se pregunta qué hacer.
 2. ¿Decisión nueva del profesor, archivo, animación o test nuevo, o regla que cambia? Se escribe **en su sección**, en presente, **sustituyendo** lo que contradiga, sin fechas. Si va contra la norma o contra lo de siempre, «(lo pidió el profesor)», para que nadie lo «corrija». Si afecta a las tres webs, en las tres.
-3. Word nuevos o cambiados, guardados en `C:\dev\instituto\originales`.
+3. Word nuevos o cambiados, guardados en `P:\instituto\originales`.
 4. `comprobar_web.py` sin errores; `AGENTS.md` sigue siendo solo el puntero.
 5. Si `CLAUDE.md` pasa de **64 KB** (`wc -c CLAUDE.md`), se avisa: toca «compacta los md».
 6. Commit (`CLAUDE.md: …` si solo cambian reglas) y push.
