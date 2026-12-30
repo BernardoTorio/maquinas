@@ -28,7 +28,7 @@ main{max-width:1180px;margin:0 auto;padding:16px 16px 36px}
 h1{margin:2px 0 4px;font-size:clamp(1.5rem,3.6vw,2.2rem);line-height:1.15;color:var(--acc)}
 .sub{margin:0;color:var(--muted)}
 .grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:16px;align-items:start}
-@media (max-width:860px){.grid{grid-template-columns:1fr}}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.left{display:contents}.stage{order:1}.panel{order:2}.boxes{order:3;margin-top:0}} /* en el móvil, los mandos justo debajo del dibujo */
 .stage,.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
 .stage svg{display:block;width:100%;height:auto;touch-action:manipulation;user-select:none}
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.88rem;color:var(--muted);padding:6px 6px 2px}
@@ -39,7 +39,7 @@ h1{margin:2px 0 4px;font-size:clamp(1.5rem,3.6vw,2.2rem);line-height:1.15;color:
 .ctrl button.main{background:var(--acc);color:#fff}
 .ctrl button.main.on{background:var(--cur);border-color:var(--cur)}
 .seg{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
-.seg button{flex:1 1 70px;padding:8px 8px;font-size:.92rem;border-width:2px}
+.seg button{min-height:44px;flex:1 1 70px;padding:8px 8px;font-size:.92rem;border-width:2px}
 .seg button[aria-pressed="true"],.ctrl button[aria-pressed="true"]:not(.main){background:var(--acc);color:#fff}
 .lab{font-weight:700;font-size:.95rem;margin:2px 0 2px}
 .sl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;font-size:.95rem;margin-bottom:12px}
@@ -116,14 +116,14 @@ svg text{font-family:"Atkinson Hyperlegible",Verdana,Arial,sans-serif}
 <body>
 <main>
   <header class="topbar"><div class="tb-left"><a class="tbback" href="index.html#animaciones" title="Volver al índice (tecla Esc)">← Volver al índice</a><nav class="crumbs" aria-label="Dónde estás"><span class="in"><a href="index.html">Máquinas Eléctricas</a><span class="sep">›</span><a href="index.html#animaciones">Animaciones</a><span class="sep">›</span><a href="index.html#animaciones">Tema 6</a><span class="sep">›</span><b>T6.1 y 6.2 Variador de frecuencia</b></span></nav></div><button id="themeBtn" class="themebtn" type="button" aria-label="Cambiar modo claro u oscuro">🌙</button></header>
-  <nav class="tnav" aria-label="Animaciones del Tema 6"><a class="tarr off" aria-hidden="true" tabindex="-1">‹ T6.1 y 6.2</a><span class="where">Tema 6 · 1 de 2</span><a class="tarr" href="cargas.html" aria-label="Siguiente: Tipos de carga">T6.3 ›</a><div class="steps"><a href="variador.html" class="cur" aria-current="page" title="Así funciona un variador">T6.1 y 6.2</a><a href="cargas.html" title="Tipos de carga">T6.3</a></div></nav>
+  <nav class="tnav" aria-label="Animaciones del Tema 6"><a class="tarr off" aria-hidden="true" tabindex="-1">‹ T6.1 y 6.2</a><span class="where">Tema 6 · 1 de 3</span><a class="tarr" href="variador_conexionado.html" aria-label="Siguiente: Conexionado del variador">T6.1 ›</a><div class="steps"><a href="variador.html" class="cur" aria-current="page" title="Así funciona un variador">T6.1 y 6.2</a><a href="variador_conexionado.html" title="Conexionado del variador">T6.1</a><a href="cargas.html" title="Tipos de carga">T6.3</a></div></nav>
   <header class="top"><small>Máquinas Eléctricas 2MB · Tema 6 · Puntos 6.1 y 6.2 (y 5.8)</small><h1>Así funciona un variador de frecuencia</h1><p class="sub">Da la marcha, gira el potenciómetro y mira qué pasa dentro del variador y en el motor.</p></header>
   <div class="grid">
     <div class="left">
       <div class="stage"><svg id="sv" viewBox="0 0 680 500" role="img" aria-label="Bloques del variador con sus formas de onda, motor y gráfica tensión-frecuencia"><g id="g"></g></svg></div>
       <div class="boxes b3">
         <div class="box" id="exp"></div>
-<div class="box pqs"><h2>Para qué sirve</h2><p>Para entender <b>qué hace un variador por dentro</b>: pasa la alterna de la red a continua y con ella crea otra alterna de la frecuencia que elijas. Así se cambia la velocidad del motor. Fíjate en que tiene que subir la tensión a la vez que la frecuencia (control V/f).</p></div>
+<div class="box pqs"><h2>Para qué sirve</h2><p>Para entender <b>qué hace un variador por dentro</b>: pasa la alterna de la red a continua y con ella crea otra alterna de la frecuencia que elijas. Así se cambia la velocidad del motor. Este es de <b>230 V</b>, como el del taller. Fíjate en que tiene que subir la tensión a la vez que la frecuencia (control V/f).</p></div>
         <div class="box blue"><h2>Partes del variador</h2><ul>
           <li class="part"><b>Rectificador</b>: pasa la alterna de la red a continua.</li>
           <li class="part"><b>Bus de continua</b>: condensadores que alisan y guardan energía (¡siguen cargados un rato al desconectar!).</li>
@@ -133,7 +133,7 @@ svg text{font-family:"Atkinson Hyperlegible",Verdana,Arial,sans-serif}
     </div>
     <aside class="panel">
       <div class="lcd" aria-live="polite"><b id="lcdF">0.0 Hz</b><span id="lcdS">STOP<br>FWD</span></div>
-      <div class="ctrl"><button id="bOn" class="main">Marcha (S1)</button><button id="bDir" aria-pressed="false">Sentido (S2): adelante</button></div>
+      <div class="ctrl"><button id="bOn" class="main" aria-pressed="false">Marcha adelante (S1)</button><button id="bDir" class="main" aria-pressed="false">Marcha atrás (S2)</button></div>
       <div class="sl"><label for="rF">Potenciómetro R1 (consigna)</label><output id="oF">35 Hz</output><input id="rF" type="range" min="0" max="80" step="1" value="35"></div>
       <div class="lab">Tipo de control</div>
       <div class="seg" id="sC"><button data-v="vf" aria-pressed="true">V/f (bien)</button><button data-v="f" aria-pressed="false">Solo frecuencia (mal)</button></div>
@@ -143,7 +143,7 @@ svg text{font-family:"Atkinson Hyperlegible",Verdana,Arial,sans-serif}
     </aside>
   </div>
 
-  <a class="nextbig" href="cargas.html">Siguiente: T6.3 Tipos de carga →</a>
+  <a class="nextbig" href="variador_conexionado.html">Siguiente: T6.1 Conexionado del variador →</a>
 </main>
 <script>
 // navegación y tema (común a todas las páginas)
@@ -154,55 +154,67 @@ svg text{font-family:"Atkinson Hyperlegible",Verdana,Arial,sans-serif}
 const NS='http://www.w3.org/2000/svg', $=id=>document.getElementById(id);
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const fmt=(x,d=0)=>x.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
-let on=false,dir=1,dirT=1,fset=35,f=0,mode='vf',t=0,last=performance.now(),ang=0,flt=0,fault=false;
+let s1=false,s2=false,on=false,dir=1,dirT=1,fset=35,f=0,mode='vf',t=0,last=performance.now(),ang=0,flt=0,fault=false;
 const RAMP=50/3; // Hz por segundo (de 0 a 50 Hz en 3 s)
-function volts(fr){return mode==='f'?(fr>0.5?400:0):Math.min(400,fr<=50?(8+392*fr/50):400);}
-function amps(fr){if(fr<0.5)return 0;if(mode==='f'){const r=400/Math.max(1,(8+392*Math.min(fr,50)/50));return Math.min(9,0.6+0.4*Math.pow(r,2.2));}return fr>50?0.95:0.9;}
-function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;
+const VN=230; // variador monofásico de 230 V
+function vf(fr){return fr<5?11.5+2.3*fr:Math.min(VN,VN*fr/50);} // por debajo de 5 Hz, un poco más de tensión
+function volts(fr){return mode==='f'?(fr>0.5?VN:0):vf(fr);}
+function amps(fr){if(fr<0.5)return 0;if(mode==='f'){const r=VN/vf(fr);return Math.min(9,0.6+0.4*Math.pow(r,2.2));}return fr>50?0.95:0.9;}
+document.addEventListener('visibilitychange',()=>{last=performance.now();});
+function frame(now){const dt=Math.max(0,Math.min(.5,(now-last)/1000));last=now;t+=dt;
   if(f<0.3&&dir!==dirT)dir=dirT; const target=on&&!fault&&dir===dirT?fset:0; if(f<target)f=Math.min(target,f+RAMP*dt);else f=Math.max(target,f-RAMP*dt);
   ang+=dir*dt*f*0.25; // cámara lenta
-  const I=amps(f); if(I>2.5&&on){flt+=dt;if(flt>2.5){fault=true;on=false;texts();}}else flt=Math.max(0,flt-dt);
+  const I=amps(f); if(I>2.5&&on){flt+=dt;if(flt>2.5){fault=true;s1=s2=on=false;texts();}}else flt=Math.max(0,flt-dt);
   draw();requestAnimationFrame(frame);}
 function wave(x,y,w,h,fn,c,sw){let p='';for(let i=0;i<=120;i++){const xx=i/120;p+=`${(x+xx*w).toFixed(1)},${(y-fn(xx)*h).toFixed(1)} `;}return `<polyline points="${p}" fill="none" stroke="${c}" stroke-width="${sw||2}"/>`;}
+let NAR=false; // pantalla estrecha: los bloques van uno debajo de otro
+function mide(){const n=$('sv').parentNode.clientWidth<560;if(n!==NAR){NAR=n;$('sv').setAttribute('viewBox',NAR?'0 0 380 560':'0 0 680 500');}}
+addEventListener('resize',mide);
 function draw(){
   const ink=css('--ink'),mut=css('--muted'),card=css('--card'),ln=css('--line'),acc=css('--acc'),cur=css('--cur'),fld=css('--field'),gr=css('--grid');
-  let s='';const run=f>0.3;const V=volts(f);
+  let s='';const run=f>0.3;const V=run?volts(f):0; // parado no da tensión
   // bloques
-  const B=[[12,'RED','50 Hz fija'],[146,'RECTIFICADOR','diodos'],[280,'BUS CC','condensadores'],[414,'INVERSOR','transistores IGBT'],[548,'MOTOR','3 ~']];
-  B.forEach(([x,a,b],i)=>{s+=`<rect x="${x}" y="150" width="112" height="66" rx="10" fill="${card}" stroke="${i===4?ink:acc}" stroke-width="2"/><text x="${x+56}" y="178" text-anchor="middle" font-size="14" font-weight="700" fill="${ink}">${a}</text><text x="${x+56}" y="198" text-anchor="middle" font-size="12" fill="${mut}">${b}</text>`;
+  const B=[[12,'RED','50 Hz fija'],[146,'RECTIFICADOR','diodos'],[280,'BUS CC','condensadores'],[414,'INVERSOR','transistores IGBT'],[548,'MOTOR',NAR?fmt(f*30*0.97)+' rpm'+(run?(dir>0?' ↻':' ↺'):''):'3 ~']];
+  // cada onda, en su sitio: x, centro, ancho y altura
+  const O=NAR?[0,1,2,3,4].map(i=>[i<4?190:176,46+i*66,i<4?180:112,15]):[[15,88,110,30],[150,88,110,30],[285,88,110,30],[420,88,110,30],[555,88,110,30]];
+  if(NAR)B.forEach(([x,a,b],i)=>{const y=12+i*66;
+    s+=`<rect x="18" y="${y}" width="146" height="48" rx="10" fill="${card}" stroke="${i===4?ink:acc}" stroke-width="2"/><text x="91" y="${y+21}" text-anchor="middle" font-size="14.5" font-weight="700" fill="${ink}">${a}</text><text x="91" y="${y+39}" text-anchor="middle" font-size="13" fill="${mut}">${b}</text>`;
+    if(i<4)s+=`<path d="M91 ${y+49}v8" stroke="${mut}" stroke-width="3"/><path d="M85 ${y+56}l6 9 6-9z" fill="${mut}"/>`;});
+  else B.forEach(([x,a,b],i)=>{s+=`<rect x="${x}" y="150" width="112" height="66" rx="10" fill="${card}" stroke="${i===4?ink:acc}" stroke-width="2"/><text x="${x+56}" y="178" text-anchor="middle" font-size="14" font-weight="700" fill="${ink}">${a}</text><text x="${x+56}" y="198" text-anchor="middle" font-size="12" fill="${mut}">${b}</text>`;
     if(i<4)s+=`<path d="M${x+113} 183h11" stroke="${mut}" stroke-width="3"/><path d="M${x+124} 177l9 6-9 6z" fill="${mut}"/>`;});
   // formas de onda (encima)
   const ph=t*2.0;
-  s+=`<rect x="10" y="40" width="660" height="95" rx="8" fill="${gr}" opacity=".5"/>`;
-  s+=wave(15,88,110,30,x=>Math.sin(2*Math.PI*(x*3-ph*.5)),ink);
-  s+=wave(150,105,110,30,x=>Math.abs(Math.sin(2*Math.PI*(x*3-ph*.5)))*0.9+0.1,ink);
-  s+=`<line x1="285" y1="${88-33}" x2="395" y2="${88-33}" stroke="${ink}" stroke-width="2.5"/><text x="340" y="112" text-anchor="middle" font-size="13" fill="${mut}">565 V continua</text>`;
+  s+=NAR?`<rect x="176" y="8" width="200" height="324" rx="8" fill="${gr}" opacity=".5"/>`:`<rect x="10" y="40" width="660" height="95" rx="8" fill="${gr}" opacity=".5"/>`;
+  s+=wave(...O[0],x=>Math.sin(2*Math.PI*(x*3-ph*.5)),ink);
+  s+=wave(O[1][0],O[1][1]+O[1][3]*.57,O[1][2],O[1][3],x=>Math.abs(Math.sin(2*Math.PI*(x*3-ph*.5)))*0.9+0.1,ink);
+  s+=NAR?`<line x1="190" y1="${O[2][1]-8}" x2="370" y2="${O[2][1]-8}" stroke="${ink}" stroke-width="2.5"/><text x="280" y="${O[2][1]+11}" text-anchor="middle" font-size="13" fill="${mut}">325 V continua</text>`:`<line x1="285" y1="${88-33}" x2="395" y2="${88-33}" stroke="${ink}" stroke-width="2.5"/><text x="340" y="112" text-anchor="middle" font-size="13" fill="${mut}">325 V continua</text>`;
   // PWM: pulsos cuyo ancho sigue a una senoide de frecuencia f
-  if(run){const amp=V/400, per=1/Math.max(0.6,f/12);let p='M420 88';const N=60;
-    for(let i=0;i<N;i++){const x0=420+i*110/N, xm=(i+0.5)/N;const ref=amp*Math.sin(2*Math.PI*(xm*110/(110*per*0.9)-ang*0.3));const d=Math.abs(ref);const y=ref>=0?58:118;const w1=110/N*d;
-      p+=`L${x0} 88L${x0} ${y}L${x0+w1} ${y}L${x0+w1} 88`;}
-    p+='L530 88';s+=`<path d="${p}" fill="none" stroke="${ink}" stroke-width="1.2" opacity=".7"/>`;
-    s+=wave(420,88,110,30*amp,x=>Math.sin(2*Math.PI*(x/(per*0.9)-ang*0.3)),cur,2.5);}
-  else s+=`<line x1="420" y1="88" x2="530" y2="88" stroke="${ink}" stroke-width="2"/>`;
-  s+=run?wave(555,88,110,30*V/400,x=>Math.sin(2*Math.PI*(x/(1/Math.max(0.6,f/12)*0.9)-ang*0.3)),cur,2.5):`<line x1="555" y1="88" x2="665" y2="88" stroke="${ink}" stroke-width="2"/>`;
-  [['alterna 50 Hz',70],['continua con rizado',205],['continua lisa',340],['pulsos (PWM)',475],[run?'alterna de '+fmt(f,0)+' Hz':'sin tensión',610]].forEach(([tx,x])=>s+=`<text x="${x}" y="32" text-anchor="middle" font-size="13" font-weight="700" fill="${mut}">${tx}</text>`);
+  if(run){const amp=V/VN, per=1/Math.max(0.6,f/12);const [ox,oy,ow,oh]=O[3];let p=`M${ox} ${oy}`;const N=60;
+    for(let i=0;i<N;i++){const x0=ox+i*ow/N, xm=(i+0.5)/N;const ref=amp*Math.sin(2*Math.PI*(xm/(per*0.9)-ang*0.3));const d=Math.abs(ref);const y=ref>=0?oy-oh:oy+oh;const w1=ow/N*d;
+      p+=`L${x0} ${oy}L${x0} ${y}L${x0+w1} ${y}L${x0+w1} ${oy}`;}
+    p+=`L${ox+ow} ${oy}`;s+=`<path d="${p}" fill="none" stroke="${ink}" stroke-width="1.2" opacity=".7"/>`;
+    s+=wave(ox,oy,ow,oh*amp,x=>Math.sin(2*Math.PI*(x/(per*0.9)-ang*0.3)),cur,2.5);}
+  else s+=`<line x1="${O[3][0]}" y1="${O[3][1]}" x2="${O[3][0]+O[3][2]}" y2="${O[3][1]}" stroke="${ink}" stroke-width="2"/>`;
+  s+=run?wave(O[4][0],O[4][1],O[4][2],O[4][3]*V/VN,x=>Math.sin(2*Math.PI*(x/(1/Math.max(0.6,f/12)*0.9)-ang*0.3)),cur,2.5):`<line x1="${O[4][0]}" y1="${O[4][1]}" x2="${O[4][0]+O[4][2]}" y2="${O[4][1]}" stroke="${ink}" stroke-width="2"/>`;
+  [['alterna 50 Hz',70],['continua con rizado',205],['continua lisa',340],['pulsos (PWM)',475],[run?'alterna de '+fmt(f,0)+' Hz':'sin tensión',610]].forEach(([tx,x],i)=>s+=`<text x="${NAR?O[i][0]+O[i][2]/2:x}" y="${NAR?O[i][1]-20:32}" text-anchor="middle" font-size="13" font-weight="700" fill="${mut}">${tx}</text>`);
   // control
-  s+=`<rect x="250" y="240" width="330" height="44" rx="10" fill="${card}" stroke="${css('--force')}" stroke-width="2" stroke-dasharray="6 4"/><text x="415" y="267" text-anchor="middle" font-size="13" font-weight="700" fill="${ink}">CONTROL: marcha, sentido, consigna, rampas</text>`;
-  s+=`<path d="M471 240V218" stroke="${css('--force')}" stroke-width="2"/>`;
+  if(NAR)s+=`<rect x="18" y="344" width="354" height="36" rx="10" fill="${card}" stroke="${css('--force')}" stroke-width="2" stroke-dasharray="6 4"/><text x="195" y="367" text-anchor="middle" font-size="13.5" font-weight="700" fill="${ink}">CONTROL: marcha, sentido, consigna, rampas</text><path d="M18 362H7V234H12" fill="none" stroke="${css('--force')}" stroke-width="2"/><path d="M10 229l8 5-8 5z" fill="${css('--force')}"/>`;
+  else s+=`<rect x="250" y="240" width="330" height="44" rx="10" fill="${card}" stroke="${css('--force')}" stroke-width="2" stroke-dasharray="6 4"/><text x="415" y="267" text-anchor="middle" font-size="13" font-weight="700" fill="${ink}">CONTROL: marcha, sentido, consigna, rampas</text>`;
+  if(!NAR)s+=`<path d="M471 240V218" stroke="${css('--force')}" stroke-width="2"/>`;
   // motor girando
-  const mx=610,my=380;s+=`<circle cx="${mx}" cy="${my}" r="52" fill="${card}" stroke="${ink}" stroke-width="3"/>`;
-  for(let i=0;i<3;i++){const a=ang*2*Math.PI+i*2*Math.PI/3;s+=`<path d="M${mx} ${my}L${mx+42*Math.cos(a-0.25)} ${my+42*Math.sin(a-0.25)}A42 42 0 0 1 ${mx+42*Math.cos(a+0.25)} ${my+42*Math.sin(a+0.25)}Z" fill="${css('--steel')}" stroke="${ink}"/>`;}
-  s+=`<circle cx="${mx}" cy="${my}" r="10" fill="${ink}"/><text x="${mx}" y="${my+74}" text-anchor="middle" font-size="14" font-weight="700" fill="${ink}">${fmt(f*30*0.97)} rpm ${run?(dir>0?'↻':'↺'):''}</text>`;
-  s+=`<path d="M610 216V328" stroke="${run?cur:mut}" stroke-width="${run?4:2}"/>`;
+  const mx=NAR?336:610,my=NAR?298:380,R=NAR?27:52,r=NAR?21:42;s+=`<circle cx="${mx}" cy="${my}" r="${R}" fill="${card}" stroke="${ink}" stroke-width="3"/>`;
+  for(let i=0;i<3;i++){const a=ang*2*Math.PI+i*2*Math.PI/3;s+=`<path d="M${mx} ${my}L${mx+r*Math.cos(a-0.25)} ${my+r*Math.sin(a-0.25)}A${r} ${r} 0 0 1 ${mx+r*Math.cos(a+0.25)} ${my+r*Math.sin(a+0.25)}Z" fill="${css('--steel')}" stroke="${ink}"/>`;}
+  s+=`<circle cx="${mx}" cy="${my}" r="${NAR?5:10}" fill="${ink}"/>`;if(!NAR)s+=`<text x="${mx}" y="${my+74}" text-anchor="middle" font-size="14" font-weight="700" fill="${ink}">${fmt(f*30*0.97)} rpm ${run?(dir>0?'↻':'↺'):''}</text>`;
+  if(!NAR)s+=`<path d="M610 216V328" stroke="${run?cur:mut}" stroke-width="${run?4:2}"/>`;
   // gráfica V/f
-  const gx0=60,gx1=480,gy0=310,gy1=470;const xp=v=>gx0+(gx1-gx0)*v/80,yp=v=>gy1-(gy1-gy0)*v/450;
+  const gx0=NAR?42:60,gx1=NAR?368:480,gy0=NAR?412:310,gy1=NAR?536:470;const xp=v=>gx0+(gx1-gx0)*v/80,yp=v=>gy1-(gy1-gy0)*v/260;
   s+=`<text x="${gx0}" y="${gy0-8}" font-size="13" font-weight="700" fill="${mut}">TENSIÓN (V) frente a FRECUENCIA (Hz)</text>`;
-  for(const v of [0,200,400])s+=`<line x1="${gx0}" y1="${yp(v)}" x2="${gx1}" y2="${yp(v)}" stroke="${gr}"/><text x="${gx0-6}" y="${yp(v)+4}" text-anchor="end" font-size="12" fill="${mut}">${v}</text>`;
-  for(const v of [0,25,50,80])s+=`<text x="${xp(v)}" y="${gy1+16}" text-anchor="middle" font-size="12" fill="${mut}">${v}</text>`;
+  for(const v of [0,115,230])s+=`<line x1="${gx0}" y1="${yp(v)}" x2="${gx1}" y2="${yp(v)}" stroke="${gr}"/><text x="${gx0-6}" y="${yp(v)+4}" text-anchor="end" font-size="${NAR?13:12}" fill="${mut}">${v}</text>`;
+  for(const v of [0,25,50,80])s+=`<text x="${xp(v)}" y="${gy1+16}" text-anchor="middle" font-size="${NAR?13:12}" fill="${mut}">${v}</text>`;
   s+=`<line x1="${gx0}" y1="${gy0}" x2="${gx0}" y2="${gy1}" stroke="${ink}"/><line x1="${gx0}" y1="${gy1}" x2="${gx1}" y2="${gy1}" stroke="${ink}"/>`;
-  s+=`<rect x="${xp(50)}" y="${gy0}" width="${xp(80)-xp(50)}" height="${gy1-gy0}" fill="${cur}" opacity=".08"/><text x="${xp(65)}" y="${gy0+16}" text-anchor="middle" font-size="12" fill="${cur}">sobrevelocidad</text>`;
-  s+=`<polyline points="${xp(0)},${yp(8)} ${xp(50)},${yp(400)} ${xp(80)},${yp(400)}" fill="none" stroke="${fld}" stroke-width="3"/>`;
-  if(mode==='f')s+=`<line x1="${xp(0)}" y1="${yp(400)}" x2="${xp(50)}" y2="${yp(400)}" stroke="${cur}" stroke-width="3" stroke-dasharray="7 5"/>`;
+  s+=`<rect x="${xp(50)}" y="${gy0}" width="${xp(80)-xp(50)}" height="${gy1-gy0}" fill="${cur}" opacity=".08"/><text x="${xp(65)}" y="${gy1-10}" text-anchor="middle" font-size="${NAR?13:12}" fill="${cur}">sobrevelocidad</text>`;
+  s+=`<polyline points="${xp(0)},${yp(vf(0))} ${xp(5)},${yp(vf(5))} ${xp(50)},${yp(VN)} ${xp(80)},${yp(VN)}" fill="none" stroke="${fld}" stroke-width="3"/>`;
+  if(mode==='f')s+=`<line x1="${xp(0)}" y1="${yp(VN)}" x2="${xp(50)}" y2="${yp(VN)}" stroke="${cur}" stroke-width="3" stroke-dasharray="7 5"/>`;
   if(run)s+=`<circle cx="${xp(f)}" cy="${yp(V)}" r="8" fill="${mode==='f'&&f<45?cur:ink}" stroke="${card}" stroke-width="2"/>`;
   $('g').innerHTML=s;
   // lecturas
@@ -218,19 +230,22 @@ function draw(){
 }
 function texts(){
   let m;
-  if(fault)m='Con <b>400 V a baja frecuencia</b> el flujo en el hierro es demasiado grande: el núcleo se <b>satura</b>, la corriente se dispara y el variador <b>se bloquea por sobreintensidad</b>. Cambia a control <b>V/f</b> y vuelve a dar la marcha.';
-  else if(!on)m='El variador está en <b>STOP</b>. Pulsa <b>Marcha</b>: la frecuencia subirá poco a poco (rampa) hasta la consigna del potenciómetro.';
-  else if(mode==='f')m='Ahora el variador cambia la frecuencia pero <b>siempre da 400 V</b>. Por debajo de 50 Hz eso es demasiada tensión: mira la corriente.';
-  else if(fset>50)m='Por encima de <b>50 Hz</b> la tensión ya no puede subir de 400 V. El motor gira más rápido que en su placa, pero <b>tiene menos par</b> (sobrevelocidad).';
-  else m=`Control <b>V/f</b>: a <b>${fset} Hz</b> el variador da unos <b>${fmt(volts(fset))} V</b>. Tensión y frecuencia bajan juntas, así que el motor mantiene su par. Cambia el sentido o mueve el potenciómetro.`;
+  if(fault)m='Con <b>230 V a baja frecuencia</b> el flujo en el hierro es demasiado grande: el núcleo se <b>satura</b>, la corriente se dispara y el variador <b>se bloquea por sobreintensidad</b>. Cambia a control <b>V/f</b> y vuelve a dar la marcha.';
+  else if(s1&&s2)m='Están cerrados <b>S1 y S2 a la vez</b>: el variador no sabe hacia dónde girar y <b>para el motor</b>. Abre uno de los dos.';
+  else if(!on)m='El variador está en <b>STOP</b>. Cierra <b>S1</b> (adelante) o <b>S2</b> (atrás): la frecuencia subirá poco a poco (rampa) hasta la consigna del potenciómetro.';
+  else if(fset===0)m='El potenciómetro está a <b>cero</b>: tiene la orden de marcha, pero el motor no gira. Súbelo.';
+  else if(mode==='f')m='Ahora el variador cambia la frecuencia pero <b>siempre da 230 V</b>. Por debajo de 50 Hz eso es demasiada tensión: mira la corriente.';
+  else if(fset>50)m='Por encima de <b>50 Hz</b> la tensión ya no puede subir de 230 V. El motor gira más rápido que en su placa, pero <b>tiene menos par</b> (sobrevelocidad).';
+  else m=`Control <b>V/f</b>: a <b>${fset} Hz</b> el variador da unos <b>${fmt(volts(fset))} V</b>. Tensión y frecuencia bajan juntas, así que el motor mantiene su par. Mueve el potenciómetro, o abre S1 y cierra S2 para cambiar el sentido.`;
   $('exp').innerHTML='<h2>Qué pasa</h2><p>'+m+'</p>';
-  $('bOn').textContent=on?'Paro (S1)':'Marcha (S1)';$('bOn').classList.toggle('on',on);$('oF').textContent=fset+' Hz';
+  [['bOn',s1,'S1','adelante'],['bDir',s2,'S2','atrás']].forEach(([id,c,n,d])=>{$(id).textContent=c?`Abrir ${n}${s1&&s2?'':' (parar)'}`:`Marcha ${d} (${n})`;$(id).classList.toggle('on',c);$(id).setAttribute('aria-pressed',c);});$('oF').textContent=fset+' Hz';
 }
-$('bOn').onclick=()=>{on=!on;if(on)fault=false;flt=0;texts();};
-$('bDir').onclick=()=>{dirT=-dirT;$('bDir').textContent='Sentido (S2): '+(dirT>0?'adelante':'atrás');$('bDir').setAttribute('aria-pressed',dirT<0);};
+function mando(){on=s1!==s2;if(on){fault=false;dirT=s1?1:-1;}flt=0;texts();} // solo hay marcha con uno de los dos
+$('bOn').onclick=()=>{s1=!s1;mando();};
+$('bDir').onclick=()=>{s2=!s2;mando();};
 $('rF').oninput=e=>{fset=+e.target.value;texts();};
 document.querySelectorAll('#sC button').forEach(b=>b.onclick=()=>{mode=b.dataset.v;document.querySelectorAll('#sC button').forEach(x=>x.setAttribute('aria-pressed',x===b));texts();});
-texts();requestAnimationFrame(frame);
+mide();texts();requestAnimationFrame(frame);
 
 </script>
 <script>(function(){ // tira del tema: esta animación queda como «vista» y las ya abiertas llevan ✓; Esc y Retroceso vuelven al índice

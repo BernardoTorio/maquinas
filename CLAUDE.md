@@ -32,7 +32,7 @@ subir.bat              publica todo con doble clic
 - Arriba, **«Ahora en clase»**: apuntes, práctica y animaciones (en orden) del tema que se está dando. Al pasar de tema solo se cambia **`var HOY = 4;`** (al principio del primer `<script>`): un tema o varios que se dan a la vez, entre corchetes (`[1, 3]`, que comparten apuntes). Con varios, el bloque junta sus apuntes (una vez si el PDF es el mismo), sus prácticas y una fila de animaciones por tema. Debajo, la lista `T` de los temas (apuntes, práctica y otros accesos).
 - Pestañas: `#inicio` («Por temas», por defecto), `#temas` («Apuntes»), `#practicas`, `#animaciones` y `#tests`. Secciones con id `sec-inicio`, `sec-temas`… para que el navegador no salte al abrir con `#…`.
 - **«Por temas»**: arriba el de `HOY` («ahora»), después el siguiente («lo siguiente») y luego los anteriores, el último arriba; los demás, debajo, en «Más adelante». **Prácticas** va en el mismo orden: cada práctica está en un `<div class="pblk" data-t="n">` con el número de su tema, y el guion las coloca solo.
-- **Temas sin enlazar**: `var SIN_ANIM = [6];` (debajo de `HOY`) son los temas cuyas animaciones todavía no se enseñan: no salen en Animaciones ni en «Por temas», aunque las páginas siguen en la raíz. Para enseñarlas, se quita su número.
+- **Temas sin enlazar**: `var SIN_ANIM = [];` (debajo de `HOY`). Para ocultar las animaciones de un tema en Animaciones y en «Por temas», se añade su número. Las páginas siguen en la raíz.
 - **Animaciones**: un desplegable por tema (abiertos los de `HOY`). Las tarjetas salen de la lista `ANIM` (archivo, título, descripción y puntos de los apuntes): para añadir una animación, una línea ahí. El número de la tarjeta lo pone `etq()`: **T y su punto de los apuntes** («T3.15», «T1.2 y 1.3», «T1.3 a 1.5»).
 - **Prácticas**: debajo de los PDF y de «Qué les pasó a nuestros trafos», «Práctica 1 · animaciones del tema que te sirven» (lista `PRAC_T`: los cuatro ensayos del Tema 3, T3.15 a T3.18) y las herramientas del taller (`HERR`). Debajo, «Práctica 2 · Cálculo y construcción de un motor»: enunciado, las dos plantillas y, si el 4 no está en `SIN_ANIM`, «Práctica 2 · animaciones del tema que te sirven» (las 4 del Tema 4, `prt2`). Al añadir una animación de un tema, mirar si va en `PRAC_T`. **El solucionario de la Práctica 2 no se sube nunca** (está en el repositorio privado `provisional`).
 - Prácticas y Apuntes: un recuadro por PDF con enlace `download`; si aún no está en el servidor, un `fetch HEAD` lo marca en gris como «próximamente» (también en «Ahora en clase» y en «Por temas»).
@@ -69,7 +69,7 @@ Vale para **todo test que se pida**, en la web, en papel o en un examen, y es ig
 - Las tres primeras **se cuentan con un programa** antes de entregar el test.
 
 ## Animaciones
-Las de los Temas 1, 3, 4 y 5 y las de la Práctica 1 se enseñan; las del Tema 6 están hechas pero **sin enlazar** (`SIN_ANIM`) hasta que se dé ese tema.
+Se enseñan las de los Temas 1, 3, 4, 5 y 6 y las de la Práctica 1.
 
 | Grupo | Paso | Archivo | Qué muestra |
 |---|---|---|---|
@@ -103,7 +103,8 @@ Las de los Temas 1, 3, 4 y 5 y las de la Práctica 1 se enseñan; las del Tema 6
 | Tema 5 | 5.6 | `placa_bornes.html` | Estrella o triángulo según la placa y la red |
 | Tema 5 | 5.7 | `arranques.html` | Directo, estrella-triángulo, arrancador suave y variador |
 | Tema 5 | 5.9 | `averias_motor.html` | Un motor con una avería al azar (las 8 del 5.9): se observa, se lee la placa y se mide con polímetro V~ y Ω, megóhmetro y pinza |
-| Tema 6 | 6.1 y 6.2 | `variador.html` | Partes del variador, marcha, rampas y curva V/f |
+| Tema 6 | 6.1 y 6.2 | `variador.html` | Partes del variador, marcha, rampas y curva V/f: 230 V a 50 Hz y 115 V a 25 Hz |
+| Tema 6 | 6.1 | `variador_conexionado.html` | Omron MX2 monofásico del taller entre fase y neutro: S1 adelante, S2 atrás, potenciómetro y relé de fallo |
 | Tema 6 | 6.3 | `cargas.html` | Par constante, cuadrático y potencia constante |
 | Práctica 1 | Nuestros trafos | `problemas_trafos.html` | Qué les pasó a los 4 trafos, con los datos de sus hojas |
 | Práctica 1 | Medir | `medir.html` | Calibre y micrómetro, con práctica al azar |
@@ -149,15 +150,18 @@ Las **isométricas** (kit de Anatomy) y la **3D** (three.js) salen de generadore
 - Se editan directamente (cada `.html` lleva todo dentro; la cabecera de estilos es la de `curva_par.html`). Si cambia la tira, se pasa `tira_tema.py`.
 - `motor_generador.html` tiene dos dibujos: uno ancho y otro estrecho para el móvil (menos de 560 px).
 - `averias_motor.html`: motor de 5,5 kW, Δ 400 V 11 A / Y 690 V 6,4 A, red de 400 V (va en triángulo), bobinas de 1,8 Ω, aislamiento bueno «> 999 MΩ» (como en `aislamiento.html`). Las 8 averías: falta una fase (fusible fundido), derivación a masa (salta el diferencial), sobrecarga, térmico mal regulado (ruleta a 8 A), espiras en cortocircuito (1,4 Ω), dos fases cambiadas, estrella en vez de triángulo y rodamientos gastados. Para medir en Ω o con el megóhmetro hay que quitar antes la tensión (consignar) y las chapas y los cables. Con la fase que falta y el contactor cerrado, ese borne marca unos 200 V con las otras (le llega por las bobinas); con el contactor abierto, 0 V.
-- En el Word del tema, el 5.1, el 5.3 y el 5.9 llevan su recuadro «MÍRALO EN MARCHA» con QR. Los apuntes del Tema 5 (12 páginas) incluyen el **5.10 Ampliación: los motores del coche eléctrico** (sin animación ni QR), y el recuadro del 5.3 dice «Abre el motor en 3D, gíralo y toca cada pieza…».
+- Los apuntes del Tema 5 (12 páginas) llevan nueve recuadros «MÍRALO EN MARCHA» con QR, tres de ellos sobre las curvas del motor. El **5.10 Ampliación: los motores del coche eléctrico** va sin animación ni QR. En los apuntes de los temas 5 y 6 se escribe «rotor» y «estátor»; se mantienen las grafías de las animaciones anteriores (lo pidió el profesor).
+
+### Tema 6
+El QR de conexionado abre `variador_conexionado.html`. El dibujo se genera con `conexionado_fuente.py` y `cambios_R03.py` en la carpeta privada del tema. Los interruptores se manejan como en `variador.html`: con los dos cerrados o los dos abiertos se da la orden de parada. El piloto de fallo tiene alimentación independiente.
 
 ## Valores fijos (se repiten en las páginas: respetarlos en las nuevas)
-Entre paréntesis, en cuántos `.html` de la raíz aparecen (hay 41; 38 sin contar las tres `dev_*_uniones`, que solo redirigen).
-- **Paleta** (`:root`, 38): `--bg #EEF1F4`, `--ink #1a1a1a`, `--muted #56606b`, `--line #cfd6de`, `--card #fff`, `--acc #1F4E79`; oscuro `--bg #15191e`, `--card #1f252c`, `--ink #eef1f4`, `--muted #a9b3bd`, `--line #36404b`, `--acc #8EC1F0` (los mismos que Automatismos, con `--card` en vez de `--panel`). Portada: `--fase #D0191C`, `--neutro #1F5FBF` y los verdes `#5E8C1A`, `#6A9A1F`, `#9CCB4A`, como en Automatismos.
-- **Colores de lo que se dibuja** (30-33): corriente `--cur #D9362E` (rojo), campo `--field #2E75B6` (azul), fuerza `--force #3F8F2A` (verde) —los de la mano izquierda—, cobre `--cu #C87533`, visto `--tok #2E8B3E`. Fases (18): `--ph1 #D9362E` (U), `--ph2 #2E75B6` (V), `--ph3 #3F8F2A` (W). Bien / mal (18-19): `--ok #3F8F2A`, `--warn #C00000` (oscuro `#7BC45A`, `#FF7B72`). Hierro (19): `--steel #9aa5b1`, `--steel2 #c3cbd3`.
-- **Letra** (37): `"Atkinson Hyperlegible",Verdana,Arial,sans-serif`.
-- **Cortes de ancho**: página de 1180 px (34) y 860 px (36); móvil a 620 px (34, donde se esconden las migas); 560 px para los dibujos estrechos (11).
-- **Cajones**: el que cambia se llama «Qué pasa» en las hechas a mano (14) y «Qué está pasando» en las generadas (8); `id="exp"` (29); `.boxes` (10).
+Entre paréntesis, en cuántos `.html` de la raíz aparecen (hay 45; 42 sin contar las tres `dev_*_uniones`, que solo redirigen).
+- **Paleta** (`:root`, 42): `--bg #EEF1F4`, `--ink #1a1a1a`, `--muted #56606b`, `--line #cfd6de`, `--card #fff`, `--acc #1F4E79`; oscuro `--bg #15191e`, `--card #1f252c`, `--ink #eef1f4`, `--muted #a9b3bd`, `--line #36404b`, `--acc #8EC1F0` (los mismos que Automatismos, con `--card` en vez de `--panel`). Portada: `--fase #D0191C`, `--neutro #1F5FBF` y los verdes `#5E8C1A`, `#6A9A1F`, `#9CCB4A`, como en Automatismos.
+- **Colores de lo que se dibuja** (35-37): corriente `--cur #D9362E` (rojo), campo `--field #2E75B6` (azul), fuerza `--force #3F8F2A` (verde) —los de la mano izquierda—, cobre `--cu #C87533`, visto `--tok #2E8B3E`. Fases (23): `--ph1 #D9362E` (U), `--ph2 #2E75B6` (V), `--ph3 #3F8F2A` (W). Bien / mal (25-28): `--ok #3F8F2A`, `--warn #C00000` (oscuro `#7BC45A`, `#FF7B72`). Hierro (23): `--steel #9aa5b1`, `--steel2 #c3cbd3`.
+- **Letra** (41): `"Atkinson Hyperlegible",Verdana,Arial,sans-serif`.
+- **Cortes de ancho**: página de 1180 px (38) y 860 px (40); móvil a 620 px (38, donde se esconden las migas); 560 px para los dibujos estrechos (12).
+- **Cajones**: el que cambia se llama «Qué pasa» en las hechas a mano (18) y «Qué está pasando» en las generadas (10); `id="exp"` (33); `class="boxes"` (12).
 - **Tests** (los 4): cada pregunta `{n, tema, t, dif, tipo, q, ok, d, j, img, cap, o}` —`o`, el orden de las respuestas en papel (en Automatismos y Domótica es `ans`)—; `test_intermedio_2` lleva además `pl`. `dif` `M` o `D`; `tipo` `CON`, `APL`, `QPS`, `UNI`. Title de volver: «Volver al índice (Esc)». Textos fijos, `IMGS`, funciones `show`/`paint`/`answer`/`result` y corte de 1240 px, como en Automatismos.
 
 ## Comprobaciones automáticas

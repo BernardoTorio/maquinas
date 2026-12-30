@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Conexionado del variador</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<script>(function(){try{var t=localStorage.getItem('maq-tema');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<style>
+:root{--bg:#EEF1F4;--ink:#1a1a1a;--muted:#56606b;--card:#fff;--line:#cfd6de;--acc:#1F4E79;--field:#2E75B6;--cu:#C87533;--cur:#D9362E;--gray:#8a939c;--force:#3F8F2A;--ph1:#D9362E;--ph2:#2E75B6;--ph3:#3F8F2A;--steel:#9aa5b1;--steel2:#c3cbd3;--warn:#C00000;--ok:#3F8F2A;--grid:#e3e8ee;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15191e;--ink:#eef1f4;--muted:#a9b3bd;--card:#1f252c;--line:#36404b;--acc:#8EC1F0;--field:#6FAEE8;--force:#7BC45A;--ph1:#F06A5F;--ph2:#6FAEE8;--ph3:#7BC45A;--steel:#5d6874;--steel2:#3e4852;--warn:#FF7B72;--ok:#7BC45A;--grid:#2a323b}}
+:root[data-theme="dark"]{--bg:#15191e;--ink:#eef1f4;--muted:#a9b3bd;--card:#1f252c;--line:#36404b;--acc:#8EC1F0;--field:#6FAEE8;--force:#7BC45A;--ph1:#F06A5F;--ph2:#6FAEE8;--ph3:#7BC45A;--steel:#5d6874;--steel2:#3e4852;--warn:#FF7B72;--ok:#7BC45A;--grid:#2a323b}
+*,*::before,*::after{box-sizing:inherit}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",Verdana,Arial,sans-serif;font-size:18px;line-height:1.45}
+main{max-width:1180px;margin:0 auto;padding:16px 16px 36px}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid var(--acc);color:var(--acc);background:var(--card);font-weight:700;font-size:.95rem;text-decoration:none}
+.back:hover,.back:focus-visible{background:var(--acc);color:#fff;outline:none}
+.crumbs{font-size:.88rem;color:var(--muted);flex:1 1 auto}
+.crumbs a{color:var(--muted)} .crumbs b{color:var(--ink)}
+.theme{font:inherit;font-size:.9rem;font-weight:700;padding:7px 12px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.top{border-bottom:4px solid var(--acc);padding-bottom:8px;margin-bottom:16px}
+.top small{color:var(--muted);font-weight:700}
+h1{margin:2px 0 4px;font-size:clamp(1.5rem,3.6vw,2.2rem);line-height:1.15;color:var(--acc)}
+.sub{margin:0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.left{display:contents}.stage{order:1}.panel{order:2}.boxes{order:3;margin-top:0}} /* en el móvil, los mandos justo debajo del dibujo */
+.stage,.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+.stage svg{display:block;width:100%;height:auto;touch-action:manipulation;user-select:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.88rem;color:var(--muted);padding:6px 6px 2px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.panel{padding:14px 16px}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.ctrl button,.seg button{font:inherit;font-weight:700;padding:11px 12px;border-radius:10px;border:2px solid var(--acc);cursor:pointer;flex:1 1 120px;background:var(--card);color:var(--acc)}
+.ctrl button.main{background:var(--acc);color:#fff}
+.ctrl button.main.on{background:var(--cur);border-color:var(--cur)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
+.seg button{min-height:44px;flex:1 1 70px;padding:8px 8px;font-size:.92rem;border-width:2px}
+.seg button[aria-pressed="true"],.ctrl button[aria-pressed="true"]:not(.main){background:var(--acc);color:#fff}
+.lab{font-weight:700;font-size:.95rem;margin:2px 0 2px}
+.sl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;font-size:.95rem;margin-bottom:12px}
+.sl label{font-weight:700} .sl output{font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums}
+.sl input{grid-column:1/3}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #F2B400;outline-offset:2px}
+.read{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+.read div{border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+.read small{display:block;color:var(--muted);font-size:.8rem}
+.read b{font-size:1.25rem;font-variant-numeric:tabular-nums}
+.state{border-radius:10px;padding:8px 12px;font-weight:700;margin-bottom:10px;background:var(--grid)}
+.state.ok{background:rgba(63,143,42,.16);color:var(--ok)} .state.bad{background:rgba(217,54,46,.15);color:var(--warn)} .state.mid{background:rgba(242,180,0,.2)}
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+@media (max-width:620px){.boxes{grid-template-columns:1fr}}
+.box{border-radius:12px;padding:14px 16px;font-size:1rem;line-height:1.45;margin:0;background:var(--card);border:1px solid var(--line)}
+.box h2{font-size:1.05rem;margin:0 0 6px;color:var(--acc)}
+.box.blue{background:rgba(46,117,182,.10);border-left:6px solid var(--field)}
+.box.green{background:rgba(63,143,42,.10);border-left:6px solid var(--force)}
+.box ul,.box ol{margin:0;padding-left:20px}.box li{margin-bottom:6px}
+.box p{margin:0 0 8px}
+.box li.on{background:rgba(242,180,0,.25);border-radius:6px}
+.hint{font-size:.88rem;color:var(--muted);margin:6px 4px 0}
+svg text{font-family:"Atkinson Hyperlegible",Verdana,Arial,sans-serif}
+.hit{cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.lcd{background:#1d2b22;color:#8CF08C;font-family:ui-monospace,Consolas,monospace;border-radius:10px;padding:10px 12px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.lcd b{font-size:1.8rem;letter-spacing:1px}
+.lcd span{font-size:.9rem;text-align:right;line-height:1.3}
+.box li.part b{color:var(--acc)}
+
+/* --- tira del tema, «Para qué sirve» y botón Siguiente (como las del Tema 6 de Automatismos) --- */
+.tnav{--tok:#2E8B3E;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 14px}
+.tnav a{text-decoration:none;color:var(--ink);border:2px solid var(--line);border-radius:10px;font-weight:700;background:var(--card);min-height:44px;display:flex;align-items:center;justify-content:center;padding:0 12px}
+.tnav a:hover{border-color:var(--acc)}
+.tnav .where{flex:1;text-align:center;font-weight:700;color:var(--muted);font-size:.95rem}
+.tnav .steps{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px}
+.tnav .steps a{flex:1 1 auto;min-width:44px;padding:0 4px;font-size:.95rem;white-space:nowrap}
+.tnav .steps a.cur{background:#1F4E79;border-color:#1F4E79;color:#fff}
+.tnav a.off{visibility:hidden}
+.tnav .steps a.seen::after{content:"✓";margin-left:3px;font-size:.78em;color:var(--tok)}
+.tnav .steps a.cur.seen::after{color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tnav{--tok:#6fd98a}}
+:root[data-theme="dark"] .tnav{--tok:#6fd98a}
+.nextbig{display:flex;align-items:center;justify-content:center;margin:18px 0 0;padding:16px;border-radius:12px;background:#1F4E79;color:#fff;font-weight:700;font-size:1.1rem;text-decoration:none;text-align:center}
+.nextbig:hover{background:#163a5c}
+.box.pqs{border-left:6px solid var(--acc)}
+.box.pqs p{margin:0}
+.boxes>.pqs.full{grid-column:1 / -1}
+@media (min-width:621px){
+  .boxes.b3{grid-template-rows:auto 1fr}
+  .boxes.b3>:first-child{grid-column:1;grid-row:1}
+  .boxes.b3>.pqs{grid-column:1;grid-row:2}
+  .boxes.b3>.pqs+*{grid-column:2;grid-row:1 / span 2}
+}
+@media (max-width:620px){.crumbs{display:none}.theme,.themebtn{margin-left:auto}
+  .tnav>a{padding:0 9px}.tnav .where{font-size:.86rem}
+  .tnav .steps a.seen{position:relative}.tnav .steps a.seen::after{position:absolute;top:1px;right:3px;margin:0;font-size:.62em}}
+/* --- fin de la tira del tema --- */
+/* --- barra de arriba: volver, dónde estás y modo claro/oscuro (como en Automatismos) --- */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:4px 0 10px;border-bottom:1px solid var(--line)}
+.tb-left{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.tbback{flex:none;display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 12px;border-radius:10px;border:2px solid var(--line);color:var(--ink);text-decoration:none;font-size:1rem;font-weight:700;background:transparent;white-space:nowrap}
+.tbback:hover,.themebtn:hover{border-color:#1F4E79}
+.topbar .crumbs{min-width:0;flex:1;overflow:hidden;white-space:nowrap;text-overflow:clip;direction:rtl;text-align:left;font-size:.92rem;color:var(--muted)}
+.topbar .crumbs span.in{direction:ltr;unicode-bidi:bidi-override}
+.topbar .crumbs a{color:var(--muted);text-decoration:none;border-bottom:1px dotted var(--muted)}
+.topbar .crumbs .sep{margin:0 6px;opacity:.7}
+.topbar .crumbs b{color:var(--ink)}
+.themebtn{flex:none;width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--ink);font-size:1.15rem;cursor:pointer;line-height:1;padding:0}
+@media (max-width:620px){.topbar .crumbs{display:none}}
+.sens{cursor:pointer;outline:none}.sens:focus-visible{stroke:#F2B400;stroke-width:3}
+.flow{fill:none;stroke:#FFE28A;stroke-width:3.4;stroke-linecap:round;stroke-dasharray:.1 11;animation:fl .9s linear infinite;display:none;pointer-events:none}
+.flow.si{display:inline}
+@keyframes fl{to{stroke-dashoffset:-22.2}}
+.papel{background:#fff;border-radius:8px}
+#exp b{white-space:nowrap}
+</style>
+</head>
+<body>
+<main>
+  <header class="topbar"><div class="tb-left"><a class="tbback" href="index.html#animaciones" title="Volver al índice (tecla Esc)">← Volver al índice</a><nav class="crumbs" aria-label="Dónde estás"><span class="in"><a href="index.html">Máquinas Eléctricas</a><span class="sep">›</span><a href="index.html#animaciones">Animaciones</a><span class="sep">›</span><a href="index.html#animaciones">Tema 6</a><span class="sep">›</span><b>T6.1 Conexionado del variador</b></span></nav></div><button id="themeBtn" class="themebtn" type="button" aria-label="Cambiar modo claro u oscuro">🌙</button></header>
+  <nav class="tnav" aria-label="Animaciones del Tema 6"><a class="tarr" href="variador.html" aria-label="Anterior: Así funciona un variador">‹ T6.1 y 6.2</a><span class="where">Tema 6 · 2 de 3</span><a class="tarr" href="cargas.html" aria-label="Siguiente: Tipos de carga">T6.3 ›</a><div class="steps"><a href="variador.html" title="Así funciona un variador">T6.1 y 6.2</a><a href="variador_conexionado.html" class="cur" aria-current="page" title="Conexionado del variador">T6.1</a><a href="cargas.html" title="Tipos de carga">T6.3</a></div></nav>
+  <header class="top"><small>Máquinas Eléctricas 2MB · Tema 6 · Punto 6.1</small><h1>Conexionado del variador Omron MX2</h1><p class="sub">Toca -Q1, -S1 y -S2 en el dibujo, mueve el potenciómetro y mira qué cable manda en cada momento.</p></header>
+  <div class="grid">
+    <div class="left">
+      <div class="stage"><svg id="sv" class="papel" viewBox="0 0 876 584" role="group" aria-label="Esquema del variador con su magnetotérmico, el motor, dos interruptores, el potenciómetro y el piloto de fallo"></svg></div>
+      <div class="boxes">
+        <div class="box" aria-live="polite"><h2>Qué está pasando</h2><p id="exp"></p></div>
+        <div class="box pqs"><h2>Para qué sirve</h2><p>Para saber <b>qué hace cada borne</b> antes de cablear el variador del taller. Los de potencia llevan la corriente del motor. Los de control llevan las órdenes, menos el <b>relé</b>: a su contacto le llegan <b>230 V</b>.</p></div>
+      </div>
+    </div>
+    <aside class="panel">
+      <div class="lcd"><b id="lF">----</b><span id="lS">sin tensión</span></div>
+      <div class="ctrl"><button id="bQ">Cerrar -Q1</button></div>
+      <div class="ctrl"><button id="b1">Cerrar -S1</button><button id="b2">Cerrar -S2</button></div>
+      <div class="sl"><label for="rR">Potenciómetro -R1</label><output id="oR"></output><input id="rR" type="range" min="0" max="10" step="0.5" value="5"></div>
+      <div class="ctrl"><button id="bF">Provocar un fallo</button></div>
+      <div class="state" id="st"></div>
+    </aside>
+  </div>
+
+  <a class="nextbig" href="cargas.html">Siguiente: T6.3 Tipos de carga →</a>
+</main>
+<script>
+// navegación y tema (común a todas las páginas)
+(function(){const b=document.getElementById('themeBtn'),r=document.documentElement;
+ const cur=()=>{const t=r.getAttribute('data-theme');if(t==='light'||t==='dark')return t;return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';};
+ const paint=()=>{const d=cur()==='dark';b.textContent=d?'☀️':'🌙';b.setAttribute('aria-label',d?'Cambiar a modo claro':'Cambiar a modo oscuro');b.title=b.getAttribute('aria-label');};
+ b.onclick=()=>{const t=cur()==='dark'?'light':'dark';r.setAttribute('data-theme',t);try{localStorage.setItem('maq-tema',t);}catch(e){}paint();};paint();})();
+const $=id=>document.getElementById(id), K=40, X=x=>+((x+2.9)*K).toFixed(1), Y=y=>+((y+1)*K).toFixed(1);
+const R='#D0191C',A='#1F5FBF',V='#2E8B3E',M='#6B3FA0',N='#1a1a1a',D=.9;
+const pt=p=>p.map(([x,y])=>X(x)+','+Y(y)).join(' ');
+const w=(p,c,id,mas='')=>`<polyline ${id?`id="${id}"`:''} points="${pt(p)}" fill="none" stroke="${c}" stroke-width="3.4" stroke-linejoin="round" ${mas}/>`;
+const fl=(p,cl)=>`<polyline class="flow ${cl}" points="${pt(p)}"/>`;
+const t=(x,y,s,o={})=>`<text x="${X(x)}" y="${Y(y)+(o.fs||16)*.35}" text-anchor="${o.a||'middle'}" font-size="${o.fs||16}" font-weight="${o.b?700:400}" fill="${o.c||N}" ${o.id?`id="${o.id}"`:''}>${s}</text>`;
+const caja=(x,y,a,h,r,mas='')=>`<rect x="${X(x)}" y="${Y(y)}" width="${a*K}" height="${h*K}" fill="${r}" ${mas}/>`, borde=`stroke="${N}" stroke-width="3.2"`;
+const borne=(x,y,s,d,q='')=>`<circle cx="${X(x)}" cy="${Y(y)}" r="6.8" fill="#fff" stroke="${N}" stroke-width="3"/>`+(s?t(x,y+d*.52,s,{b:1,fs:17}):'')+(q?t(x,y+d*1.06,q,{fs:14,c:'#333'}):'');
+// Las medidas de los apuntes y, en pantalla estrecha, el mismo esquema recogido: potenciómetro y relé van arriba
+const y1=5.2,xm=.55;
+const ANCHO={y2:8.2,pe:2.9,x24:4.75,x1:6.85,x2:9.05,yT:8.2,e:1,xh:11.15,xa:12.45,x0:13.75,xr:15.7,xs:17.75,der:18.5,rot:12.3,vista:[-2.9,-1,21.9,14.6]};
+const ESTRECHO={y2:9.6,pe:2.35,x24:3.6,x1:5.4,x2:7.4,yT:5.2,e:-1,xh:3.5,xa:4.45,x0:5.4,xr:6.95,xs:8.15,der:8.4,rot:.95,vista:[-2.65,-1,11.3,16.1]};
+let NAR=null,G=ANCHO;
+function monta(){
+  const {y2,pe,x24,x1,x2,yT,e,xh,xa,x0,xr,xs,der,rot}=G,yc=y2+3.55,yb=y2+3,yr=yT+e*2.4,yt=y2+4.1,cS=x=>[[x24,y2],[x24,yb],[x,yb],[x,y2+1],[x,y2]];
+  let s=NAR?caja(-2.55,4.35,5.2,10.65,'#FDEEEE')+caja(2.85,.05,5.65,14.95,'#F3EEF9'):caja(-2.7,4.35,6.35,9.1,'#FDEEEE')+caja(3.95,4.35,14.9,9.1,'#F3EEF9');
+  // red y magnetotérmico
+  [[0,'L',1,R],[D,'N',3,A]].forEach(([x,l,n,c],i)=>{s+=t(x,-.55,l,{b:1,fs:19})+w([[x,-.25],[x,.9]],c)+w([[x,3.7],[x,y1]],c)+t(x+.24,.25,n,{fs:14})+t(x+.24,3.95,n+1,{fs:14})
+   +w([[x-.15,.75],[x+.15,1.05]],N)+w([[x-.15,1.05],[x+.15,.75]],N)+w([[x,2],[x-.55,.9]],N,'q'+i)+w([[x,2],[x,2.25]],N)
+   +caja(x-.23,2.25,.46,.6,'#fff',borde)+caja(x-.23,3,.46,.55,'#fff',borde)
+   +w([[x-.06,2.25],[x-.06,2.42],[x+.1,2.42],[x+.1,2.68],[x-.06,2.68],[x-.06,2.85]],N,'','style="stroke-width:2.4"')+w([[x,2.85],[x,3]],N)+w([[x,3.55],[x,3.7]],N)+t(x,3.275,'I&gt;',{b:1,fs:12});});
+  s+=w([[-1.45,1.45],[.62,1.45]],N,'','stroke-dasharray="6 4" style="stroke-width:2.4"')+t(-1.6,1.45,'-Q1',{b:1,a:'end',fs:18});
+  s+=w([[pe,-.25],[pe,y1]],V,'','stroke-dasharray="11 5"')+t(pe,-.55,'PE',{b:1,fs:19})+(NAR?t(2.95,-.55,'La red: 230 V, fase y neutro',{b:1,a:'start',fs:15}):t(3.5,.6,'La red: 230 V',{b:1,a:'start',fs:17})+t(3.5,1.2,'fase y neutro',{a:'start'}));
+  // variador
+  const ym=NAR?y1+2.25:6.02,xl=NAR?6.35:12.15;
+  s+=caja(-1.4,y1,der+1.4,y2-y1,'#fff',borde)+t(NAR?-1.15:4.1,ym,NAR?'VARIADOR Omron MX2':'VARIADOR  Omron MX2',{b:1,a:'start',fs:NAR?18:21});
+  s+=caja(xl-1.45,ym-.52,2.9,1.05,'#1d2b22','rx="6"')+t(xl,ym,'',{b:1,fs:23,c:'#8CF08C',id:'lcd'});
+  s+=borne(0,y1,'L1',1)+borne(D,y1,'N',1)+borne(pe,y1,'PE',1);
+  // motor
+  [['U',-1],['V',0],['W',1]].forEach(([l,k])=>{const x=xm+k*D,p=k?[[x,y2],[x,yc-1.75],[xm+k*.6,yc-.95]]:[[x,y2],[x,yc-1.1]];s+=w(p,R)+fl(p,'fM')+borne(x,y2,l,-1)+t(x+.27,yc-1.98,l+'1',{fs:14});});
+  s+=w([[pe,y2],[pe,yc],[xm+1.15,yc]],V,'','stroke-dasharray="11 5"')+borne(pe,y2,'PE',-1);
+  s+=`<ellipse cx="${X(xm)}" cy="${Y(y2+.72)}" rx="${1.375*K}" ry="${.25*K}" fill="none" stroke="${N}" stroke-width="2.6" stroke-dasharray="6 4"/>`+w([[xm+1.375,y2+.72],[pe,y2+.72]],V)+`<circle cx="${X(pe)}" cy="${Y(y2+.72)}" r="5.5" fill="${V}"/>`+t(xm-1.55,y2+.72,'malla',{a:'end'});
+  s+=`<circle cx="${X(xm)}" cy="${Y(yc)}" r="${1.15*K}" fill="#fff" ${borde}/><g id="giro"></g>`+t(xm,yc-.2,'M',{b:1,fs:25})+t(xm,yc+.45,'3~',{fs:16})+t(xm-1.4,yc,'-M1',{b:1,a:'end',fs:18})+t(xm,yc+1.42,'',{b:1,id:'rot'});
+  // marcha adelante y marcha atrás
+  s+=w([[x24,y2],[x24,yb],[x2,yb]],M)+`<circle cx="${X(x1)}" cy="${Y(yb)}" r="5.5" fill="${M}"/>`;
+  [[x1,'-S1','c1','adelante'],[x2,'-S2','c2','atrás']].forEach(([x,n,id,b])=>{s+=w([[x,y2],[x,y2+1]],M)+w([[x,y2+2.2],[x,yb]],M)+w([[x,y2+2.2],[x-.6,y2+1.02]],N,id)+t(x-.72,y2+1.6,n,{b:1,a:'end',fs:18})+t(x,yt,'marcha',{b:1})+t(x,yt+.5,b,{b:1});});
+  s+=fl(cS(x1),'f1')+fl(cS(x2),'f2')+borne(x24,y2,'P24',-1,'24 V')+borne(x1,y2,'1',-1)+borne(x2,y2,'2',-1);
+  // velocidad
+  const a=NAR?.6:.75;
+  s+=w([[xh,yT],[xh,yr],[xa-a,yr]],M)+w([[x0,yT],[x0,yr],[xa+a,yr]],M)+fl([[xh,yT],[xh,yr],[x0,yr],[x0,yT]],'fR')+caja(xa-a,yr-.26,2*a,.52,'#fff',borde)+`<g id="cur"></g>`+(NAR?t(xa,yr-.62,'-R1',{b:1,fs:18}):t(xh-.15,yr,'-R1',{b:1,a:'end',fs:18}))+t(xa,rot,'velocidad',{b:1})+t(xa,rot+.5,'',{b:1,c:M,id:'vO'});
+  s+=borne(xh,yT,'H',-e,'10 V')+borne(xa,yT,'O',-e,'señal')+borne(x0,yT,'L',-e,'0 V');
+  // relé y piloto
+  const yh=yT+e*1.65,yk=yT-e*1.2,yf=yT+e*2.8,yn=yT+e*3.15,xc=(xr+xs)/2,h=NAR?.25:.55;
+  s+=w([[xr,yT],[xr,yh]],R)+w([[xr,yh],[xr,yf]],A)+w([[xs,yT],[xs,yf]],R)+w([[xr,yT],[xr,yk],[xr+h,yk]],N)+w([[xs,yT],[xs,yk],[xs-h+.05,yk]],N)+w([[xr+h,yk],[xs-h,yk]],N,'cr');
+  s+=`<circle id="halo" cx="${X(xr)}" cy="${Y(yh)}" r="25" fill="#F2B400" opacity=".45"/><circle id="lam" cx="${X(xr)}" cy="${Y(yh)}" r="14.4" fill="#fff" stroke="${N}" stroke-width="3.4"/>`+w([[xr-.25,yh-.25],[xr+.25,yh+.25]],N)+w([[xr-.25,yh+.25],[xr+.25,yh-.25]],N)+fl([[xs,yf],[xs,yk],[xr,yk],[xr,yh-e*.36]],'fH')+fl([[xr,yh+e*.36],[xr,yf]],'fH');
+  s+=borne(xr,yT,'',-e)+borne(xs,yT,'',-e)+(NAR?t(xr-.14,yT-e*.6,'AL0',{b:1,a:'end',fs:15})+t(xs-.14,yT-e*.6,'AL2',{b:1,a:'end',fs:15})+t(xr-.22,yk+.1,'relé',{b:1,a:'end',fs:15}):t(xr+.17,yT-e*.52,'AL0',{b:1,a:'start',fs:15})+t(xs-.17,yT-e*.52,'AL2',{b:1,a:'end',fs:15})+t(xc,5.8,'relé',{b:1}));
+  s+=t(xr-(NAR?.66:.5),yh,'-H1',{b:1,a:'end',fs:NAR?16:18})+t(xr-.1,yn,'neutro',{fs:15})+t(xs+(NAR?0:.1),yn,'fase',{fs:15})+t(xc-(NAR?.05:-.25),yT+e*2.35,'230 V',{b:1,c:R,fs:NAR?14:16})+t(xc-(NAR?.1:0),rot,'avisa si',{b:1})+t(xc-(NAR?.1:0),rot+.5,'hay un fallo',{b:1,fs:NAR?15:16});
+  s+=t(NAR?-2.45:-2.55,4.72,'POTENCIA',{b:1,a:'start',c:R,fs:NAR?15:16})+t(NAR?8.35:18.6,NAR?.4:4.72,'CONTROL',{b:1,a:'end',c:M,fs:NAR?15:16});
+  [0,D].forEach(x=>s+=fl([[x,-.25],[x,.9],[x,3.7],[x,y1]],'fE'));
+  // zonas que se tocan
+  [['zQ','Q',-2.6,.4,4,3.4,'-Q1'],['z1','1',x1-1.6,y2+.4,1.95,2.4,'-S1'],['z2','2',x2-1.6,y2+.4,1.95,2.4,'-S2']].forEach(([id,k,x,y,a,h,n])=>s+=caja(x,y,a,h,'transparent',`id="${id}" data-k="${k}" class="sens" tabindex="0" role="button" aria-label="Abrir o cerrar ${n}"`));
+  const [vx,vy,va,vh]=G.vista;$('sv').setAttribute('viewBox',`${X(vx)} ${Y(vy)} ${va*K} ${vh*K}`);$('sv').innerHTML=s;
+  document.querySelectorAll('.sens').forEach(z=>{z.onclick=()=>acciona(z.dataset.k);z.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();acciona(z.dataset.k);}};});
+}
+function mide(){const n=$('sv').parentNode.clientWidth<560;if(n!==NAR){NAR=n;G=n?ESTRECHO:ANCHO;monta();antes='';pinta();}}
+addEventListener('resize',mide);
+
+let q=false,s1=false,s2=false,r=5,fallo=false,solo=false,f=0,dir=1,ang=0,ult=performance.now(),antes='';
+const fmt=(x,d=0)=>x.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
+const orden=()=>q&&!fallo&&s1!==s2, meta=()=>orden()?r*5:0;          // 0 a 10 V, de 0 a 50 Hz
+const linea=(id,p)=>$(id).setAttribute('points',pt(p));
+function pinta(){
+  const {y2,x1,x2,yT,e,xa,xr,xs}=G,yr=yT+e*2.4,yk=yT-e*1.2,h=NAR?.25:.55;
+  [0,D].forEach((x,i)=>linea('q'+i,[[x,2],q?[x,.9]:[x-.55,.9]]));
+  linea('c1',[[x1,y2+2.2],s1?[x1,y2+1]:[x1-.6,y2+1.02]]);linea('c2',[[x2,y2+2.2],s2?[x2,y2+1]:[x2-.6,y2+1.02]]);
+  const luz=!q||fallo;                                                // de fábrica, AL0-AL2 se cierra con un fallo o sin tensión
+  linea('cr',[[xr+h,yk],luz?[xs-h+.05,yk]:[xs-h+.05,yk-e*(NAR?.42:.55)]]);$('halo').style.display=luz?'':'none';$('lam').setAttribute('fill',luz?'#F2B400':'#fff');
+  const x=xa+(NAR?.6:.75)*(.99-1.98*r/10),yp=yr-e*.27;$('cur').innerHTML=w([[xa,yT+e*.17],[xa,yT+e*1.4],[x,yT+e*1.4],[x,yp-e*.2]],M)+`<path d="M${X(x)} ${Y(yp)}l-6 ${-11*e}h12z" fill="${M}"/>`;
+  $('vO').textContent=q?fmt(r,1)+' V en O':'sin 10 V';
+  const pon=(c,si)=>document.querySelectorAll('.'+c).forEach(e=>e.classList.toggle('si',si));
+  pon('f1',q&&s1);pon('f2',q&&s2);pon('fR',q);pon('fH',luz);
+  $('bQ').textContent=(q?'Abrir':'Cerrar')+' -Q1';$('b1').textContent=(s1?'Abrir':'Cerrar')+' -S1';$('b2').textContent=(s2?'Abrir':'Cerrar')+' -S2';
+  [['bQ',q],['b1',s1],['b2',s2]].forEach(([i,v])=>$(i).setAttribute('aria-pressed',v));
+  $('bF').textContent=fallo?'Rearmar':'Provocar un fallo';$('oR').textContent=q?fmt(r,1)+' V → '+fmt(r*5,r%1?1:0)+' Hz':'Sin tensión';
+  let m;
+  if(!q)m='El variador está <b>sin tensión</b>: no da ni 24 V ni 10 V. El contacto del relé se queda cerrado y <b>-H1 está encendido</b>: también avisa de esto. '+(s1!==s2?'¡Cuidado! <b>'+(s1?'-S1':'-S2')+' ya está cerrado</b>: al dar tensión, el motor arrancará solo.':'Cierra <b>-Q1</b>.');
+  else if(fallo)m='El variador ha visto un <b>fallo</b> y ha dejado de alimentar el motor. El contacto del relé se cierra: la fase pasa de <b>AL2</b> a <b>AL0</b> y enciende <b>-H1</b>. '+(s1||s2?'Antes de rearmar, <b>abre -S1 y -S2</b>, para que el motor no arranque solo.':'Ya puedes pulsar <b>Rearmar</b>.');
+  else if(s1&&s2)m='Los 24 V llegan a la vez a los bornes <b>1 y 2</b>. Son dos órdenes contrarias: el variador <b>para el motor</b>. Abre uno de los dos.';
+  else if(!s1&&!s2)m='Hay tensión, pero <b>ninguna orden</b>. Los <b>24 V</b> del borne P24 esperan en -S1 y -S2. El relé ha abierto su contacto y -H1 se apaga: no hay fallo. Cierra <b>-S1</b>.';
+  else if(r===0)m='Tiene la orden de marcha, pero el potenciómetro está a <b>0 V</b>: le pides velocidad cero. Súbelo.';
+  else m=(solo?'<b>El motor ha arrancado solo</b> al dar tensión, porque el interruptor ya estaba cerrado. ':'')+`Los <b>24 V</b> salen de P24, pasan por <b>${s1?'-S1':'-S2'}</b> y entran por el borne <b>${s1?1:2}</b>: marcha <b>${s1?'adelante':'atrás'}</b>. El potenciómetro manda <b>${fmt(r,1)} V</b> al borne O: el variador saca <b>${fmt(r*5,r%1?1:0)} Hz</b>.`;
+  $('exp').innerHTML=m;
+}
+document.addEventListener('visibilitychange',()=>{ult=performance.now();});
+function bucle(a){const dt=Math.max(0,Math.min(.5,(a-ult)/1000)),yc=G.y2+3.55;ult=a;
+  const d=s1?1:-1,ob=orden()&&(d===dir||f<.05)?(dir=d,meta()):0;
+  if(!q||fallo)f=Math.max(0,f-45*dt);else f=f<ob?Math.min(ob,f+17*dt):Math.max(ob,f-17*dt);   // sin tensión o con fallo, se para él solo
+  const va=q&&!fallo&&f>.2;
+  if(f>0){ang+=dir*dt*f*.16;let g='';for(let i=0;i<3;i++){const b=ang+i*2.0944;g+=`<circle cx="${(X(xm)+38*Math.cos(b)).toFixed(1)}" cy="${(Y(yc)+38*Math.sin(b)).toFixed(1)}" r="4.5" fill="${R}"/>`;}$('giro').innerHTML=g;}
+  const e=[va,fmt(f,1),q,fallo,dir,s1,s2,r].join();
+  if(e!==antes){antes=e;document.querySelectorAll('.fM,.fE').forEach(x=>x.classList.toggle('si',va));
+    const l=!q?'':fallo?'FALLO':fmt(f,1)+' Hz';$('lcd').textContent=l;$('lF').textContent=l||'----';$('lS').textContent=!q?'sin tensión':fallo?'mira -H1':va?(dir>0?'adelante':'atrás'):'parado';
+    $('rot').textContent=f>.2?(dir>0?'gira ↻':'gira ↺'):'parado';
+    const st=$('st'),ok=va&&Math.abs(f-ob)<.05;st.textContent=!q?'Sin tensión':fallo?'Fallo: motor sin alimentar':ok?'En marcha '+(dir>0?'adelante':'atrás'):va?'Rampa: cambia poco a poco':'Parado';st.className='state '+(fallo?'bad':ok?'ok':va?'mid':'');}
+  requestAnimationFrame(bucle);}
+const toca={Q(){q=!q;solo=q&&s1!==s2;if(!q)fallo=false;},1(){s1=!s1;solo=false;},2(){s2=!s2;solo=false;}};
+function acciona(k){toca[k]();pinta();}
+[['bQ','Q'],['b1','1'],['b2','2']].forEach(([i,k])=>$(i).onclick=()=>acciona(k));
+$('rR').oninput=e=>{r=+e.target.value;solo=false;pinta();};
+$('bF').onclick=()=>{if(!fallo){if(q)fallo=true;}else if(!s1&&!s2)fallo=false;pinta();};
+mide();requestAnimationFrame(bucle);
+</script>
+<script>(function(){ // tira del tema: esta animación queda como «vista» y las ya abiertas llevan ✓; Esc y Retroceso vuelven al índice
+  try {
+    var me = location.pathname.split('/').pop(); if (me && !/\.html$/.test(me)) me += '.html';
+    if (me) localStorage.setItem('maq-visto:' + me, '1');
+    document.querySelectorAll('.tnav .steps a').forEach(function(a){
+      if (localStorage.getItem('maq-visto:' + a.getAttribute('href'))) { a.classList.add('seen'); a.title = (a.title ? a.title + ' · ' : '') + 'ya la has visto'; }
+    });
+  } catch(e) {}
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' || e.key === 'Backspace') { var t = e.target.tagName; if (t !== 'INPUT' && t !== 'TEXTAREA' && t !== 'SELECT') { e.preventDefault(); location.href = 'index.html#animaciones'; } } });
+})();
+</script>
+</body>
+</html>
